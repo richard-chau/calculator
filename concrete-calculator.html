@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Concrete Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html" style="color:black; font-weight:800;">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="other-calculators.html">Other</a> / Concrete Calculator</div>
+        <h1>Concrete Calculator</h1>
+        
+        <p>Calculate amount of concrete needed for a slab.</p>
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Length (ft)</td><td><input type="number" id="cLen" value="10"></td></tr>
+                <tr><td>Width (ft)</td><td><input type="number" id="cWid" value="10"></td></tr>
+                <tr><td>Thickness (in)</td><td><input type="number" id="cThick" value="4"></td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="runConcrete()">Calculate</button></td></tr>
+            </table>
+
+            <div id="cResult" class="result-box" style="display:none; margin-top:20px;">
+                <p><strong>Volume:</strong> <span id="resVolFt"></span> cubic feet</p>
+                <p><strong>Volume:</strong> <span id="resVolYd"></span> cubic yards</p>
+                <p><strong>80lb Bags Needed:</strong> <span id="res80"></span></p>
+                <p><strong>60lb Bags Needed:</strong> <span id="res60"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function runConcrete() {
+    const l = parseFloat(document.getElementById('cLen').value);
+    const w = parseFloat(document.getElementById('cWid').value);
+    const t = parseFloat(document.getElementById('cThick').value);
+    
+    const res = CalculatorLogic.calculateConcrete(l, w, t);
+    document.getElementById('resVolFt').innerText = res.volumeFt3.toFixed(2);
+    document.getElementById('resVolYd').innerText = res.volumeYd3.toFixed(2);
+    document.getElementById('res80').innerText = res.bags80lb;
+    document.getElementById('res60').innerText = res.bags60lb;
+    document.getElementById('cResult').style.display = 'block';
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

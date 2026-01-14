@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interest Rate Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Interest Rate Calculator</div>
+        <h1>Interest Rate Calculator</h1>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Principal Investment</td><td><input type="number" id="p" value="10000"></td></tr>
+                <tr><td>Ending Balance</td><td><input type="number" id="a" value="15000"></td></tr>
+                <tr><td>Time (years)</td><td><input type="number" id="t" value="5"></td></tr>
+                <tr><td>Compounding</td><td>
+                    <select id="f">
+                        <option value="1">Annually</option>
+                        <option value="4">Quarterly</option>
+                        <option value="12">Monthly</option>
+                        <option value="365">Daily</option>
+                    </select>
+                </td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="runInterestRate()">Calculate</button></td></tr>
+            </table>
+
+            <div id="result" class="result-box" style="display:none; margin-top:20px;">
+                <h3>Annual Interest Rate: <span id="resRate"></span>%</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function runInterestRate() {
+    const p = parseFloat(document.getElementById('p').value);
+    const a = parseFloat(document.getElementById('a').value);
+    const t = parseFloat(document.getElementById('t').value);
+    const f = parseFloat(document.getElementById('f').value);
+    
+    const rate = CalculatorLogic.calculateInterestRate(p, a, t, f);
+    document.getElementById('resRate').innerText = rate.toFixed(3);
+    document.getElementById('result').style.display = 'block';
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

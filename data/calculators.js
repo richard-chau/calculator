@@ -1,0 +1,231 @@
+// The "Database" of Calculators
+// Defines inputs, logic, and labels for the Universal Engine
+
+const CALCULATORS = {
+    // --- FINANCIAL ---
+    'mortgage': {
+        title: 'Mortgage Calculator',
+        category: 'Financial',
+        description: 'Calculate your monthly mortgage payment.',
+        fields: [
+            { id: 'price', label: 'Home Price', type: 'money', default: 400000 },
+            { id: 'down', label: 'Down Payment', type: 'money', default: 80000 },
+            { id: 'term', label: 'Loan Term', type: 'years', default: 30 },
+            { id: 'rate', label: 'Interest Rate', type: 'percent', default: 3.5 }
+        ],
+        calculate: (vals) => {
+            const P = vals.price - vals.down;
+            const r = (vals.rate / 100) / 12;
+            const n = vals.term * 12;
+            if (r === 0) return { 'Monthly Payment': P / n };
+            
+            const m = P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            const total = m * n;
+            return {
+                'Monthly Pay': '$' + m.toFixed(2),
+                'Total Interest': '$' + (total - P).toFixed(2),
+                'Total Payment': '$' + total.toFixed(2)
+            };
+        }
+    },
+    'auto-loan': {
+        title: 'Auto Loan Calculator',
+        category: 'Financial',
+        description: 'Estimate your monthly car payments.',
+        fields: [
+            { id: 'price', label: 'Auto Price', type: 'money', default: 35000 },
+            { id: 'term', label: 'Loan Term', type: 'months', default: 60 },
+            { id: 'rate', label: 'Interest Rate', type: 'percent', default: 4.5 },
+            { id: 'tax', label: 'Sales Tax', type: 'percent', default: 7 }
+        ],
+        calculate: (vals) => {
+            const taxedPrice = vals.price * (1 + vals.tax/100);
+            const r = (vals.rate / 100) / 12;
+            const n = vals.term;
+            
+            const m = taxedPrice * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            return {
+                'Monthly Pay': '$' + m.toFixed(2),
+                'Total Cost': '$' + (m * n).toFixed(2)
+            };
+        }
+    },
+    'investment': {
+        title: 'Investment Calculator',
+        category: 'Financial',
+        description: 'Calculate investment growth over time.',
+        fields: [
+            { id: 'start', label: 'Starting Amount', type: 'money', default: 10000 },
+            { id: 'years', label: 'Investment Length', type: 'years', default: 10 },
+            { id: 'rate', label: 'Return Rate', type: 'percent', default: 6 },
+            { id: 'contrib', label: 'Add. Contribution/Year', type: 'money', default: 5000 }
+        ],
+        calculate: (vals) => {
+            let total = vals.start;
+            for(let i=0; i<vals.years; i++) {
+                total = total * (1 + vals.rate/100) + vals.contrib;
+            }
+            return {
+                'End Balance': '$' + total.toFixed(2),
+                'Total Profit': '$' + (total - vals.start - (vals.contrib * vals.years)).toFixed(2)
+            };
+        }
+    },
+    'amortization': {
+        title: 'Amortization Calculator',
+        category: 'Financial',
+        description: 'Calculate your loan amortization schedule.',
+        fields: [
+            { id: 'amount', label: 'Loan Amount', type: 'money', default: 200000 },
+            { id: 'term', label: 'Loan Term', type: 'years', default: 30 },
+            { id: 'rate', label: 'Interest Rate', type: 'percent', default: 5 }
+        ],
+        calculate: (vals) => {
+            const P = vals.amount;
+            const r = (vals.rate / 100) / 12;
+            const n = vals.term * 12;
+            let m = (r === 0) ? P / n : P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            return {
+                'Monthly Payment': '$' + m.toFixed(2),
+                'Total Payment': '$' + (m * n).toFixed(2),
+                'Total Interest': '$' + (m * n - P).toFixed(2)
+            };
+        }
+    },
+
+    // --- FITNESS ---
+    'bmi': {
+        title: 'BMI Calculator',
+        category: 'Fitness',
+        description: 'Calculate Body Mass Index.',
+        fields: [
+            { id: 'height_ft', label: 'Height (ft)', type: 'number', default: 5 },
+            { id: 'height_in', label: 'Height (in)', type: 'number', default: 10 },
+            { id: 'weight', label: 'Weight (lbs)', type: 'number', default: 160 }
+        ],
+        calculate: (vals) => {
+            const h = (vals.height_ft * 12) + vals.height_in;
+            const bmi = 703 * vals.weight / (h * h);
+            let status = 'Normal';
+            if(bmi < 18.5) status = 'Underweight';
+            if(bmi >= 25) status = 'Overweight';
+            if(bmi >= 30) status = 'Obese';
+            
+            return {
+                'BMI': bmi.toFixed(1) + ' kg/m²',
+                'Status': status
+            };
+        }
+    },
+    'calorie': {
+        title: 'Calorie Calculator',
+        category: 'Fitness',
+        description: 'Estimate daily calories to maintain weight.',
+        fields: [
+            { id: 'age', label: 'Age', type: 'number', default: 25 },
+            { id: 'weight', label: 'Weight (lbs)', type: 'number', default: 160 },
+            { id: 'height_ft', label: 'Height (ft)', type: 'number', default: 5 },
+            { id: 'height_in', label: 'Height (in)', type: 'number', default: 10 }
+        ],
+        calculate: (vals) => {
+            // Mifflin-St Jeor Equation (Approx for Male)
+            const w = vals.weight * 0.453592;
+            const h = ((vals.height_ft * 12) + vals.height_in) * 2.54;
+            const bmr = (10 * w) + (6.25 * h) - (5 * vals.age) + 5; 
+            
+            return {
+                'BMR (Basal Rate)': Math.round(bmr) + ' kcal/day',
+                'Maintain Weight': Math.round(bmr * 1.2) + ' kcal/day'
+            };
+        }
+    },
+    'bmr': {
+        title: 'BMR Calculator',
+        category: 'Fitness',
+        description: 'Basal Metabolic Rate estimate.',
+        fields: [
+            { id: 'age', label: 'Age', type: 'number', default: 25 },
+            { id: 'weight', label: 'Weight (lbs)', type: 'number', default: 160 },
+            { id: 'height_ft', label: 'Height (ft)', type: 'number', default: 5 },
+            { id: 'height_in', label: 'Height (in)', type: 'number', default: 10 }
+        ],
+        calculate: (vals) => {
+            const w = vals.weight * 0.453592;
+            const h = ((vals.height_ft * 12) + vals.height_in) * 2.54;
+            const bmr = (10 * w) + (6.25 * h) - (5 * vals.age) + 5; 
+            return {
+                'BMR': Math.round(bmr) + ' kcal/day'
+            };
+        }
+    },
+    'body-fat': {
+        title: 'Body Fat Calculator',
+        category: 'Fitness',
+        description: 'US Navy Method estimate.',
+        fields: [
+             { id: 'waist', label: 'Waist (in)', type: 'number', default: 32 },
+             { id: 'neck', label: 'Neck (in)', type: 'number', default: 15 },
+             { id: 'height_ft', label: 'Height (ft)', type: 'number', default: 5 },
+             { id: 'height_in', label: 'Height (in)', type: 'number', default: 10 }
+        ],
+        calculate: (vals) => {
+            const h = (vals.height_ft * 12) + vals.height_in;
+            // Simplified formula for men
+            const bodyFat = 86.010 * Math.log10(vals.waist - vals.neck) - 70.041 * Math.log10(h) + 36.76;
+            return {
+                'Body Fat': bodyFat.toFixed(1) + ' %',
+                'Fat Mass': (vals.waist * bodyFat/100).toFixed(1) + ' lbs' // Rough calc
+            };
+        }
+    },
+
+    // --- MATH ---
+    'percentage': {
+        title: 'Percentage Calculator',
+        category: 'Math',
+        description: 'Solve percentage problems.',
+        fields: [
+            { id: 'what', label: 'What is', type: 'percent', default: 10 },
+            { id: 'of', label: '% of', type: 'number', default: 100 }
+        ],
+        calculate: (vals) => {
+            return {
+                'Result': (vals.what / 100) * vals.of
+            };
+        }
+    },
+    'fraction': {
+        title: 'Fraction Calculator',
+        category: 'Math',
+        description: 'Add two fractions.',
+        fields: [
+            { id: 'n1', label: 'Numerator 1', type: 'number', default: 1 },
+            { id: 'd1', label: 'Denominator 1', type: 'number', default: 2 },
+            { id: 'n2', label: 'Numerator 2', type: 'number', default: 1 },
+            { id: 'd2', label: 'Denominator 2', type: 'number', default: 3 }
+        ],
+        calculate: (vals) => {
+            // n1/d1 + n2/d2
+            const top = (vals.n1 * vals.d2) + (vals.n2 * vals.d1);
+            const bot = vals.d1 * vals.d2;
+            return {
+                'Result': `${top}/${bot}`,
+                'Decimal': (top/bot).toFixed(4)
+            };
+        }
+    },
+    'random': {
+        title: 'Random Number Generator',
+        category: 'Math',
+        description: 'Generate a random number between ranges.',
+        fields: [
+            { id: 'min', label: 'Lower Limit', type: 'number', default: 1 },
+            { id: 'max', label: 'Upper Limit', type: 'number', default: 100 }
+        ],
+        calculate: (vals) => {
+            return {
+                'Result': Math.floor(Math.random() * (vals.max - vals.min + 1)) + vals.min
+            };
+        }
+    }
+};

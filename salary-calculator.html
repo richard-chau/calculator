@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Salary Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Salary Calculator</div>
+        <h1>Salary Calculator</h1>
+        <p>Convert salary amounts between various frequencies (hourly, weekly, monthly, annual).</p>
+
+        <div class="form-wrapper" style="display:block; min-width:auto;">
+            <table class="form-table" style="width:100%;">
+                <tr><td>Salary Amount</td><td><input type="number" id="sAmount" value="50000"></td></tr>
+                <tr><td>Per</td><td>
+                    <select id="sPer" style="padding:10px; border-radius:6px; border:1px solid var(--border-color);">
+                        <option value="year">Year</option>
+                        <option value="month">Month</option>
+                        <option value="week">Week</option>
+                        <option value="hour">Hour</option>
+                    </select>
+                </td></tr>
+                <tr><td>Hours per Week</td><td><input type="number" id="sHours" value="40"></td></tr>
+                <tr><td>Days per Week</td><td><input type="number" id="sDays" value="5"></td></tr>
+                <tr><td>Holidays per Year</td><td><input type="number" id="sHolidays" value="10"></td></tr>
+                <tr><td>Vacation Days</td><td><input type="number" id="sVacation" value="15"></td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateSalary()">Calculate</button></td></tr>
+            </table>
+
+            <div id="salaryResult" class="result-box" style="display:none; max-width:none;">
+                <table class="form-table" style="text-align:center;">
+                    <thead>
+                        <tr style="background:#eee;"><th>Frequency</th><th>Unadjusted</th><th>Adjusted</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Annual</td><td id="unAnnual"></td><td id="adAnnual"></td></tr>
+                        <tr><td>Monthly</td><td id="unMonthly"></td><td id="adMonthly"></td></tr>
+                        <tr><td>Weekly</td><td id="unWeekly"></td><td id="adWeekly"></td></tr>
+                        <tr><td>Hourly</td><td id="unHourly"></td><td id="adHourly"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Financial Tools</div>
+        <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+        <a href="salary-calculator.html" class="sidelink" style="font-weight:bold;">Salary Calculator</a>
+        <a href="sales-tax-calculator.html" class="sidelink">Sales Tax Calculator</a>
+    </div>
+</div>
+
+<div id="footer">
+    <p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

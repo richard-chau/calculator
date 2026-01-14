@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pace Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html" style="color:black; font-weight:800;">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="fitness-and-health-calculator.html">Fitness & Health</a> / Pace Calculator</div>
+        <h1>Pace Calculator</h1>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Time</td><td>
+                    <input type="number" id="tH" value="0" style="width:40px;"> h 
+                    <input type="number" id="tM" value="20" style="width:40px;"> m 
+                    <input type="number" id="tS" value="0" style="width:40px;"> s
+                </td></tr>
+                <tr><td>Distance</td><td>
+                    <input type="number" id="dist" value="3.1"> 
+                    <select id="distUnit">
+                        <option value="miles">miles</option>
+                        <option value="kilometers">kilometers</option>
+                    </select>
+                </td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="runPace()">Calculate</button></td></tr>
+            </table>
+
+            <div id="paceResult" class="result-box" style="display:none; margin-top:20px;">
+                <h3>Pace: <span id="resPace"></span> per <span id="resUnit"></span></h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function runPace() {
+    const h = parseFloat(document.getElementById('tH').value || 0);
+    const m = parseFloat(document.getElementById('tM').value || 0);
+    const s = parseFloat(document.getElementById('tS').value || 0);
+    const dist = parseFloat(document.getElementById('dist').value);
+    const unit = document.getElementById('distUnit').value;
+    
+    const totalSeconds = (h * 3600) + (m * 60) + s;
+    const res = CalculatorLogic.calculatePace(totalSeconds, dist, unit);
+
+    document.getElementById('resPace').innerText = res.paceMin + ":" + res.paceSec.toString().padStart(2, '0');
+    document.getElementById('resUnit').innerText = unit === 'miles' ? 'mile' : 'km';
+    document.getElementById('paceResult').style.display = 'block';
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

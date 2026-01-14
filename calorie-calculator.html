@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calorie Calculator - Calculator.net Clone</title>
+    <meta name="description" content="Calculate your daily calorie needs based on age, weight, height, and activity level.">
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html" style="color:black; font-weight:800;">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="fitness-and-health-calculator.html">Fitness & Health</a> / Calorie Calculator</div>
+        <h1>Calorie Calculator</h1>
+        <p>Estimate the number of daily calories your body needs to maintain, lose, or gain weight.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Age</td>
+                    <td><input type="number" id="cAge" value="25"> <span class="input-suffix">years</span></td>
+                </tr>
+                <tr>
+                    <td>Gender</td>
+                    <td>
+                        <label><input type="radio" name="cGender" value="m" checked> Male</label>
+                        <label><input type="radio" name="cGender" value="f"> Female</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Height</td>
+                    <td>
+                        <input type="number" id="cFeet" value="5" style="width:60px"> ft 
+                        <input type="number" id="cInches" value="10" style="width:60px"> in
+                    </td>
+                </tr>
+                <tr>
+                    <td>Weight</td>
+                    <td><input type="number" id="cWeight" value="160"> lbs</td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" style="padding:15px;">
+                        <button class="calc-btn" onclick="calculateCalories()">Calculate</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="cResult" class="result-box" style="display:none;">
+                <h3>Maintenance Calories: <span id="resCalories" style="color:green"></span> kcal/day</h3>
+                <p>Basal Metabolic Rate (BMR): <strong id="resBMR"></strong> kcal/day</p>
+            </div>
+        </div>
+
+        <br>
+        <h2>The Mifflin-St Jeor Equation</h2>
+        <p>This calculator uses the Mifflin-St Jeor equation, which is considered the most accurate for estimating BMR.</p>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box">
+            <div class="right-box-header">Health Calculators</div>
+            <div class="right-box-content">
+                <a href="bmi-calculator.html" class="sidelink">BMI Calculator</a>
+                <a href="calorie-calculator.html" class="sidelink">Calorie Calculator</a>
+                <a href="#" class="sidelink">Body Fat Calculator</a>
+            </div>
+        </div>
+    </div>
+    <div style="clear:both;"></div>
+</div>
+
+<div id="footer" style="background:#203a72; color:white; padding:20px; margin-top:20px; text-align:center; font-size:12px;">
+    &copy; 2026 Calculator.net Clone.
+</div>
+
+<script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

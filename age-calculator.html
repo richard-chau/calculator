@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Age Calculator - Calculator.net Clone</title>
+    <meta name="description" content="Calculate your age in years, months, and days with our free age calculator.">
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html" style="color:black; font-weight:800;">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="other-calculators.html">Other</a> / Age Calculator</div>
+        <h1>Age Calculator</h1>
+        <p>Determine the age between two dates. Most common is calculating current age from birthday.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Date of Birth</td>
+                    <td><input type="date" id="dob" value="1990-01-01" style="width:200px"></td>
+                </tr>
+                <tr>
+                    <td>Age at Date of</td>
+                    <td><input type="date" id="ageAt" style="width:200px"></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" style="padding:15px;">
+                        <button class="calc-btn" onclick="calculateAge()">Calculate</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="ageResult" class="result-box" style="display:none;">
+                <h3>Age:</h3>
+                <div class="result-row"><strong id="ageString" style="font-size:1.2rem; color:green"></strong></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box">
+            <div class="right-box-header">Other Calculators</div>
+            <div class="right-box-content">
+                <a href="age-calculator.html" class="sidelink">Age Calculator</a>
+                <a href="#" class="sidelink">Time Calculator</a>
+                <a href="#" class="sidelink">Date Calculator</a>
+            </div>
+        </div>
+    </div>
+    <div style="clear:both;"></div>
+</div>
+
+<div id="footer" style="background:#203a72; color:white; padding:20px; margin-top:20px; text-align:center; font-size:12px;">
+    &copy; 2026 Calculator.net Clone.
+</div>
+
+<script src="core_logic.js"></script>
+<script src="app_controllers.js"></script>
+<script>
+    document.getElementById('ageAt').valueAsDate = new Date();
+</script>
+</body>
+</html>

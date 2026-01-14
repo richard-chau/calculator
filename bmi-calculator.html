@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BMI Calculator - Professional Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html" style="color:black; font-weight:800;">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="fitness-and-health-calculator.html">Fitness & Health</a> / BMI Calculator</div>
+        <h1>BMI Calculator</h1>
+        
+        <div class="form-wrapper" style="display:block; min-width:auto;">
+            <div style="margin-bottom: 20px;">
+                <button class="calc-btn" id="btnUS" onclick="setUnits('us')" style="background:#444;">US Units</button>
+                <button class="calc-btn" id="btnMetric" onclick="setUnits('metric')" style="background:#999;">Metric Units</button>
+            </div>
+            <div style="display:flex; gap:40px; flex-wrap:wrap;">
+                <div style="flex:1; min-width:300px;">
+                    <table class="form-table" style="width:100%;">
+                        <tr><td>Age</td><td><input type="number" id="bmiAge" value="25"> <span class="input-suffix">2-120</span></td></tr>
+                        <tr><td>Gender</td><td>
+                            <label><input type="radio" name="g" value="m" checked> Male</label>
+                            <label><input type="radio" name="g" value="f"> Female</label>
+                        </td></tr>
+                        <tr id="rowHeightUS"><td>Height</td><td>
+                            <input type="number" id="bmiFeet" value="5" style="width:50px"> ft 
+                            <input type="number" id="bmiInches" value="10" style="width:50px"> in
+                        </td></tr>
+                        <tr id="rowHeightMetric" style="display:none;"><td>Height</td><td>
+                            <input type="number" id="bmiCM" value="178" style="width:100px"> cm
+                        </td></tr>
+                        <tr id="rowWeightUS"><td>Weight</td><td><input type="number" id="bmiWeight" value="160"> lbs</td></tr>
+                        <tr id="rowWeightMetric" style="display:none;"><td>Weight</td><td><input type="number" id="bmiKG" value="72.5"> kg</td></tr>
+                        <tr><td></td><td><button class="calc-btn" onclick="runBMI()">Calculate</button></td></tr>
+                    </table>
+                </div>
+
+                <!-- Visual Gauge Area -->
+                <div id="bmiVisual" style="flex:1; min-width:250px; display:none; text-align:center;">
+                    <div style="font-weight:bold; margin-bottom:10px;">BMI Status Scale</div>
+                    <div style="height:20px; width:100%; display:flex; border-radius:10px; overflow:hidden; border:1px solid #ccc;">
+                        <div style="flex:18.5; background:#ffc107;" title="Underweight"></div>
+                        <div style="flex:6.5; background:#28a745;" title="Normal"></div>
+                        <div style="flex:5; background:#fd7e14;" title="Overweight"></div>
+                        <div style="flex:10; background:#dc3545;" title="Obese"></div>
+                    </div>
+                    <div id="bmiPointer" style="margin-top:5px; font-weight:bold; color:var(--primary-color);">▼</div>
+                    <div id="resBMI" style="font-size:2rem; font-weight:800;"></div>
+                </div>
+            </div>
+
+            <div id="bmiResult" class="result-box" style="display:none; max-width:none;">
+                <h3 id="resStatus"></h3>
+                <p id="resAdvice"></p>
+            </div>
+        </div>
+
+        <br>
+        <h2>BMI Table for Adults</h2>
+        <table class="form-table" style="width:100%; text-align:center; background:none; border:none; border-top:1px solid #eee;">
+            <tr style="font-weight:bold;"><td>Category</td><td>BMI Range</td></tr>
+            <tr style="color:#856404;"><td>Underweight</td><td>< 18.5</td></tr>
+            <tr style="color:#155724; font-weight:bold;"><td>Normal Weight</td><td>18.5 – 25</td></tr>
+            <tr style="color:#856404;"><td>Overweight</td><td>25 – 30</td></tr>
+            <tr style="color:#721c24;"><td>Obese</td><td>> 30</td></tr>
+        </table>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Health Tools</div>
+        <a href="bmi-calculator.html" class="sidelink" style="font-weight:bold;">BMI Calculator</a>
+        <a href="calorie-calculator.html" class="sidelink">Calorie Calculator</a>
+        <a href="body-fat-calculator.html" class="sidelink">Body Fat Calculator</a>
+    </div>
+</div>
+
+<script>
+let currentUnit = 'us';
+function setUnits(unit) {
+    currentUnit = unit;
+    document.getElementById('rowHeightUS').style.display = unit === 'us' ? 'table-row' : 'none';
+    document.getElementById('rowWeightUS').style.display = unit === 'us' ? 'table-row' : 'none';
+    document.getElementById('rowHeightMetric').style.display = unit === 'metric' ? 'table-row' : 'none';
+    document.getElementById('rowWeightMetric').style.display = unit === 'metric' ? 'table-row' : 'none';
+    document.getElementById('btnUS').style.background = unit === 'us' ? '#444' : '#999';
+    document.getElementById('btnMetric').style.background = unit === 'metric' ? '#444' : '#999';
+}
+
+function runBMI() {
+    let res;
+    if (currentUnit === 'us') {
+        const feet = parseFloat(document.getElementById('bmiFeet').value);
+        const inches = parseFloat(document.getElementById('bmiInches').value);
+        const lbs = parseFloat(document.getElementById('bmiWeight').value);
+        res = CalculatorLogic.calculateBMI(feet, inches, lbs);
+    } else {
+        const cm = parseFloat(document.getElementById('bmiCM').value);
+        const kg = parseFloat(document.getElementById('bmiKG').value);
+        res = CalculatorLogic.calculateBMIMetric(cm, kg);
+    }
+    
+    // UI Update
+    document.getElementById('resBMI').innerText = res.bmi.toFixed(1);
+    document.getElementById('resStatus').innerText = "Status: " + res.status;
+    
+    // Advice logic
+    let heightInches;
+    if (currentUnit === 'us') {
+        const feet = parseFloat(document.getElementById('bmiFeet').value);
+        const inches = parseFloat(document.getElementById('bmiInches').value);
+        heightInches = (feet * 12) + inches;
+    } else {
+        const cm = parseFloat(document.getElementById('bmiCM').value);
+        heightInches = cm / 2.54;
+    }
+
+    const minNormal = (18.5 * heightInches * heightInches) / 703;
+    const maxNormal = (25 * heightInches * heightInches) / 703;
+    const adviceEl = document.getElementById('resAdvice');
+    if (adviceEl) {
+        if (currentUnit === 'us') {
+            adviceEl.innerHTML = `Healthy weight for your height: <strong>${minNormal.toFixed(1)} - ${maxNormal.toFixed(1)} lbs</strong>`;
+        } else {
+            const minKG = minNormal * 0.453592;
+            const maxKG = maxNormal * 0.453592;
+            adviceEl.innerHTML = `Healthy weight for your height: <strong>${minKG.toFixed(1)} - ${maxKG.toFixed(1)} kg</strong>`;
+        }
+    }
+
+    // Show gauge
+    const visualEl = document.getElementById('bmiVisual');
+    if (visualEl) visualEl.style.display = 'block';
+    document.getElementById('bmiResult').style.display = 'block';
+}
+</script>
+<script src="app_controllers.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

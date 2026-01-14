@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Investment Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" id="calcSearch" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Investment Calculator</div>
+        <h1>Investment Calculator</h1>
+        <p>This calculator helps you estimate the future value of your investments considering initial principal and periodic contributions.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Starting Amount</td><td><input type="number" id="invPrincipal" value="10000"> $</td></tr>
+                <tr><td>After (Years)</td><td><input type="number" id="invTerm" value="10"> yrs</td></tr>
+                <tr><td>Return Rate (%)</td><td><input type="number" id="invRate" value="7"> %</td></tr>
+                <tr><td>Additional Contribution</td><td><input type="number" id="invContrib" value="100"> $</td></tr>
+                <tr><td>Contribution Frequency</td><td>
+                    <select id="invFreq">
+                        <option value="12">Monthly</option>
+                        <option value="1">Annually</option>
+                    </select>
+                </td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateInvestment()">Calculate</button></td></tr>
+            </table>
+
+            <div id="invResult" class="result-box" style="display:none;">
+                <h3>End Balance: <span id="resInvTotal"></span></h3>
+                <p>Total Principal: <span id="resInvPrincipal"></span></p>
+                <p>Total Interest: <span id="resInvInterest"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="core_logic.js"></script>
+<script src="app_controllers.js"></script>
+<script>
+// Logic moved to app_controllers.js
+</script>
+<script src="search.js"></script>
+</body>
+</html>

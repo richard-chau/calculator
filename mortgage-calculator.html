@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mortgage Calculator - Professional Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Mortgage Calculator</div>
+        <h1>Mortgage Calculator</h1>
+        
+        <div class="form-wrapper" style="display:block; min-width:auto;">
+            <div style="display:flex; gap:40px; flex-wrap:wrap;">
+                <!-- Inputs -->
+                <div style="flex:1; min-width:300px;">
+                    <table class="form-table" style="width:100%; box-shadow:none;">
+                        <tr><td>Home Price</td><td><input type="number" id="mPrice" value="400000"> $</td></tr>
+                        <tr><td>Down Payment</td><td><input type="number" id="mDown" value="80000"> $</td></tr>
+                        <tr><td>Loan Term</td><td><input type="number" id="mTerm" value="30"> yrs</td></tr>
+                        <tr><td>Interest Rate</td><td><input type="number" id="mRate" value="3.5" step="0.01"> %</td></tr>
+                        <tr style="background:#eee;"><td colspan="2" style="text-align:center; font-weight:bold;">Extra Payments & Fees</td></tr>
+                        <tr><td>Property Tax (Annual)</td><td><input type="number" id="mTax" value="3000"> $</td></tr>
+                        <tr><td>Home Insurance (Annual)</td><td><input type="number" id="mInsurance" value="1200"> $</td></tr>
+                        <tr><td>HOA Fee (Monthly)</td><td><input type="number" id="mHOA" value="0"> $</td></tr>
+                        <tr><td>Monthly Extra</td><td><input type="number" id="mExtra" value="0"> $</td></tr>
+                        <tr><td></td><td><button class="calc-btn" onclick="runAdvancedMortgage()">Calculate</button></td></tr>
+                    </table>
+                </div>
+
+                <!-- Visualization Area -->
+                <div id="visualArea" style="flex:1; min-width:250px; display:none;">
+                    <div id="pieChartContainer"></div>
+                    <div id="summaryText" style="margin-top:20px;"></div>
+                </div>
+            </div>
+
+            <!-- Results Summary Box -->
+        <div id="mResult" class="result-box" style="display:none;">
+            <h3>Monthly Payment: <span id="resMonthly"></span></h3>
+            <p>P&I: <span id="resPI"></span></p>
+            <p>Total Interest: <span id="resInterest"></span></p>
+            <p>Total Payment: <span id="resTotal"></span></p>
+            <p>Payoff Time: <span id="resTime"></span></p>
+        </div>
+
+        <div style="margin-top:40px; border-top: 1px solid #ccc; padding-top:20px;">
+            <h2>Mortgage Calculator FAQ</h2>
+            <div class="faq-item">
+                <p><strong>How is monthly mortgage payment calculated?</strong></p>
+                <p>It is calculated using the formula: M = P [ i(1 + i)^n ] / [ (1 + i)^n – 1 ], where M is monthly payment, P is principal, i is monthly interest rate, and n is number of months.</p>
+            </div>
+            <div class="faq-item">
+                <p><strong>Should I put 20% down?</strong></p>
+                <p>While 20% is the traditional benchmark to avoid Private Mortgage Insurance (PMI), many lenders allow for much lower down payments.</p>
+            </div>
+        </div>
+    </div>
+
+        <!-- Amortization Schedule Table -->
+        <div id="scheduleArea" style="display:none; margin-top:40px;">
+            <h2>Amortization Schedule</h2>
+            <div style="max-height:400px; overflow-y:auto; border:1px solid var(--border-color); border-radius:8px;">
+                <table class="form-table" style="width:100%; border:none; border-radius:0;">
+                    <thead style="position:sticky; top:0; background:white;">
+                        <tr style="background:#f4f4f4;">
+                            <th>Month</th>
+                            <th>Interest</th>
+                            <th>Principal</th>
+                            <th>Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <br>
+        <h2>Mortgage Calculation Details</h2>
+        <p>This calculator helps you understand exactly where your money goes... [Dense SEO Text Content]</p>
+        <h3>How to lower your total interest?</h3>
+        <p>Adding even a small amount to your monthly payment can significantly reduce the total interest paid and shorten your loan term.</p>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Financial Tools</div>
+        <a href="mortgage-calculator.html" class="sidelink" style="font-weight:bold; color:black;">Mortgage Calculator</a>
+        <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+        <a href="interest-calculator.html" class="sidelink">Interest Calculator</a>
+    </div>
+</div>
+
+<script>
+function runAdvancedMortgage() {
+    const P = parseFloat(document.getElementById('mPrice').value);
+    const D = parseFloat(document.getElementById('mDown').value);
+    const R = parseFloat(document.getElementById('mRate').value);
+    const T = parseFloat(document.getElementById('mTerm').value);
+    const E = parseFloat(document.getElementById('mExtra').value || 0);
+    const Tax = parseFloat(document.getElementById('mTax').value || 0);
+    const Ins = parseFloat(document.getElementById('mInsurance').value || 0);
+    const HOA = parseFloat(document.getElementById('mHOA').value || 0);
+    
+    const res = CalculatorLogic.calculateMortgageAdvanced(P, D, R, T, E, Tax, Ins, HOA);
+
+    // 1. Update Text Results
+    document.getElementById('resMonthly').innerText = '$' + res.monthlyTotal.toFixed(2);
+    document.getElementById('resPI').innerText = '$' + res.monthlyPI.toFixed(2);
+    document.getElementById('resInterest').innerText = '$' + res.totalInterest.toFixed(2);
+    document.getElementById('resTotal').innerText = '$' + res.totalPayment.toFixed(2);
+    document.getElementById('resTime').innerText = res.monthsTaken + " months (" + (res.monthsTaken/12).toFixed(1) + " years)";
+    
+    // 2. Render Pie Chart
+    const chartHtml = UIComponents.generatePieChart([
+        { label: 'Principal', value: P - D, color: '#0052cc' },
+        { label: 'Interest', value: res.totalInterest, color: '#ff9933' },
+        { label: 'Tax/Ins/HOA', value: (Tax/12 + Ins/12 + HOA) * res.monthsTaken, color: '#28a745' }
+    ]);
+    document.getElementById('pieChartContainer').innerHTML = chartHtml;
+
+    // 3. Render Amortization Schedule
+    const tbody = document.getElementById('scheduleBody');
+    tbody.innerHTML = res.schedule.filter((_, i) => i % 12 === 0 || i === res.schedule.length - 1).map(row => `
+        <tr>
+            <td align="center">${row.month}</td>
+            <td>$${row.interest.toFixed(2)}</td>
+            <td>$${row.principal.toFixed(2)}</td>
+            <td>$${row.balance.toFixed(2)}</td>
+        </tr>
+    `).join('') + `<tr><td colspan="4" style="text-align:center; font-size:12px; color:#999;">Showing annual milestones. See full monthly breakdown in professional reports.</td></tr>`;
+
+    // 4. Show everything
+    document.getElementById('visualArea').style.display = 'block';
+    document.getElementById('mResult').style.display = 'block';
+    document.getElementById('scheduleArea').style.display = 'block';
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

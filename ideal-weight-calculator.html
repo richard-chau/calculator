@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ideal Weight Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html" style="color:black; font-weight:800;">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="fitness-and-health-calculator.html">Fitness & Health</a> / Ideal Weight Calculator</div>
+        <h1>Ideal Weight Calculator</h1>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Gender</td>
+                    <td>
+                        <input type="radio" name="gender" id="gender_m" value="m" checked> <label for="gender_m">Male</label>
+                        <input type="radio" name="gender" id="gender_f" value="f"> <label for="gender_f">Female</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Height</td>
+                    <td>
+                        <input type="number" id="feet" value="5" style="width:50px;"> ft
+                        <input type="number" id="inches" value="10" style="width:50px;"> in
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button class="calc-btn" onclick="runIdealWeight()">Calculate</button></td>
+                </tr>
+            </table>
+
+            <div id="result" class="result-box" style="display:none; margin-top:20px;">
+                <h3>Results</h3>
+                <p><strong>Devine Formula:</strong> <span id="resDevine"></span> kg</p>
+                <p><strong>Robinson Formula:</strong> <span id="resRobinson"></span> kg</p>
+                <p><strong>Miller Formula:</strong> <span id="resMiller"></span> kg</p>
+                <p><strong>Hamwi Formula:</strong> <span id="resHamwi"></span> kg</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function runIdealWeight() {
+    const gender = document.querySelector('input[name="gender"]:checked').value;
+    const feet = parseFloat(document.getElementById('feet').value) || 0;
+    const inches = parseFloat(document.getElementById('inches').value) || 0;
+    
+    const res = CalculatorLogic.calculateIdealWeight(gender, feet, inches);
+    
+    document.getElementById('resDevine').innerText = res.devine.toFixed(1);
+    document.getElementById('resRobinson').innerText = res.robinson.toFixed(1);
+    document.getElementById('resMiller').innerText = res.miller.toFixed(1);
+    document.getElementById('resHamwi').innerText = res.hamwi.toFixed(1);
+    
+    document.getElementById('result').style.display = 'block';
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

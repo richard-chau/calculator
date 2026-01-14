@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BMR Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html" style="color:black; font-weight:800;">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="fitness-and-health-calculator.html">Fitness & Health</a> / BMR Calculator</div>
+        <h1>BMR Calculator</h1>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Age</td><td><input type="number" id="age" value="25"></td></tr>
+                <tr><td>Gender</td><td>
+                    <input type="radio" name="gender" value="m" checked> Male
+                    <input type="radio" name="gender" value="f"> Female
+                </td></tr>
+                <tr><td>Height</td><td><input type="number" id="hFt" value="5" style="width:50px;"> ft <input type="number" id="hIn" value="10" style="width:50px;"> in</td></tr>
+                <tr><td>Weight</td><td><input type="number" id="weight" value="160"> lbs</td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="runBMR()">Calculate</button></td></tr>
+            </table>
+
+            <div id="bmrResult" class="result-box" style="display:none; margin-top:20px;">
+                <h3>BMR = <span id="resBMR"></span> Calories/day</h3>
+                <p>Basal Metabolic Rate (BMR) is the amount of energy expended while at rest.</p>
+            </div>
+        </div>
+
+        <div style="margin-top:40px;">
+            <h2>What is BMR?</h2>
+            <p>Basal Metabolic Rate (BMR) is the number of calories your body needs to accomplish its most basic (basal) life-sustaining functions.</p>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Health Tools</div>
+        <a href="bmi-calculator.html" class="sidelink">BMI Calculator</a>
+        <a href="calorie-calculator.html" class="sidelink">Calorie Calculator</a>
+        <a href="bmr-calculator.html" class="sidelink" style="font-weight:bold; color:black;">BMR Calculator</a>
+        <a href="body-fat-calculator.html" class="sidelink">Body Fat Calculator</a>
+    </div>
+</div>
+
+<script>
+function runBMR() {
+    const age = parseFloat(document.getElementById('age').value);
+    const gender = document.querySelector('input[name="gender"]:checked').value;
+    const hFt = parseFloat(document.getElementById('hFt').value);
+    const hIn = parseFloat(document.getElementById('hIn').value);
+    const weight = parseFloat(document.getElementById('weight').value);
+    
+    const res = CalculatorLogic.calculateCalories(age, gender, hFt, hIn, weight);
+
+    document.getElementById('resBMR').innerText = Math.round(res.bmr).toLocaleString();
+    document.getElementById('bmrResult').style.display = 'block';
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

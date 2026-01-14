@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interest Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Interest Calculator</div>
+        <h1>Interest Calculator</h1>
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Principal</td><td><input type="number" id="iPrincipal" value="10000"></td></tr>
+                <tr><td>Rate (%)</td><td><input type="number" id="iRate" value="5"></td></tr>
+                <tr><td>Time (years)</td><td><input type="number" id="iTerm" value="10"></td></tr>
+                <tr><td>Compounding</td><td>
+                    <select id="iFrequency">
+                        <option value="1">Annually</option>
+                        <option value="4">Quarterly</option>
+                        <option value="12">Monthly</option>
+                        <option value="365">Daily</option>
+                    </select>
+                </td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateInterest()">Calculate</button></td></tr>
+            </table>
+            <div id="intResult" class="result-box" style="display:none;"><h3>End Balance: <span id="resITotal"></span></h3><p>Interest: <span id="resIInt"></span></p></div>
+        </div>
+    </div>
+</div>
+<script src="search.js"></script>
+<div id="footer"><p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p></div>
+</body>
+</html>

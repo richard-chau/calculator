@@ -1,0 +1,207 @@
+/* Modern Minimalist Calculator Design */
+:root {
+    --primary-color: #0052cc;
+    --bg-body: #ffffff;
+    --bg-panel: #f8f9fa;
+    --border-color: #e1e4e8;
+    --text-main: #24292e;
+    --text-muted: #586069;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+a { text-decoration: none; color: var(--primary-color); }
+a:hover { text-decoration: underline; }
+
+/* --- Compact Header --- */
+#header {
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#logo a {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+#searchbox input {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    background: var(--bg-panel);
+}
+
+/* --- Clean Navigation --- */
+#topmenu {
+    padding: 10px 40px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#topmenu a {
+    margin-right: 25px;
+    color: var(--text-muted);
+}
+
+#topmenu a:hover { color: var(--text-main); }
+
+/* --- Main Layout --- */
+#contentout {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+    gap: 60px; /* Large breathing space between content and sidebar */
+}
+
+#mainleft {
+    flex: 1;
+}
+
+#breadcrumbs {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 20px 0;
+    letter-spacing: -1px;
+}
+
+/* --- Professional Form Layout --- */
+.form-wrapper {
+    background: var(--bg-panel);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    display: inline-block; /* Only as wide as needed */
+    min-width: 400px;
+}
+
+.form-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.form-table td {
+    padding: 12px 0;
+}
+
+.form-table td:first-child {
+    text-align: left;
+    padding-right: 20px;
+    font-weight: 500;
+    color: var(--text-main);
+    width: 150px;
+}
+
+.form-table input {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    width: 120px;
+    font-size: 15px;
+    text-align: right;
+}
+
+.calc-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.calc-btn:hover { background-color: #0045b5; }
+
+/* --- Result Box (Clean) --- */
+.result-box {
+    margin-top: 30px;
+    padding: 20px;
+    border-top: 2px solid var(--primary-color);
+    background: #f0f7ff;
+    border-radius: 0 0 8px 8px;
+}
+
+.result-box h3 { margin: 0; color: var(--primary-color); }
+
+/* --- Sidebar (Simple List) --- */
+#rightsidebar {
+    width: 240px;
+}
+
+.right-box-header {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.sidelink {
+    display: block;
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--text-main);
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.sidelink:hover { color: var(--primary-color); }
+
+/* --- Footer --- */
+#footer {
+    border-top: 1px solid var(--border-color);
+    padding: 40px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+#footer a { color: var(--text-muted); margin: 0 10px; }
+
+/* --- Scientific Calc (Special case) --- */
+.panel {
+    background: #333;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 0;
+}
+
+.panel input {
+    background: transparent;
+    color: white;
+    border: none;
+    font-family: monospace;
+    font-size: 32px;
+    width: 100%;
+}
+
+.panel button {
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    height: 45px;
+    font-size: 16px;
+}

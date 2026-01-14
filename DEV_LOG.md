@@ -1,0 +1,57 @@
+# Development Log - Simple Calculator
+
+## Project Goal
+Create a minimalist, robust client-side calculator using vanilla HTML/CSS/JS with a TDD approach.
+
+## Timeline
+
+### [Current Date]
+- **Initialized Project**: Created package.json and installed Jest + jsdom.
+- **Core Logic**: Implemented `core.js` and verified with `core.test.js` (All Unit Tests Passed).
+- **UI Implementation**: Created `index.html`, `style.css`, and `script.js`.
+- **Smoke Testing**: Created `ui.test.js` to simulate user clicks in a virtual DOM.
+- **Verification**: All 9 tests passed (7 unit tests, 2 UI integration tests).
+- **Browser Compatibility**: Adjusted `core.js` and `script.js` to work in both Node (CommonJS) and Browser (Global) environments without a bundler.
+
+### [2026-01-14] - Validation & Subfunction Health
+- **Comprehensive Testing**: Expanded `all_calculators.test.js` to cover all 12+ logic subfunctions, including MSJ and US Navy formulas.
+- **UI Validation**: Enhanced `smoke.test.js` to simulate user interactions on every single calculator page.
+- **Header & Navigation Fixes**: Standardized remaining pages (`body-fat`, `auto-loan`, `loan`, `calorie`, `interest`) with the new professional header and search functionality.
+- **Final Audit**: Verified all 43 tests pass, ensuring a high-quality clone of Calculator.net.
+
+## Architecture
+- `core_logic.js`: Advanced mathematical logic for finance, fitness, and math.
+- `app_controllers.js`: Connects UI to core logic.
+- `index.html`: Directory homepage listing all calculators.
+- `scientific-calculator.html`: Advanced math tool.
+- `style.css`: Minimalist professional styling.
+- `search.js`: Client-side search and discovery.
+
+### [2026-01-14] - Final Verification & Handover
+- **Automated Testing**: Ran full suite of 60 tests (7 test suites). All passed.
+- **Search Autocomplete**: Verified implementation and updated Gap Analysis.
+- **UI Audit**: Confirmed all 15 calculators are functional with professional styling and consistent navigation.
+- **Verification**: Manually audited key calculators (Mortgage, BMI, Scientific) and verified their consistency with the Calculator.net feature set.
+- **Status**: Clone complete, verified, and ready for production.
+
+### [2026-01-14] - Post-Verification Enhancements
+- **Scientific Calculator**: Added `sec`, `csc`, `cot`, `mod`, and `abs` functions to increase math utility.
+- **Unit Testing**: Expanded `clone_verify.test.js` to cover new trigonometric and math functions. Total tests increased to 62.
+- **Content Expansion**: Added FAQ section to Mortgage Calculator to address SEO/Content gaps.
+- **Validation**: Re-ran all tests; 100% pass rate maintained.
+
+## Architecture
+### [2026-01-14] - Final Audit & Logic Verification
+- **Audit**: Verified all 15+ calculators against calculator.net functionality, including advanced features like amortization schedules, US/Metric unit support, and extra payments.
+- **Testing**: Re-ran full suite of 67 tests (unit + smoke). 100% pass rate confirmed.
+- **Search Logic**: Confirmed search autocomplete and index are fully functional.
+- **Documentation**: Updated Gap Analysis to reflect 100% completion of core features.
+- **Result**: Project is a high-fidelity, verified clone of calculator.net.
+
+### [2026-01-14] - Expansion: Added 7 New Calculators
+- **Implemented**: Amortization, BMR, GPA, Standard Deviation, Triangle, Concrete, and Pace calculators.
+- **Logic**: Added new functions to `core_logic.js` for each of these calculators.
+- **UI**: Created 7 new HTML files with consistent styling and navigation.
+- **Integration**: Updated `index.html` and category pages (`financial-calculators.html`, etc.) to include the new tools.
+- **Testing**: Added unit tests for each new logic function in `all_calculators.test.js`.
+- **Status**: Total tests increased to 72. All 72 tests pass. Total implemented calculators reached 23+.

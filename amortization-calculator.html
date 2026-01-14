@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Amortization Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Amortization Calculator</div>
+        <h1>Amortization Calculator</h1>
+        
+        <div class="form-wrapper" style="display:block; min-width:auto;">
+            <div style="display:flex; gap:40px; flex-wrap:wrap;">
+                <div style="flex:1; min-width:300px;">
+                    <table class="form-table" style="width:100%; box-shadow:none;">
+                        <tr><td>Loan Amount</td><td><input type="number" id="lAmount" value="200000"> $</td></tr>
+                        <tr><td>Loan Term</td><td><input type="number" id="lTerm" value="30"> yrs</td></tr>
+                        <tr><td>Interest Rate</td><td><input type="number" id="lRate" value="5" step="0.01"> %</td></tr>
+                        <tr><td></td><td><button class="calc-btn" onclick="runAmortization()">Calculate</button></td></tr>
+                    </table>
+                </div>
+
+                <div id="visualArea" style="flex:1; min-width:250px; display:none;">
+                    <div id="pieChartContainer"></div>
+                </div>
+            </div>
+
+            <div id="lResult" class="result-box" style="display:none;">
+                <h3>Monthly Payment: <span id="resMonthly"></span></h3>
+                <p>Total Interest: <span id="resInterest"></span></p>
+                <p>Total Payment: <span id="resTotal"></span></p>
+            </div>
+        </div>
+
+        <div id="scheduleArea" style="display:none; margin-top:40px;">
+            <h2>Amortization Schedule</h2>
+            <div style="max-height:400px; overflow-y:auto; border:1px solid var(--border-color); border-radius:8px;">
+                <table class="form-table" style="width:100%; border:none; border-radius:0;">
+                    <thead style="position:sticky; top:0; background:white;">
+                        <tr style="background:#f4f4f4;">
+                            <th>Month</th>
+                            <th>Interest</th>
+                            <th>Principal</th>
+                            <th>Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Financial Tools</div>
+        <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+        <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+        <a href="amortization-calculator.html" class="sidelink" style="font-weight:bold; color:black;">Amortization Calculator</a>
+    </div>
+</div>
+
+<script>
+function runAmortization() {
+    const A = parseFloat(document.getElementById('lAmount').value);
+    const T = parseFloat(document.getElementById('lTerm').value);
+    const R = parseFloat(document.getElementById('lRate').value);
+    
+    const res = CalculatorLogic.calculateLoan(A, R, T);
+
+    document.getElementById('resMonthly').innerText = '$' + res.monthly.toFixed(2);
+    document.getElementById('resInterest').innerText = '$' + res.totalInterest.toFixed(2);
+    document.getElementById('resTotal').innerText = '$' + res.totalPayment.toFixed(2);
+    
+    const chartHtml = UIComponents.generatePieChart([
+        { label: 'Principal', value: A, color: '#0052cc' },
+        { label: 'Interest', value: res.totalInterest, color: '#ff9933' }
+    ]);
+    document.getElementById('pieChartContainer').innerHTML = chartHtml;
+
+    const tbody = document.getElementById('scheduleBody');
+    tbody.innerHTML = res.schedule.filter((_, i) => i % 12 === 0 || i === res.schedule.length - 1).map(row => `
+        <tr>
+            <td align="center">${row.month}</td>
+            <td>$${row.interest.toFixed(2)}</td>
+            <td>$${row.principal.toFixed(2)}</td>
+            <td>$${row.balance.toFixed(2)}</td>
+        </tr>
+    `).join('') + `<tr><td colspan="4" style="text-align:center; font-size:12px; color:#999;">Showing annual milestones.</td></tr>`;
+
+    document.getElementById('visualArea').style.display = 'block';
+    document.getElementById('lResult').style.display = 'block';
+    document.getElementById('scheduleArea').style.display = 'block';
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

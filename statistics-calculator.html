@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistics Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html" style="color:black; font-weight:800;">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="math-calculators.html">Math</a> / Statistics Calculator</div>
+        <h1>Statistics Calculator</h1>
+        
+        <p>Please provide numbers separated by comma (e.g., 1, 2, 3, 4, 5).</p>
+        <div class="form-wrapper">
+            <textarea id="statInput" style="width:100%; height:100px; padding:10px; border:1px solid #ccc; border-radius:4px;">10, 2, 38, 23, 38, 23, 21</textarea>
+            <button class="calc-btn" onclick="runStats()" style="margin-top:10px;">Calculate</button>
+
+            <div id="statResult" class="result-box" style="display:none; margin-top:20px;">
+                <p><strong>Count (n):</strong> <span id="resCount"></span></p>
+                <p><strong>Sum:</strong> <span id="resSum"></span></p>
+                <p><strong>Mean:</strong> <span id="resMean"></span></p>
+                <p><strong>Median:</strong> <span id="resMedian"></span></p>
+                <p><strong>Mode:</strong> <span id="resMode"></span></p>
+                <p><strong>Range:</strong> <span id="resRange"></span></p>
+                <p><strong>Min:</strong> <span id="resMin"></span></p>
+                <p><strong>Max:</strong> <span id="resMax"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function runStats() {
+    const input = document.getElementById('statInput').value;
+    const nums = input.split(/[\s,]+/).map(n => parseFloat(n)).filter(n => !isNaN(n));
+    if (nums.length === 0) {
+        alert("Please enter some numbers.");
+        return;
+    }
+    const res = CalculatorLogic.calculateStatistics(nums);
+    document.getElementById('resCount').innerText = res.count;
+    document.getElementById('resSum').innerText = res.sum;
+    document.getElementById('resMean').innerText = res.mean.toFixed(4);
+    document.getElementById('resMedian').innerText = res.median;
+    document.getElementById('resMode').innerText = Array.isArray(res.mode) ? res.mode.join(', ') : res.mode;
+    document.getElementById('resRange').innerText = res.range;
+    document.getElementById('resMin').innerText = res.min;
+    document.getElementById('resMax').innerText = res.max;
+    document.getElementById('statResult').style.display = 'block';
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

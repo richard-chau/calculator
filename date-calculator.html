@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Date Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html" style="color:black; font-weight:800;">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="other-calculators.html">Other</a> / Date Calculator</div>
+        <h1>Date Calculator</h1>
+        <p>Find the number of days, weeks, months, and years between two dates.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Start Date</td><td><input type="date" id="d1" value="2024-01-01" style="width:200px"></td></tr>
+                <tr><td>End Date</td><td><input type="date" id="d2" value="2026-01-14" style="width:200px"></td></tr>
+                <tr><td>Include End Day</td><td><input type="checkbox" id="dInclude" checked style="width:20px; height:20px;"></td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateDateInterval()">Calculate</button></td></tr>
+            </table>
+
+            <div id="dateResult" class="result-box" style="display:none;">
+                <h3>Result:</h3>
+                <p id="resDateDiff" style="font-size:1.2rem; font-weight:bold; color:green;"></p>
+                <p>Total: <strong id="resTotalDays"></strong></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Other Tools</div>
+        <a href="age-calculator.html" class="sidelink">Age Calculator</a>
+        <a href="date-calculator.html" class="sidelink" style="font-weight:bold;">Date Calculator</a>
+        <a href="random-number-generator.html" class="sidelink">Random Number Generator</a>
+    </div>
+</div>
+
+<div id="footer">
+    <p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

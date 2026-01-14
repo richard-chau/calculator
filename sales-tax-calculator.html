@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sales Tax Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Sales Tax Calculator</div>
+        <h1>Sales Tax Calculator</h1>
+        <p>Calculate the final price after tax, the tax rate, or the original price.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Before Tax Price</td><td><input type="number" id="stBefore" value="100" step="0.01"> $</td></tr>
+                <tr><td>Sales Tax Rate</td><td><input type="number" id="stRate" value="8.25" step="0.001"> %</td></tr>
+                <tr><td>After Tax Price</td><td><input type="number" id="stAfter" step="0.01"> $</td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateSalesTax()">Calculate</button></td></tr>
+            </table>
+
+            <div id="stResult" class="result-box" style="display:none;">
+                <h3>Tax Amount: <span id="stTaxAmount" style="color:var(--primary-color)"></span></h3>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Financial Tools</div>
+        <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+        <a href="salary-calculator.html" class="sidelink">Salary Calculator</a>
+        <a href="sales-tax-calculator.html" class="sidelink" style="font-weight:bold;">Sales Tax Calculator</a>
+    </div>
+</div>
+
+<div id="footer">
+    <p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Calculator - Calculator.net Clone</title>
+    <meta name="description" content="Calculate monthly loan payments, interest rates, and total costs for personal loans.">
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Loan Calculator</div>
+        <h1>Loan Calculator</h1>
+        <p>This loan calculator can be used for any fixed-rate loan, such as personal loans or auto loans.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Loan Amount</td>
+                    <td><input type="number" id="lAmount" value="50000"> $</td>
+                </tr>
+                <tr>
+                    <td>Loan Term</td>
+                    <td><input type="number" id="lTerm" value="5"> years</td>
+                </tr>
+                <tr>
+                    <td>Interest Rate</td>
+                    <td><input type="number" id="lRate" value="6.0" step="0.01"> %</td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" style="padding:15px;">
+                        <button class="calc-btn" onclick="calculateLoan()">Calculate</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="lResult" class="result-box" style="display:none;">
+                <h3>Monthly Payment: <span id="resLMonthly" style="color:green"></span></h3>
+                <div class="result-row"><strong>Total Interest:</strong> <span id="resLInterest"></span></div>
+                <div class="result-row"><strong>Total Cost:</strong> <span id="resLTotal"></span></div>
+            </div>
+
+            <!-- Amortization Schedule Table -->
+            <div id="scheduleArea" style="display:none; margin-top:40px;">
+                <h2>Amortization Schedule</h2>
+                <div style="max-height:400px; overflow-y:auto; border:1px solid var(--border-color); border-radius:8px;">
+                    <table class="form-table" style="width:100%; border:none; border-radius:0;">
+                        <thead style="position:sticky; top:0; background:white;">
+                            <tr style="background:#f4f4f4;">
+                                <th>Month</th>
+                                <th>Interest</th>
+                                <th>Principal</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="margin-top:40px; border-top: 1px solid #ccc; padding-top:20px;">
+                <h2>Loan Calculator FAQ</h2>
+                <div class="faq-item">
+                    <p><strong>What is an amortization schedule?</strong></p>
+                    <p>An amortization schedule is a complete table of periodic loan payments, showing the amount of principal and the amount of interest that comprise each payment until the loan is paid off at the end of its term.</p>
+                </div>
+                <div class="faq-item">
+                    <p><strong>How does interest rate affect my loan?</strong></p>
+                    <p>A higher interest rate means you will pay more over the life of the loan. Even a small difference in the interest rate can result in significant savings or costs over several years.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box">
+            <div class="right-box-header">Financial Calculators</div>
+            <div class="right-box-content">
+                <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+                <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+                <a href="percentage-calculator.html" class="sidelink">Percentage Calculator</a>
+            </div>
+        </div>
+        <div class="right-box">
+            <div class="right-box-header">Other Calculators</div>
+            <div class="right-box-content">
+                <a href="age-calculator.html" class="sidelink">Age Calculator</a>
+                <a href="bmi-calculator.html" class="sidelink">BMI Calculator</a>
+            </div>
+        </div>
+    </div>
+    <div style="clear:both;"></div>
+</div>
+
+<div id="footer" style="background:#203a72; color:white; padding:20px; margin-top:20px; text-align:center; font-size:12px;">
+    &copy; 2026 Calculator.net Clone.
+</div>
+
+<script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+<script src="search.js"></script>
+</body>
+</html>
