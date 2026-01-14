@@ -87,3 +87,5 @@ commission-calculator.html
 /college-cost-calculator.html
 /conception-calculator.html
 /credit-card-payoff-calculator.html
+/day-of-the-week-calculator.html
+/tip-calculator.html

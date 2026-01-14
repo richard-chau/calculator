@@ -39,4 +39,8 @@ Current clone provides core mathematical logic, basic UI structure, and advanced
     - **Conversion Calculator:** Length, Weight, and Temperature conversion.
     - **Compound Interest Calculator:** Advanced compounding with contributions.
     - **Finance Calculator (TVM):** Time Value of Money (N, I/Y, PV, PMT, FV) solver.
+    - **Bond Calculator:** Calculate bond price, yield, and total payments.
+    - **Bra Size Calculator:** Calculate bra size in US, UK, and EU systems.
+    - **Day of the Week Calculator:** Determine the day of the week for any date with leap year and day-of-year info.
+    - **Tip Calculator:** Calculate tips and split bills among multiple people.
 - **Verification:** Unit tests and smoke tests added for all new calculators.

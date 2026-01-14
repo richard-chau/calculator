@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Day of the Week Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html" style="color:black; font-weight:800;">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="other-calculators.html">Other</a> / Day of the Week Calculator</div>
+        <h1>Day of the Week Calculator</h1>
+        <p>Find the day of the week for any date and discover more facts about that date.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Target Date</td><td><input type="date" id="targetDate" value="2026-01-14" style="width:200px"></td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateDayOfWeek()">Calculate</button></td></tr>
+            </table>
+
+            <div id="dowResult" class="result-box" style="display:none;">
+                <h3>Result:</h3>
+                <p id="resDayName" style="font-size:2rem; font-weight:bold; color:green; margin:10px 0;"></p>
+                <table class="form-table" style="width:100%; border-collapse:collapse;">
+                    <tr><td style="border-bottom:1px solid #ddd; padding:8px;">Is Leap Year?</td><td id="resIsLeap" style="border-bottom:1px solid #ddd; padding:8px; font-weight:bold;"></td></tr>
+                    <tr><td style="border-bottom:1px solid #ddd; padding:8px;">Day of the Year</td><td id="resDayOfYear" style="border-bottom:1px solid #ddd; padding:8px; font-weight:bold;"></td></tr>
+                    <tr><td style="border-bottom:1px solid #ddd; padding:8px;">Days Remaining in Year</td><td id="resDaysRemaining" style="border-bottom:1px solid #ddd; padding:8px; font-weight:bold;"></td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2>The Gregorian Calendar</h2>
+            <p>The Gregorian calendar is the most widely used civil calendar in the world today. It was introduced by Pope Gregory XIII in October 1582 as a modification of, and replacement for, the Julian calendar.</p>
+            <p>Leap years occur every four years, except for years that are divisible by 100 but not by 400. This correction makes the average calendar year 365.2425 days long, approximating the 365.2422 day tropical year.</p>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Other Tools</div>
+        <a href="age-calculator.html" class="sidelink">Age Calculator</a>
+        <a href="date-calculator.html" class="sidelink">Date Calculator</a>
+        <a href="day-of-the-week-calculator.html" class="sidelink" style="font-weight:bold;">Day of the Week Calculator</a>
+        <a href="random-number-generator.html" class="sidelink">Random Number Generator</a>
+    </div>
+</div>
+
+<div id="footer">
+    <p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

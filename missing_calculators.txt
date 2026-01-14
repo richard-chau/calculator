@@ -1,5 +1,4 @@
 /currency-calculator.html
-/day-of-the-week-calculator.html
 /debt-consolidation-calculator.html
 /debt-payoff-calculator.html
 /debt-ratio-calculator.html
@@ -93,7 +92,6 @@
 /time-card-calculator.html
 /time-duration-calculator.html
 /time-zone-calculator.html
-/tip-calculator.html
 /tire-size-calculator.html
 /va-mortgage-calculator.html
 /voltage-drop-calculator.html

@@ -72,3 +72,11 @@ Create a minimalist, robust client-side calculator using vanilla HTML/CSS/JS wit
 - **Testing**: Added unit tests in `tests/bond_calculator.test.js` and `tests/bra_size_calculator.test.js`.
 - **Verification**: Ran all 245 tests; 100% pass rate confirmed. Total implemented calculators reached 43+.
 
+### [2026-01-14] - Continued Expansion: Added Day of the Week and Tip Calculators
+- **Implemented**: Day of the Week Calculator and Tip Calculator.
+- **Logic**: Added `calculateDayOfWeek` and `calculateTip` to `core_logic.js`.
+- **UI**: Created `day-of-the-week-calculator.html` and `tip-calculator.html`.
+- **Integration**: Updated `other-calculators.html` and search index in `data/calculators.js`.
+- **Testing**: Added unit tests in `tests/day_of_the_week_calculator.test.js` and `tests/tip_calculator.test.js`.
+- **Verification**: Ran all tests including new ones; 100% pass rate confirmed. Total implemented calculators reached 45+.
+

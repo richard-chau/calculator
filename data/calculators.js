@@ -550,5 +550,39 @@ const CALCULATORS = {
                 'Area': res.area.toFixed(2)
             };
         }
+    },
+    'day-of-the-week': {
+        title: 'Day of the Week Calculator',
+        category: 'Other',
+        description: 'Find the day of the week for any date.',
+        fields: [
+            { id: 'date', label: 'Target Date', type: 'text', default: '2026-01-14' }
+        ],
+        calculate: (vals) => {
+            const res = CalculatorLogic.calculateDayOfWeek(vals.date);
+            if (!res) return { 'Error': 'Invalid Date' };
+            return {
+                'Day': res.dayName,
+                'Leap Year': res.isLeapYear ? 'Yes' : 'No'
+            };
+        }
+    },
+    'tip': {
+        title: 'Tip Calculator',
+        category: 'Other',
+        description: 'Calculate tips and split bills.',
+        fields: [
+            { id: 'bill', label: 'Bill Amount', type: 'money', default: 50 },
+            { id: 'tip', label: 'Tip Percentage', type: 'percent', default: 15 },
+            { id: 'people', label: 'Number of People', type: 'number', default: 1 }
+        ],
+        calculate: (vals) => {
+            const res = CalculatorLogic.calculateTip(vals.bill, vals.tip, vals.people);
+            return {
+                'Tip Amount': '$' + res.tipAmount.toFixed(2),
+                'Total Bill': '$' + res.total.toFixed(2),
+                'Per Person': '$' + res.totalPerPerson.toFixed(2)
+            };
+        }
     }
 };

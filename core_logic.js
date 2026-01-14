@@ -860,6 +860,34 @@
         return { totalDays, years, months, days };
     };
 
+    CalculatorLogic.calculateDayOfWeek = function(dateStr) {
+        const date = new Date(dateStr);
+        if (isNaN(date.getTime())) return null;
+        
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const dayName = days[date.getDay()];
+        
+        const year = date.getFullYear();
+        const isLeapYear = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+        
+        const start = new Date(date.getFullYear(), 0, 0);
+        const diff = date - start;
+        const oneDay = 1000 * 60 * 60 * 24;
+        const dayOfYear = Math.floor(diff / oneDay);
+        
+        const end = new Date(date.getFullYear(), 11, 31);
+        const diffEnd = end - date;
+        const daysRemaining = Math.floor(diffEnd / oneDay);
+
+        return {
+            dayName,
+            isLeapYear,
+            dayOfYear,
+            daysRemaining,
+            year
+        };
+    };
+
     CalculatorLogic.addSubtractDate = function(startDateStr, years, months, weeks, days, op = 'add') {
         const date = new Date(startDateStr);
         if (isNaN(date)) return null;
@@ -1054,6 +1082,20 @@
                 gross: amount
             };
         }
+    };
+
+    CalculatorLogic.calculateTip = function(bill, tipPct, people) {
+        const tipAmount = bill * (tipPct / 100);
+        const total = bill + tipAmount;
+        const tipPerPerson = tipAmount / people;
+        const totalPerPerson = total / people;
+
+        return {
+            tipAmount,
+            total,
+            tipPerPerson,
+            totalPerPerson
+        };
     };
 
     CalculatorLogic.calculateMortgagePayoff = function(price, down, rate, termYears, extraMonthly) {

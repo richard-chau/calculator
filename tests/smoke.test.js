@@ -166,6 +166,15 @@ describe('System Smoke Tests - All Pages', () => {
         expect(document.getElementById('resTotalDays').innerText).toMatch(/367 days/); // Leap year 2024 + include end day
     });
 
+    test('Day of the Week UI', () => {
+        loadHTML('day-of-the-week-calculator.html');
+        document.getElementById('targetDate').value = '2026-01-14';
+        window.calculateDayOfWeek();
+        expect(document.getElementById('dowResult').style.display).toBe('block');
+        expect(document.getElementById('resDayName').innerText).toBe('Wednesday');
+        expect(document.getElementById('resIsLeap').innerText).toBe('No');
+    });
+
     test('Add/Subtract Date UI', () => {
         loadHTML('date-calculator.html');
         document.getElementById('adsStart').value = '2026-01-14';
@@ -292,6 +301,17 @@ describe('System Smoke Tests - All Pages', () => {
         window.calculateZScore();
         expect(document.getElementById('zResult').style.display).toBe('block');
         expect(document.getElementById('resZScore').innerText).toBe('0.6667');
+    });
+
+    test('Tip Calculator UI', () => {
+        loadHTML('tip-calculator.html');
+        document.getElementById('tBill').value = '100';
+        document.getElementById('tTip').value = '15';
+        document.getElementById('tPeople').value = '2';
+        window.calculateTip();
+        expect(document.getElementById('tipResult').style.display).toBe('block');
+        expect(document.getElementById('resTipAmount').innerText).toBe('$15.00');
+        expect(document.getElementById('resTotalPerPerson').innerText).toBe('$57.50');
     });
 
     test('Time Calculator UI', () => {

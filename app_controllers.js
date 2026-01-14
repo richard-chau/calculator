@@ -380,6 +380,20 @@
             }
         },
 
+        calculateDayOfWeek: function() {
+            if (!Logic) return;
+            const dateStr = document.getElementById('targetDate').value;
+            const res = Logic.calculateDayOfWeek(dateStr);
+            if (!res) return;
+
+            document.getElementById('resDayName').innerText = res.dayName;
+            document.getElementById('resIsLeap').innerText = res.isLeapYear ? 'Yes' : 'No';
+            document.getElementById('resDayOfYear').innerText = res.dayOfYear;
+            document.getElementById('resDaysRemaining').innerText = res.daysRemaining;
+            
+            document.getElementById('dowResult').style.display = 'block';
+        },
+
         addSubtractDate: function() {
             if (!Logic) return;
             const start = document.getElementById('adsStart').value;
@@ -602,6 +616,22 @@
             document.getElementById('resVVAT').innerText = '$' + res.vat.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
             document.getElementById('resVGross').innerText = '$' + res.gross.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
             document.getElementById('vatResult').style.display = 'block';
+        },
+
+        calculateTip: function() {
+            if (!Logic) return;
+            const bill = parseFloat(document.getElementById('tBill').value);
+            const tipPct = parseFloat(document.getElementById('tTip').value);
+            const people = parseInt(document.getElementById('tPeople').value) || 1;
+
+            const res = Logic.calculateTip(bill, tipPct, people);
+
+            document.getElementById('resTipAmount').innerText = '$' + res.tipAmount.toFixed(2);
+            document.getElementById('resTotalBill').innerText = '$' + res.total.toFixed(2);
+            document.getElementById('resTipPerPerson').innerText = '$' + res.tipPerPerson.toFixed(2);
+            document.getElementById('resTotalPerPerson').innerText = '$' + res.totalPerPerson.toFixed(2);
+            
+            document.getElementById('tipResult').style.display = 'block';
         },
 
         calculateSavings: function() {
