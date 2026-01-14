@@ -195,4 +195,34 @@ describe('System Smoke Tests - All Pages', () => {
         expect(document.getElementById('invResult').style.display).toBe('block');
         expect(document.getElementById('resInvTotal').innerText).not.toBe('');
     });
+
+    test('Simple Interest UI', () => {
+        loadHTML('simple-interest-calculator.html');
+        document.getElementById('siPrincipal').value = '10000';
+        document.getElementById('siRate').value = '5';
+        document.getElementById('siTerm').value = '10';
+        window.calculateSimpleInterest();
+        expect(document.getElementById('siResult').style.display).toBe('block');
+        expect(document.getElementById('resSITotal').innerText).toBe('$15,000.00');
+    });
+
+    test('CD UI', () => {
+        loadHTML('cd-calculator.html');
+        document.getElementById('cdPrincipal').value = '10000';
+        document.getElementById('cdRate').value = '4.5';
+        document.getElementById('cdTerm').value = '12';
+        document.getElementById('cdFreq').value = '12';
+        window.calculateCD();
+        expect(document.getElementById('cdResult').style.display).toBe('block');
+        expect(document.getElementById('resCDTotal').innerText).toBe('$10,459.40');
+    });
+
+    test('Discount UI', () => {
+        loadHTML('discount-calculator.html');
+        document.getElementById('dPrice').value = '100';
+        document.getElementById('dRate').value = '20';
+        window.calculateDiscount();
+        expect(document.getElementById('dResult').style.display).toBe('block');
+        expect(document.getElementById('resDFinal').innerText).toBe('$80.00');
+    });
 });

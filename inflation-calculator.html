@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inflation Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Inflation Calculator</div>
+        <h1>Inflation Calculator</h1>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Amount</td><td><input type="number" id="iAmount" value="100"> $</td></tr>
+                <tr><td>Years</td><td><input type="number" id="iYears" value="10"></td></tr>
+                <tr><td>Annual Inflation Rate</td><td><input type="number" id="iRate" value="3" step="0.1"> %</td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="runInflationCalc()">Calculate</button></td></tr>
+            </table>
+
+            <div id="iResult" class="result-box" style="display:none;">
+                <h3>Future Value: <span id="resValue" style="color:green"></span></h3>
+                <p>Cumulative Inflation: <span id="resCumulative"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function runInflationCalc() {
+    const amount = parseFloat(document.getElementById('iAmount').value);
+    const years = parseFloat(document.getElementById('iYears').value);
+    const rate = parseFloat(document.getElementById('iRate').value);
+
+    const res = CalculatorLogic.calculateInflation(amount, years, rate);
+
+    document.getElementById('iResult').style.display = 'block';
+    document.getElementById('resValue').innerText = '$' + res.finalValue.toFixed(2);
+    document.getElementById('resCumulative').innerText = res.cumulativeInflation.toFixed(2) + "%";
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

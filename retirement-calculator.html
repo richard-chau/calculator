@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Retirement Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Retirement Calculator</div>
+        <h1>Retirement Calculator</h1>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Current Age</td><td><input type="number" id="cAge" value="30"></td></tr>
+                <tr><td>Retirement Age</td><td><input type="number" id="rAge" value="65"></td></tr>
+                <tr><td>Current Savings</td><td><input type="number" id="cSavings" value="50000"> $</td></tr>
+                <tr><td>Monthly Contribution</td><td><input type="number" id="mContrib" value="1000"> $</td></tr>
+                <tr><td>Annual Return</td><td><input type="number" id="aReturn" value="7" step="0.1"> %</td></tr>
+                <tr><td>Annual Inflation</td><td><input type="number" id="aInflation" value="3" step="0.1"> %</td></tr>
+                <tr><td>Monthly Expense (Today's $)</td><td><input type="number" id="mExpense" value="4000"> $</td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="runRetireCalc()">Calculate</button></td></tr>
+            </table>
+
+            <div id="rResult" class="result-box" style="display:none;">
+                <h3>Total at Retirement: <span id="resTotal" style="color:green"></span></h3>
+                <p>Future Monthly Expense: <span id="resExpense"></span></p>
+                <p>Savings will last for: <span id="resLast" style="font-weight:bold"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function runRetireCalc() {
+    const cAge = parseFloat(document.getElementById('cAge').value);
+    const rAge = parseFloat(document.getElementById('rAge').value);
+    const cSavings = parseFloat(document.getElementById('cSavings').value);
+    const mContrib = parseFloat(document.getElementById('mContrib').value);
+    const aReturn = parseFloat(document.getElementById('aReturn').value);
+    const aInflation = parseFloat(document.getElementById('aInflation').value);
+    const mExpense = parseFloat(document.getElementById('mExpense').value);
+
+    const res = CalculatorLogic.calculateRetirement(cAge, rAge, cSavings, mContrib, aReturn, aInflation, mExpense);
+
+    document.getElementById('rResult').style.display = 'block';
+    document.getElementById('resTotal').innerText = '$' + res.totalAtRetirement.toLocaleString(undefined, {maximumFractionDigits: 0});
+    document.getElementById('resExpense').innerText = '$' + res.futureMonthlyExpense.toLocaleString(undefined, {maximumFractionDigits: 0});
+    document.getElementById('resLast').innerText = res.yearsLasted.toFixed(1) + " years";
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

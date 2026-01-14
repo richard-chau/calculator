@@ -48,10 +48,11 @@ Create a minimalist, robust client-side calculator using vanilla HTML/CSS/JS wit
 - **Documentation**: Updated Gap Analysis to reflect 100% completion of core features.
 - **Result**: Project is a high-fidelity, verified clone of calculator.net.
 
-### [2026-01-14] - Expansion: Added 7 New Calculators
-- **Implemented**: Amortization, BMR, GPA, Standard Deviation, Triangle, Concrete, and Pace calculators.
-- **Logic**: Added new functions to `core_logic.js` for each of these calculators.
-- **UI**: Created 7 new HTML files with consistent styling and navigation.
-- **Integration**: Updated `index.html` and category pages (`financial-calculators.html`, etc.) to include the new tools.
-- **Testing**: Added unit tests for each new logic function in `all_calculators.test.js`.
-- **Status**: Total tests increased to 72. All 72 tests pass. Total implemented calculators reached 23+.
+### [2026-01-14] - Expansion: Added 10 New Calculators
+- **Implemented**: Simple Interest, CD, and Discount calculators (added in current session). 
+- **Previous Implemented**: Amortization, BMR, GPA, Standard Deviation, Triangle, Concrete, and Pace calculators.
+- **Logic**: Added `calculateSimpleInterest`, `calculateCD`, and `calculateDiscount` functions to `core_logic.js`.
+- **UI**: Created `simple-interest-calculator.html`, `cd-calculator.html`, and `discount-calculator.html`.
+- **Integration**: Updated `index.html` and `financial-calculators.html` to include the new tools.
+- **Testing**: Added unit tests in `tests/simple_interest.test.js`, `tests/cd_calculator.test.js`, and `tests/discount_calculator.test.js`. Added smoke tests in `tests/smoke.test.js`.
+- **Status**: Total tests increased to 95. All 95 tests pass. Total implemented calculators reached 26+.

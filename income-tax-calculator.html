@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Income Tax Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Income Tax Calculator</div>
+        <h1>Income Tax Calculator</h1>
+        <p>Estimate your 2024 US Federal Income Tax.</p>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Gross Income</td><td><input type="number" id="tIncome" value="50000"> $</td></tr>
+                <tr><td>Filing Status</td><td>
+                    <select id="tStatus">
+                        <option value="single">Single</option>
+                        <option value="married">Married Filing Jointly</option>
+                    </select>
+                </td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="runTaxCalc()">Calculate</button></td></tr>
+            </table>
+
+            <div id="tResult" class="result-box" style="display:none;">
+                <h3>Total Tax: <span id="resTax" style="color:red"></span></h3>
+                <p>Taxable Income: <span id="resTaxable"></span></p>
+                <p>Effective Tax Rate: <span id="resRate"></span></p>
+                <p>Take Home Pay: <span id="resTakeHome" style="color:green; font-weight:bold"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function runTaxCalc() {
+    const income = parseFloat(document.getElementById('tIncome').value);
+    const status = document.getElementById('tStatus').value;
+
+    const res = CalculatorLogic.calculateIncomeTax(income, status);
+
+    document.getElementById('tResult').style.display = 'block';
+    document.getElementById('resTax').innerText = '$' + res.tax.toLocaleString(undefined, {maximumFractionDigits: 0});
+    document.getElementById('resTaxable').innerText = '$' + res.taxableIncome.toLocaleString(undefined, {maximumFractionDigits: 0});
+    document.getElementById('resRate').innerText = res.effectiveRate.toFixed(2) + "%";
+    document.getElementById('resTakeHome').innerText = '$' + res.takeHome.toLocaleString(undefined, {maximumFractionDigits: 0});
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

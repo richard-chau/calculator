@@ -171,6 +171,48 @@
             document.getElementById('intResult').style.display = 'block';
         },
 
+        calculateSimpleInterest: function() {
+            if (!Logic) return;
+            const p = parseFloat(document.getElementById('siPrincipal').value);
+            const r = parseFloat(document.getElementById('siRate').value);
+            const t = parseFloat(document.getElementById('siTerm').value);
+            const res = Logic.calculateSimpleInterest(p, r, t);
+            document.getElementById('resSITotal').innerText = '$' + res.total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('resSIInt').innerText = '$' + res.interest.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('siResult').style.display = 'block';
+        },
+
+        calculateCD: function() {
+            if (!Logic) return;
+            const p = parseFloat(document.getElementById('cdPrincipal').value);
+            const r = parseFloat(document.getElementById('cdRate').value);
+            const t = parseFloat(document.getElementById('cdTerm').value); // Months
+            const f = parseInt(document.getElementById('cdFreq').value);
+            const tx = parseFloat(document.getElementById('cdTax').value || 0);
+
+            const res = Logic.calculateCD(p, t, r, f, tx);
+
+            document.getElementById('resCDTotal').innerText = '$' + res.total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('resCDInt').innerText = '$' + res.interest.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            if (tx > 0) {
+                document.getElementById('resCDNetTotal').innerText = '$' + res.netTotal.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                document.getElementById('cdTaxRow').style.display = 'table-row';
+            } else {
+                document.getElementById('cdTaxRow').style.display = 'none';
+            }
+            document.getElementById('cdResult').style.display = 'block';
+        },
+
+        calculateDiscount: function() {
+            if (!Logic) return;
+            const p = parseFloat(document.getElementById('dPrice').value);
+            const r = parseFloat(document.getElementById('dRate').value);
+            const res = Logic.calculateDiscount(p, r);
+            document.getElementById('resDFinal').innerText = '$' + res.finalPrice.toFixed(2);
+            document.getElementById('resDSavings').innerText = '$' + res.savings.toFixed(2);
+            document.getElementById('dResult').style.display = 'block';
+        },
+
         calculateSalary: function() {
             if (!Logic) return;
             const amount = parseFloat(document.getElementById('sAmount').value);

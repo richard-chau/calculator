@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Calculator - Calculator.net Clone</title>
+    <meta name="description" content="Calculate monthly payment, loan amount, term or interest rate.">
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Payment Calculator</div>
+        <h1>Payment Calculator</h1>
+        <p>Use this calculator to solve for any one of the following variables: monthly payment, loan amount, or loan term.</p>
+
+        <div class="form-wrapper">
+            <div style="margin-bottom: 20px;">
+                I want to calculate: 
+                <select id="calcType" onchange="updateForm()">
+                    <option value="payment">Monthly Payment</option>
+                    <option value="amount">Loan Amount</option>
+                    <option value="term">Loan Term</option>
+                </select>
+            </div>
+
+            <table class="form-table">
+                <tr id="rowAmount">
+                    <td>Loan Amount</td>
+                    <td><input type="number" id="pAmount" value="10000"> $</td>
+                </tr>
+                <tr id="rowTerm">
+                    <td>Loan Term</td>
+                    <td><input type="number" id="pTerm" value="5"> years</td>
+                </tr>
+                <tr id="rowRate">
+                    <td>Interest Rate</td>
+                    <td><input type="number" id="pRate" value="6.0" step="0.01"> %</td>
+                </tr>
+                <tr id="rowPayment" style="display:none;">
+                    <td>Monthly Payment</td>
+                    <td><input type="number" id="pPayment" value="193.33"> $</td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" style="padding:15px;">
+                        <button class="calc-btn" onclick="runPaymentCalc()">Calculate</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="pResult" class="result-box" style="display:none;">
+                <h3 id="resTitle">Result: <span id="resValue" style="color:green"></span></h3>
+                <div class="result-row"><strong>Total Interest:</strong> <span id="resPInterest"></span></div>
+                <div class="result-row"><strong>Total Cost:</strong> <span id="resPTotal"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box">
+            <div class="right-box-header">Financial Calculators</div>
+            <div class="right-box-content">
+                <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+                <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+                <a href="payment-calculator.html" class="sidelink" style="font-weight:bold;">Payment Calculator</a>
+            </div>
+        </div>
+    </div>
+    <div style="clear:both;"></div>
+</div>
+
+<script>
+function updateForm() {
+    const type = document.getElementById('calcType').value;
+    document.getElementById('rowAmount').style.display = (type === 'amount') ? 'none' : 'table-row';
+    document.getElementById('rowTerm').style.display = (type === 'term') ? 'none' : 'table-row';
+    document.getElementById('rowPayment').style.display = (type === 'payment') ? 'none' : 'table-row';
+}
+
+function runPaymentCalc() {
+    const type = document.getElementById('calcType').value;
+    const amount = parseFloat(document.getElementById('pAmount').value);
+    const term = parseFloat(document.getElementById('pTerm').value);
+    const rate = parseFloat(document.getElementById('pRate').value);
+    const payment = parseFloat(document.getElementById('pPayment').value);
+
+    const res = CalculatorLogic.calculatePayment(type, amount, term, rate, payment);
+
+    if (res.error) {
+        alert(res.error);
+        return;
+    }
+
+    document.getElementById('pResult').style.display = 'block';
+    if (type === 'payment') {
+        document.getElementById('resTitle').innerHTML = 'Monthly Payment: <span id="resValue" style="color:green">$' + res.payment.toFixed(2) + '</span>';
+    } else if (type === 'amount') {
+        document.getElementById('resTitle').innerHTML = 'Loan Amount: <span id="resValue" style="color:green">$' + res.amount.toFixed(2) + '</span>';
+    } else if (type === 'term') {
+        document.getElementById('resTitle').innerHTML = 'Loan Term: <span id="resValue" style="color:green">' + res.term.toFixed(2) + ' years</span>';
+    }
+    document.getElementById('resPInterest').innerText = '$' + res.interest.toFixed(2);
+    document.getElementById('resPTotal').innerText = '$' + res.total.toFixed(2);
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

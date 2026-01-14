@@ -106,6 +106,151 @@
         };
     };
 
+    CalculatorLogic.calculatePayment = function(type, amount, term, rate, payment) {
+        const r = (rate / 100) / 12;
+        const n = term * 12;
+
+        if (type === 'payment') {
+            const m = (r === 0) ? amount / n : amount * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            return { payment: m, total: m * n, interest: (m * n) - amount };
+        } else if (type === 'amount') {
+            const p = (r === 0) ? payment * n : payment * (Math.pow(1 + r, n) - 1) / (r * Math.pow(1 + r, n));
+            return { amount: p, total: payment * n, interest: (payment * n) - p };
+        } else if (type === 'term') {
+            if (r === 0) return { term: (amount / payment) / 12, total: amount, interest: 0 };
+            if (payment <= amount * r) return { error: "Payment too low to cover interest" };
+            const n_calc = Math.log(payment / (payment - amount * r)) / Math.log(1 + r);
+            return { term: n_calc / 12, total: payment * n_calc, interest: (payment * n_calc) - amount };
+        }
+        return null;
+    };
+
+    CalculatorLogic.calculateRetirement = function(currentAge, retireAge, currentSavings, monthlyContrib, annualReturn, inflation, monthlyExpense) {
+        let yearsToRetire = retireAge - currentAge;
+        let monthsToRetire = yearsToRetire * 12;
+        let monthlyReturn = (annualReturn / 100) / 12;
+        let monthlyInflation = (inflation / 100) / 12;
+        
+        let totalAtRetirement = currentSavings;
+        for (let i = 0; i < monthsToRetire; i++) {
+            totalAtRetirement = totalAtRetirement * (1 + monthlyReturn) + monthlyContrib;
+        }
+        
+        let futureMonthlyExpense = monthlyExpense * Math.pow(1 + monthlyInflation, monthsToRetire);
+        
+        let balance = totalAtRetirement;
+        let realMonthlyReturn = (1 + monthlyReturn) / (1 + monthlyInflation) - 1;
+
+        let n;
+        if (realMonthlyReturn <= 0) {
+            n = balance / futureMonthlyExpense;
+        } else if (futureMonthlyExpense <= balance * realMonthlyReturn) {
+            n = 1200; // Lasts 100+ years (practically forever)
+        } else {
+            n = -Math.log(1 - (balance * realMonthlyReturn) / futureMonthlyExpense) / Math.log(1 + realMonthlyReturn);
+        }
+
+        return {
+            totalAtRetirement,
+            futureMonthlyExpense,
+            yearsLasted: n / 12
+        };
+    };
+
+    CalculatorLogic.calculateInflation = function(amount, years, rate) {
+        const finalValue = amount * Math.pow(1 + rate / 100, years);
+        return { 
+            finalValue: finalValue, 
+            cumulativeInflation: ((finalValue - amount) / amount) * 100 
+        };
+    };
+
+    CalculatorLogic.calculateIncomeTax = function(income, status = 'single') {
+        const standardDeduction = status === 'single' ? 14600 : 29200;
+        let taxableIncome = Math.max(0, income - standardDeduction);
+        let tax = 0;
+
+        const brackets = [
+            { limit: 11600, rate: 0.10 },
+            { limit: 47150, rate: 0.12 },
+            { limit: 100525, rate: 0.22 },
+            { limit: 191950, rate: 0.24 },
+            { limit: 243725, rate: 0.32 },
+            { limit: 609350, rate: 0.35 },
+            { limit: Infinity, rate: 0.37 }
+        ];
+
+        let prevLimit = 0;
+        for (const bracket of brackets) {
+            if (taxableIncome > prevLimit) {
+                const amountInBracket = Math.min(taxableIncome, bracket.limit) - prevLimit;
+                tax += amountInBracket * bracket.rate;
+                prevLimit = bracket.limit;
+            } else {
+                break;
+            }
+        }
+
+        return {
+            taxableIncome,
+            tax,
+            effectiveRate: (tax / income) * 100,
+            takeHome: income - tax
+        };
+    };
+
+    CalculatorLogic.calculatePregnancy = function(lmpDateStr) {
+        const lmp = new Date(lmpDateStr);
+        if (isNaN(lmp.getTime())) return null;
+
+        const dueDate = new Date(lmp.getTime() + 280 * 24 * 60 * 60 * 1000);
+        const today = new Date();
+        const diff = today - lmp;
+        const weeks = Math.floor(diff / (7 * 24 * 60 * 60 * 1000));
+        const days = Math.floor((diff % (7 * 24 * 60 * 60 * 1000)) / (24 * 60 * 60 * 1000));
+
+        return {
+            dueDate,
+            currentProgress: { weeks, days },
+            trimester: weeks < 13 ? 1 : weeks < 27 ? 2 : 3
+        };
+    };
+
+    CalculatorLogic.calculateGrade = function(grades) {
+        let totalWeight = 0;
+        let totalWeightedScore = 0;
+        grades.forEach(g => {
+            const score = parseFloat(g.score);
+            const weight = parseFloat(g.weight);
+            if (!isNaN(score) && !isNaN(weight)) {
+                totalWeightedScore += score * (weight / 100);
+                totalWeight += weight;
+            }
+        });
+        return {
+            average: totalWeight === 0 ? 0 : (totalWeightedScore / (totalWeight / 100)),
+            totalWeight
+        };
+    };
+
+    CalculatorLogic.calculateTime = function(h1, m1, s1, h2, m2, s2, op = '+') {
+        const t1 = h1 * 3600 + m1 * 60 + s1;
+        const t2 = h2 * 3600 + m2 * 60 + s2;
+        let res = op === '+' ? t1 + t2 : t1 - t2;
+        
+        const h = Math.floor(Math.abs(res) / 3600);
+        const m = Math.floor((Math.abs(res) % 3600) / 60);
+        const s = Math.abs(res) % 60;
+        
+        return {
+            hours: h,
+            minutes: m,
+            seconds: s,
+            totalSeconds: res,
+            negative: res < 0
+        };
+    };
+
     CalculatorLogic.calculateAutoLoan = function(price, termMonths, rate, tax) {
         const taxedPrice = price * (1 + tax / 100);
         const r = (rate / 100) / 12;
@@ -118,6 +263,38 @@
         // frequency: 1 for annually, 12 for monthly, 4 for quarterly, etc.
         const amount = p * Math.pow(1 + (r / 100) / frequency, t * frequency);
         return { total: amount, interest: amount - p };
+    };
+
+    CalculatorLogic.calculateSimpleInterest = function(p, r, t) {
+        const interest = p * (r / 100) * t;
+        return {
+            interest: interest,
+            total: p + interest
+        };
+    };
+
+    CalculatorLogic.calculateCD = function(p, tMonths, rPct, compoundingFreq, taxPct) {
+        const tYears = tMonths / 12;
+        const r = rPct / 100;
+        const n = compoundingFreq;
+        const amount = p * Math.pow(1 + r/n, n * tYears);
+        const interest = amount - p;
+        const tax = interest * (taxPct / 100);
+        return {
+            total: amount,
+            interest: interest,
+            tax: tax,
+            netInterest: interest - tax,
+            netTotal: amount - tax
+        };
+    };
+
+    CalculatorLogic.calculateDiscount = function(price, discountPct) {
+        const savings = price * (discountPct / 100);
+        return {
+            savings: savings,
+            finalPrice: price - savings
+        };
     };
 
     CalculatorLogic.calculateInterestRate = function(p, a, t, frequency = 1) {

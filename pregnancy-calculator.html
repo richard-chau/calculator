@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pregnancy Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html" style="color:black; font-weight:800;">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="fitness-and-health-calculator.html">Fitness</a> / Pregnancy Calculator</div>
+        <h1>Pregnancy Calculator</h1>
+        <p>Calculate your due date based on the first day of your last menstrual period.</p>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Last Menstrual Period</td><td><input type="date" id="lmpDate"></td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="runPregnancyCalc()">Calculate</button></td></tr>
+            </table>
+
+            <div id="pregResult" class="result-box" style="display:none;">
+                <h3>Estimated Due Date: <span id="resDue" style="color:green"></span></h3>
+                <p>Current Progress: <span id="resProgress"></span></p>
+                <p>Trimester: <span id="resTrimester"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Set default date to 280 days ago approx
+const d = new Date();
+d.setDate(d.getDate() - 28); // 4 weeks ago
+document.getElementById('lmpDate').value = d.toISOString().split('T')[0];
+
+function runPregnancyCalc() {
+    const lmp = document.getElementById('lmpDate').value;
+    const res = CalculatorLogic.calculatePregnancy(lmp);
+
+    if (!res) return;
+
+    document.getElementById('pregResult').style.display = 'block';
+    document.getElementById('resDue').innerText = res.dueDate.toDateString();
+    document.getElementById('resProgress').innerText = res.currentProgress.weeks + " weeks, " + res.currentProgress.days + " days";
+    document.getElementById('resTrimester').innerText = res.trimester;
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

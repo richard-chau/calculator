@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CD Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / CD Calculator</div>
+        <h1>CD Calculator</h1>
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Deposit Amount</td><td><input type="number" id="cdPrincipal" value="10000"></td></tr>
+                <tr><td>CD Term (months)</td><td><input type="number" id="cdTerm" value="12"></td></tr>
+                <tr><td>Interest Rate (%)</td><td><input type="number" id="cdRate" value="4.5"></td></tr>
+                <tr><td>Compounding</td><td>
+                    <select id="cdFreq">
+                        <option value="1">Annually</option>
+                        <option value="4">Quarterly</option>
+                        <option value="12" selected>Monthly</option>
+                        <option value="365">Daily</option>
+                    </select>
+                </td></tr>
+                <tr><td>Tax Rate (%)</td><td><input type="number" id="cdTax" value="0"></td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateCD()">Calculate</button></td></tr>
+            </table>
+            <div id="cdResult" class="result-box" style="display:none;">
+                <h3>Total at Maturity: <span id="resCDTotal"></span></h3>
+                <p>Total Interest: <span id="resCDInt"></span></p>
+                <div id="cdTaxRow" style="display:none;">
+                    <p>After-tax Total: <span id="resCDNetTotal"></span></p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top:20px;">
+            <p>This CD calculator can help determine how much interest you will earn on a certificate of deposit (CD).</p>
+        </div>
+    </div>
+</div>
+<script src="search.js"></script>
+<div id="footer"><p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p></div>
+</body>
+</html>

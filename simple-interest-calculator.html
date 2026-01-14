@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Interest Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Simple Interest Calculator</div>
+        <h1>Simple Interest Calculator</h1>
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Principal</td><td><input type="number" id="siPrincipal" value="10000"></td></tr>
+                <tr><td>Rate (%)</td><td><input type="number" id="siRate" value="5"></td></tr>
+                <tr><td>Time (years)</td><td><input type="number" id="siTerm" value="10"></td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateSimpleInterest()">Calculate</button></td></tr>
+            </table>
+            <div id="siResult" class="result-box" style="display:none;"><h3>End Balance: <span id="resSITotal"></span></h3><p>Interest: <span id="resSIInt"></span></p></div>
+        </div>
+        
+        <div style="margin-top:20px;">
+            <p>Simple interest is a quick and easy method of calculating the interest charge on a loan. Simple interest is determined by multiplying the daily interest rate by the principal by the number of days that elapse between payments.</p>
+        </div>
+    </div>
+</div>
+<script src="search.js"></script>
+<div id="footer"><p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p></div>
+</body>
+</html>
