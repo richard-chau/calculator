@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Auto Lease Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Auto Lease Calculator</div>
+        <h1>Auto Lease Calculator</h1>
+        
+        <div class="form-wrapper" style="display:block; min-width:auto;">
+            <div style="display:flex; gap:40px; flex-wrap:wrap;">
+                <!-- Inputs -->
+                <div style="flex:1; min-width:300px;">
+                    <table class="form-table" style="width:100%; box-shadow:none;">
+                        <tr><td>Vehicle Price</td><td><input type="number" id="price" value="30000"> $</td></tr>
+                        <tr><td>Down Payment</td><td><input type="number" id="down" value="2000"> $</td></tr>
+                        <tr><td>Trade-in Allowance</td><td><input type="number" id="tradeIn" value="0"> $</td></tr>
+                        <tr><td>Sales Tax</td><td><input type="number" id="tax" value="7"> %</td></tr>
+                        <tr><td>Lease Term</td><td><input type="number" id="term" value="36"> months</td></tr>
+                        <tr><td>Money Factor</td><td><input type="number" id="mf" value="0.0025" step="0.0001"></td></tr>
+                        <tr><td>Residual Value</td><td><input type="number" id="residual" value="18000"> $</td></tr>
+                        <tr><td></td><td><button class="calc-btn" onclick="runLeaseCalc()">Calculate</button></td></tr>
+                    </table>
+                </div>
+
+                <!-- Visualization Area -->
+                <div id="visualArea" style="flex:1; min-width:250px; display:none;">
+                    <div id="pieChartContainer"></div>
+                    <div id="summaryText" style="margin-top:20px;"></div>
+                </div>
+            </div>
+
+            <!-- Results Summary Box -->
+        <div id="mResult" class="result-box" style="display:none;">
+            <h3>Monthly Payment: <span id="resMonthly"></span></h3>
+            <p>Base Payment: <span id="resBase"></span></p>
+            <p>Monthly Depreciation: <span id="resDep"></span></p>
+            <p>Monthly Finance Charge: <span id="resFin"></span></p>
+            <p>Total Lease Cost: <span id="resTotal"></span></p>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Financial Tools</div>
+        <a href="auto-lease-calculator.html" class="sidelink" style="font-weight:bold; color:black;">Auto Lease Calculator</a>
+        <a href="auto-loan-calculator.html" class="sidelink">Auto Loan Calculator</a>
+        <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+    </div>
+</div>
+
+<script>
+function runLeaseCalc() {
+    const price = parseFloat(document.getElementById('price').value);
+    const down = parseFloat(document.getElementById('down').value);
+    const tradeIn = parseFloat(document.getElementById('tradeIn').value);
+    const tax = parseFloat(document.getElementById('tax').value);
+    const term = parseFloat(document.getElementById('term').value);
+    const mf = parseFloat(document.getElementById('mf').value);
+    const residual = parseFloat(document.getElementById('residual').value);
+    
+    const res = CalculatorLogic.calculateAutoLease(price, down, tradeIn, tax, term, mf, residual);
+
+    // 1. Update Text Results
+    document.getElementById('resMonthly').innerText = '$' + res.totalMonthly.toFixed(2);
+    document.getElementById('resBase').innerText = '$' + res.basePayment.toFixed(2);
+    document.getElementById('resDep').innerText = '$' + res.monthlyDepreciation.toFixed(2);
+    document.getElementById('resFin').innerText = '$' + res.monthlyFinance.toFixed(2);
+    document.getElementById('resTotal').innerText = '$' + res.totalLeaseCost.toFixed(2);
+    
+    // 2. Render Pie Chart
+    const chartHtml = UIComponents.generatePieChart([
+        { label: 'Depreciation', value: res.monthlyDepreciation * term, color: '#0052cc' },
+        { label: 'Finance Charge', value: res.monthlyFinance * term, color: '#ff9933' },
+        { label: 'Sales Tax', value: (res.totalMonthly - res.basePayment) * term, color: '#28a745' }
+    ]);
+    document.getElementById('pieChartContainer').innerHTML = chartHtml;
+
+    // 3. Show everything
+    document.getElementById('visualArea').style.display = 'block';
+    document.getElementById('mResult').style.display = 'block';
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

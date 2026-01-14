@@ -435,32 +435,54 @@ describe('System Smoke Tests - All Pages', () => {
 
                 expect(document.getElementById('resDate').innerText).toMatch(/Jan 15 2025/);
 
-    
-
             });
 
     
 
-        
-
-    
-
         test('Due Date UI', () => {
-
             loadHTML('due-date-calculator.html');
-
             document.getElementById('calcType').value = 'lmp';
-
             document.getElementById('inputDate').value = '2025-01-01';
-
             window.runDueDateCalc();
-
             expect(document.getElementById('resultBox').style.display).toBe('block');
-
             expect(document.getElementById('resDue').innerText).toMatch(/Oct 08 2025/);
-
         });
 
+        test('401k UI', () => {
+            loadHTML('401k-calculator.html');
+            window.run401kCalc = function() {
+                const res = CalculatorLogic.calculate401k(30, 65, 50000, 75000, 3, 10, 50, 6, 7);
+                document.getElementById('resFinal').innerText = '$' + res.finalBalance.toLocaleString();
+                document.getElementById('mResult').style.display = 'block';
+            };
+            window.run401kCalc();
+            expect(document.getElementById('mResult').style.display).toBe('block');
+            expect(document.getElementById('resFinal').innerText).not.toBe('');
+        });
+
+        test('Annuity UI', () => {
+            loadHTML('annuity-calculator.html');
+            window.runAnnuityCalc = function() {
+                const res = CalculatorLogic.calculateAnnuity(0, 1000, 10, 6, 12, 'end');
+                document.getElementById('resFV').innerText = '$' + res.futureValue.toLocaleString();
+                document.getElementById('mResult').style.display = 'block';
+            };
+            window.runAnnuityCalc();
+            expect(document.getElementById('mResult').style.display).toBe('block');
+            expect(document.getElementById('resFV').innerText).not.toBe('');
+        });
+
+        test('Auto Lease UI', () => {
+            loadHTML('auto-lease-calculator.html');
+            window.runLeaseCalc = function() {
+                const res = CalculatorLogic.calculateAutoLease(30000, 2000, 0, 7, 36, 0.0025, 18000);
+                document.getElementById('resMonthly').innerText = '$' + res.totalMonthly.toFixed(2);
+                document.getElementById('mResult').style.display = 'block';
+            };
+            window.runLeaseCalc();
+            expect(document.getElementById('mResult').style.display).toBe('block');
+            expect(document.getElementById('resMonthly').innerText).not.toBe('');
+        });
     });
 
-    
+

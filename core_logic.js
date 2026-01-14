@@ -1139,6 +1139,89 @@
         };
     };
 
+    CalculatorLogic.calculate401k = function(currentAge, retireAge, currentBalance, annualSalary, salaryIncrease, contributionRate, employerMatch, employerMatchLimit, expectedReturn) {
+        let balance = currentBalance;
+        let salary = annualSalary;
+        const years = retireAge - currentAge;
+        const monthlyReturn = (expectedReturn / 100) / 12;
+        const yearlyData = [];
+
+        let totalContributions = 0;
+        let totalEmployerMatch = 0;
+
+        for (let year = 1; year <= years; year++) {
+            let yearlyContrib = 0;
+            let yearlyMatch = 0;
+            
+            for (let month = 1; month <= 12; month++) {
+                const monthlySalary = salary / 12;
+                const monthlyContrib = monthlySalary * (contributionRate / 100);
+                const monthlyMatch = Math.min(monthlySalary * (contributionRate / 100), monthlySalary * (employerMatchLimit / 100)) * (employerMatch / 100);
+                
+                balance = (balance * (1 + monthlyReturn)) + monthlyContrib + monthlyMatch;
+                
+                yearlyContrib += monthlyContrib;
+                yearlyMatch += monthlyMatch;
+                totalContributions += monthlyContrib;
+                totalEmployerMatch += monthlyMatch;
+            }
+
+            yearlyData.push({
+                year: year,
+                age: currentAge + year,
+                balance: balance,
+                contribution: yearlyContrib,
+                match: yearlyMatch
+            });
+
+            salary *= (1 + (salaryIncrease / 100));
+        }
+
+        return {
+            finalBalance: balance,
+            totalContributions,
+            totalEmployerMatch,
+            totalInterest: balance - currentBalance - totalContributions - totalEmployerMatch,
+            yearlyData
+        };
+    };
+
+    CalculatorLogic.calculateAnnuity = function(principal, pmt, years, rate, compounding = 12, timing = 'end') {
+        const r = (rate / 100) / compounding;
+        const n = years * compounding;
+        let fv;
+
+        if (r === 0) {
+            fv = principal + pmt * n;
+        } else {
+            const compoundFactor = Math.pow(1 + r, n);
+            const pmtFactor = (timing === 'end') ? (compoundFactor - 1) / r : ((compoundFactor - 1) / r) * (1 + r);
+            fv = principal * compoundFactor + pmt * pmtFactor;
+        }
+
+        return {
+            futureValue: fv,
+            totalPrincipal: principal + pmt * n,
+            totalInterest: fv - (principal + pmt * n)
+        };
+    };
+
+    CalculatorLogic.calculateAutoLease = function(price, down, tradeIn, tax, term, moneyFactor, residual) {
+        const capCost = price - down - tradeIn;
+        const monthlyDepreciation = (capCost - residual) / term;
+        const monthlyFinance = (capCost + residual) * moneyFactor;
+        const basePayment = monthlyDepreciation + monthlyFinance;
+        const totalMonthly = basePayment * (1 + tax / 100);
+
+        return {
+            basePayment,
+            totalMonthly,
+            totalLeaseCost: (totalMonthly * term) + down + tradeIn,
+            monthlyDepreciation,
+            monthlyFinance
+        };
+    };
+
     if (typeof module !== 'undefined' && module.exports) module.exports = CalculatorLogic;
     else root.CalculatorLogic = CalculatorLogic;
 })(typeof self !== 'undefined' ? self : this);

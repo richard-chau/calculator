@@ -262,6 +262,54 @@ const CALCULATORS = {
             };
         }
     },
+    '401k': {
+        title: '401k Calculator',
+        category: 'Financial',
+        description: 'Calculate your retirement savings in a 401k plan.',
+        fields: [
+            { id: 'age', label: 'Current Age', type: 'number', default: 30 },
+            { id: 'salary', label: 'Annual Salary', type: 'money', default: 75000 },
+            { id: 'contrib', label: 'Contribution Rate', type: 'percent', default: 10 }
+        ],
+        calculate: (vals) => {
+            const res = CalculatorLogic.calculate401k(vals.age, 65, 50000, vals.salary, 3, vals.contrib, 50, 6, 7);
+            return {
+                'Final Balance': '$' + res.finalBalance.toLocaleString(undefined, {maximumFractionDigits:0})
+            };
+        }
+    },
+    'annuity': {
+        title: 'Annuity Calculator',
+        category: 'Financial',
+        description: 'Calculate the future value of an annuity.',
+        fields: [
+            { id: 'principal', label: 'Starting Principal', type: 'money', default: 0 },
+            { id: 'pmt', label: 'Periodic Deposit', type: 'money', default: 1000 },
+            { id: 'years', label: 'Number of Years', type: 'number', default: 10 }
+        ],
+        calculate: (vals) => {
+            const res = CalculatorLogic.calculateAnnuity(vals.principal, vals.pmt, vals.years, 6, 12, 'end');
+            return {
+                'Future Value': '$' + res.futureValue.toLocaleString(undefined, {maximumFractionDigits:2})
+            };
+        }
+    },
+    'auto-lease': {
+        title: 'Auto Lease Calculator',
+        category: 'Financial',
+        description: 'Calculate monthly lease payments for a vehicle.',
+        fields: [
+            { id: 'price', label: 'Vehicle Price', type: 'money', default: 30000 },
+            { id: 'term', label: 'Lease Term', type: 'months', default: 36 },
+            { id: 'residual', label: 'Residual Value', type: 'money', default: 18000 }
+        ],
+        calculate: (vals) => {
+            const res = CalculatorLogic.calculateAutoLease(vals.price, 2000, 0, 7, vals.term, 0.0025, vals.residual);
+            return {
+                'Monthly Lease': '$' + res.totalMonthly.toFixed(2)
+            };
+        }
+    },
 
     // --- FITNESS ---
     'bmi': {

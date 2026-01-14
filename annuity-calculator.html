@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Annuity Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Annuity Calculator</div>
+        <h1>Annuity Calculator</h1>
+        
+        <div class="form-wrapper" style="display:block; min-width:auto;">
+            <div style="display:flex; gap:40px; flex-wrap:wrap;">
+                <!-- Inputs -->
+                <div style="flex:1; min-width:300px;">
+                    <table class="form-table" style="width:100%; box-shadow:none;">
+                        <tr><td>Starting Principal</td><td><input type="number" id="principal" value="0"> $</td></tr>
+                        <tr><td>Periodic Deposit</td><td><input type="number" id="pmt" value="1000"> $</td></tr>
+                        <tr><td>Period</td><td>
+                            <select id="compounding">
+                                <option value="12" selected>Monthly</option>
+                                <option value="4">Quarterly</option>
+                                <option value="2">Semi-annually</option>
+                                <option value="1">Annually</option>
+                            </select>
+                        </td></tr>
+                        <tr><td>Number of Years</td><td><input type="number" id="years" value="10"></td></tr>
+                        <tr><td>Annual Interest Rate</td><td><input type="number" id="rate" value="6"> %</td></tr>
+                        <tr><td>Deposit Timing</td><td>
+                            <select id="timing">
+                                <option value="end" selected>End of Period</option>
+                                <option value="begin">Beginning of Period</option>
+                            </select>
+                        </td></tr>
+                        <tr><td></td><td><button class="calc-btn" onclick="runAnnuityCalc()">Calculate</button></td></tr>
+                    </table>
+                </div>
+
+                <!-- Visualization Area -->
+                <div id="visualArea" style="flex:1; min-width:250px; display:none;">
+                    <div id="pieChartContainer"></div>
+                    <div id="summaryText" style="margin-top:20px;"></div>
+                </div>
+            </div>
+
+            <!-- Results Summary Box -->
+        <div id="mResult" class="result-box" style="display:none;">
+            <h3>Future Value: <span id="resFV"></span></h3>
+            <p>Total Principal: <span id="resPrincipal"></span></p>
+            <p>Total Interest: <span id="resInterest"></span></p>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Financial Tools</div>
+        <a href="annuity-calculator.html" class="sidelink" style="font-weight:bold; color:black;">Annuity Calculator</a>
+        <a href="401k-calculator.html" class="sidelink">401k Calculator</a>
+        <a href="retirement-calculator.html" class="sidelink">Retirement Calculator</a>
+    </div>
+</div>
+
+<script>
+function runAnnuityCalc() {
+    const principal = parseFloat(document.getElementById('principal').value);
+    const pmt = parseFloat(document.getElementById('pmt').value);
+    const years = parseFloat(document.getElementById('years').value);
+    const rate = parseFloat(document.getElementById('rate').value);
+    const compounding = parseFloat(document.getElementById('compounding').value);
+    const timing = document.getElementById('timing').value;
+    
+    const res = CalculatorLogic.calculateAnnuity(principal, pmt, years, rate, compounding, timing);
+
+    // 1. Update Text Results
+    document.getElementById('resFV').innerText = '$' + res.futureValue.toLocaleString(undefined, {maximumFractionDigits:2});
+    document.getElementById('resPrincipal').innerText = '$' + res.totalPrincipal.toLocaleString(undefined, {maximumFractionDigits:2});
+    document.getElementById('resInterest').innerText = '$' + res.totalInterest.toLocaleString(undefined, {maximumFractionDigits:2});
+    
+    // 2. Render Pie Chart
+    const chartHtml = UIComponents.generatePieChart([
+        { label: 'Total Principal', value: res.totalPrincipal, color: '#0052cc' },
+        { label: 'Total Interest', value: res.totalInterest, color: '#ff9933' }
+    ]);
+    document.getElementById('pieChartContainer').innerHTML = chartHtml;
+
+    // 3. Show everything
+    document.getElementById('visualArea').style.display = 'block';
+    document.getElementById('mResult').style.display = 'block';
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

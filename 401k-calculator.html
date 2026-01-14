@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>401k Calculator - Retirement Savings</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / 401k Calculator</div>
+        <h1>401k Calculator</h1>
+        
+        <div class="form-wrapper" style="display:block; min-width:auto;">
+            <div style="display:flex; gap:40px; flex-wrap:wrap;">
+                <!-- Inputs -->
+                <div style="flex:1; min-width:300px;">
+                    <table class="form-table" style="width:100%; box-shadow:none;">
+                        <tr><td>Current Age</td><td><input type="number" id="cAge" value="30"></td></tr>
+                        <tr><td>Retirement Age</td><td><input type="number" id="rAge" value="65"></td></tr>
+                        <tr><td>Current 401k Balance</td><td><input type="number" id="cBalance" value="50000"> $</td></tr>
+                        <tr><td>Annual Salary</td><td><input type="number" id="aSalary" value="75000"> $</td></tr>
+                        <tr><td>Salary Increase</td><td><input type="number" id="sIncrease" value="3"> %</td></tr>
+                        <tr><td>Contribution Rate</td><td><input type="number" id="cRate" value="10"> %</td></tr>
+                        <tr><td>Employer Match</td><td><input type="number" id="eMatch" value="50"> %</td></tr>
+                        <tr><td>Employer Match Limit</td><td><input type="number" id="eLimit" value="6"> %</td></tr>
+                        <tr><td>Expected Annual Return</td><td><input type="number" id="eReturn" value="7"> %</td></tr>
+                        <tr><td></td><td><button class="calc-btn" onclick="run401kCalc()">Calculate</button></td></tr>
+                    </table>
+                </div>
+
+                <!-- Visualization Area -->
+                <div id="visualArea" style="flex:1; min-width:250px; display:none;">
+                    <div id="pieChartContainer"></div>
+                    <div id="summaryText" style="margin-top:20px;"></div>
+                </div>
+            </div>
+
+            <!-- Results Summary Box -->
+        <div id="mResult" class="result-box" style="display:none;">
+            <h3>401k Balance at Retirement: <span id="resFinal"></span></h3>
+            <p>Total Employee Contributions: <span id="resContrib"></span></p>
+            <p>Total Employer Match: <span id="resMatch"></span></p>
+            <p>Total Investment Earnings: <span id="resInterest"></span></p>
+        </div>
+
+        <div style="margin-top:40px; border-top: 1px solid #ccc; padding-top:20px;">
+            <h2>401k Calculator FAQ</h2>
+            <div class="faq-item">
+                <p><strong>What is a 401(k)?</strong></p>
+                <p>A 401(k) is a retirement savings plan sponsored by an employer. It lets workers save and invest a piece of their paycheck before taxes are taken out.</p>
+            </div>
+            <div class="faq-item">
+                <p><strong>What is an employer match?</strong></p>
+                <p>An employer match is when your employer contributes a certain amount to your retirement account based on the amount of your own contribution.</p>
+            </div>
+        </div>
+    </div>
+
+        <!-- Yearly Breakdown Table -->
+        <div id="scheduleArea" style="display:none; margin-top:40px;">
+            <h2>Yearly Breakdown</h2>
+            <div style="max-height:400px; overflow-y:auto; border:1px solid var(--border-color); border-radius:8px;">
+                <table class="form-table" style="width:100%; border:none; border-radius:0;">
+                    <thead style="position:sticky; top:0; background:white;">
+                        <tr style="background:#f4f4f4;">
+                            <th>Year</th>
+                            <th>Age</th>
+                            <th>Contribution</th>
+                            <th>Employer Match</th>
+                            <th>End Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Financial Tools</div>
+        <a href="401k-calculator.html" class="sidelink" style="font-weight:bold; color:black;">401k Calculator</a>
+        <a href="retirement-calculator.html" class="sidelink">Retirement Calculator</a>
+        <a href="investment-calculator.html" class="sidelink">Investment Calculator</a>
+    </div>
+</div>
+
+<script>
+function run401kCalc() {
+    const cAge = parseFloat(document.getElementById('cAge').value);
+    const rAge = parseFloat(document.getElementById('rAge').value);
+    const cBalance = parseFloat(document.getElementById('cBalance').value);
+    const aSalary = parseFloat(document.getElementById('aSalary').value);
+    const sIncrease = parseFloat(document.getElementById('sIncrease').value);
+    const cRate = parseFloat(document.getElementById('cRate').value);
+    const eMatch = parseFloat(document.getElementById('eMatch').value);
+    const eLimit = parseFloat(document.getElementById('eLimit').value);
+    const eReturn = parseFloat(document.getElementById('eReturn').value);
+    
+    const res = CalculatorLogic.calculate401k(cAge, rAge, cBalance, aSalary, sIncrease, cRate, eMatch, eLimit, eReturn);
+
+    // 1. Update Text Results
+    document.getElementById('resFinal').innerText = '$' + res.finalBalance.toLocaleString(undefined, {maximumFractionDigits:0});
+    document.getElementById('resContrib').innerText = '$' + res.totalContributions.toLocaleString(undefined, {maximumFractionDigits:0});
+    document.getElementById('resMatch').innerText = '$' + res.totalEmployerMatch.toLocaleString(undefined, {maximumFractionDigits:0});
+    document.getElementById('resInterest').innerText = '$' + res.totalInterest.toLocaleString(undefined, {maximumFractionDigits:0});
+    
+    // 2. Render Pie Chart
+    const chartHtml = UIComponents.generatePieChart([
+        { label: 'Starting Balance', value: cBalance, color: '#666' },
+        { label: 'Contributions', value: res.totalContributions, color: '#0052cc' },
+        { label: 'Employer Match', value: res.totalEmployerMatch, color: '#28a745' },
+        { label: 'Investment Earnings', value: res.totalInterest, color: '#ff9933' }
+    ]);
+    document.getElementById('pieChartContainer').innerHTML = chartHtml;
+
+    // 3. Render Breakdown Schedule
+    const tbody = document.getElementById('scheduleBody');
+    tbody.innerHTML = res.yearlyData.map(row => `
+        <tr>
+            <td align="center">${row.year}</td>
+            <td align="center">${row.age}</td>
+            <td>$${row.contribution.toLocaleString(undefined, {maximumFractionDigits:0})}</td>
+            <td>$${row.match.toLocaleString(undefined, {maximumFractionDigits:0})}</td>
+            <td>$${row.balance.toLocaleString(undefined, {maximumFractionDigits:0})}</td>
+        </tr>
+    `).join('');
+
+    // 4. Show everything
+    document.getElementById('visualArea').style.display = 'block';
+    document.getElementById('mResult').style.display = 'block';
+    document.getElementById('scheduleArea').style.display = 'block';
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>
