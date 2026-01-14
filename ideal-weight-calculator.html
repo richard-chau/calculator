@@ -5,6 +5,7 @@
     <title>Ideal Weight Calculator - Calculator.net</title>
     <link rel="stylesheet" href="style.css">
     <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
 </head>
 <body>
 
@@ -43,7 +44,7 @@
                 </tr>
                 <tr>
                     <td></td>
-                    <td><button class="calc-btn" onclick="runIdealWeight()">Calculate</button></td>
+                    <td><button class="calc-btn" onclick="calculateIdealWeight()">Calculate</button></td>
                 </tr>
             </table>
 
@@ -58,22 +59,6 @@
     </div>
 </div>
 
-<script>
-function runIdealWeight() {
-    const gender = document.querySelector('input[name="gender"]:checked').value;
-    const feet = parseFloat(document.getElementById('feet').value) || 0;
-    const inches = parseFloat(document.getElementById('inches').value) || 0;
-    
-    const res = CalculatorLogic.calculateIdealWeight(gender, feet, inches);
-    
-    document.getElementById('resDevine').innerText = res.devine.toFixed(1);
-    document.getElementById('resRobinson').innerText = res.robinson.toFixed(1);
-    document.getElementById('resMiller').innerText = res.miller.toFixed(1);
-    document.getElementById('resHamwi').innerText = res.hamwi.toFixed(1);
-    
-    document.getElementById('result').style.display = 'block';
-}
-</script>
 <script src="search.js"></script>
 </body>
 </html>

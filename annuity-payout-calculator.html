@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Annuity Payout Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Annuity Payout Calculator</div>
+        <h1>Annuity Payout Calculator</h1>
+        
+        <div class="form-wrapper">
+            <div id="topmenu" style="margin: 0 0 20px 0; border-bottom: 1px solid #ccc;">
+                <ul style="list-style: none; padding: 0; display: flex; gap: 20px; margin: 0;">
+                    <li id="tab-fixlength" class="active-tab" style="padding: 10px; cursor: pointer; border-bottom: 3px solid #0052cc; font-weight: bold;" onclick="switchTab('fixlength')">Fix Length</li>
+                    <li id="tab-fixpayment" style="padding: 10px; cursor: pointer;" onclick="switchTab('fixpayment')">Fix Payment</li>
+                </ul>
+            </div>
+
+            <div style="display:flex; gap:40px; flex-wrap:wrap;">
+                <!-- Inputs -->
+                <div style="flex:1; min-width:300px;">
+                    <input type="hidden" id="calcType" value="fixlength">
+                    <table class="form-table" style="width:100%; box-shadow:none;">
+                        <tr><td>Starting Principal</td><td><input type="number" id="principal" value="500000"> $</td></tr>
+                        <tr><td>Interest/Return Rate</td><td><input type="number" id="rate" value="6"> %</td></tr>
+                        <tr>
+                            <td><span id="yearsOrPayoutLabel">Years to Payout</span></td>
+                            <td><input type="number" id="yearsOrPayout" value="10"> <span id="unitSpan">years</span></td>
+                        </tr>
+                        <tr><td>Payout Frequency</td><td>
+                            <select id="frequency">
+                                <option value="1">Annually</option>
+                                <option value="2">Semiannually</option>
+                                <option value="4">Quarterly</option>
+                                <option value="12" selected>Monthly</option>
+                                <option value="24">Semimonthly</option>
+                                <option value="26">Biweekly</option>
+                            </select>
+                        </td></tr>
+                        <tr><td></td><td><button class="calc-btn" onclick="runAnnuityPayoutCalc()">Calculate</button></td></tr>
+                    </table>
+                </div>
+
+                <!-- Visualization Area -->
+                <div id="visualArea" style="flex:1; min-width:250px; display:none;">
+                    <div id="pieChartContainer"></div>
+                    <div id="summaryText" style="margin-top:20px;"></div>
+                </div>
+            </div>
+
+            <!-- Results Summary Box -->
+            <div id="mResult" class="result-box" style="display:none; margin-top: 20px;">
+                <h2 id="resHeadline"></h2>
+                <p>Total of <span id="resTotalPayments"></span> payments: <span id="resTotalPaid"></span></p>
+                <p>Total interest/return: <span id="resTotalInterest"></span></p>
+            </div>
+        </div>
+
+        <div id="scheduleContainer" style="margin-top: 30px; display: none;">
+            <h3>Payout Schedule</h3>
+            <table class="result-table" id="scheduleTable">
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Interest Earned</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Financial Tools</div>
+        <a href="annuity-payout-calculator.html" class="sidelink" style="font-weight:bold; color:black;">Annuity Payout Calculator</a>
+        <a href="annuity-calculator.html" class="sidelink">Annuity Calculator</a>
+        <a href="retirement-calculator.html" class="sidelink">Retirement Calculator</a>
+    </div>
+</div>
+
+<script>
+function switchTab(type) {
+    document.getElementById('calcType').value = type;
+    const tabLength = document.getElementById('tab-fixlength');
+    const tabPayment = document.getElementById('tab-fixpayment');
+    const label = document.getElementById('yearsOrPayoutLabel');
+    const unit = document.getElementById('unitSpan');
+    
+    if (type === 'fixlength') {
+        tabLength.style.borderBottom = '3px solid #0052cc';
+        tabLength.style.fontWeight = 'bold';
+        tabPayment.style.borderBottom = 'none';
+        tabPayment.style.fontWeight = 'normal';
+        label.innerText = 'Years to Payout';
+        unit.innerText = 'years';
+        document.getElementById('yearsOrPayout').value = '10';
+    } else {
+        tabPayment.style.borderBottom = '3px solid #0052cc';
+        tabPayment.style.fontWeight = 'bold';
+        tabLength.style.borderBottom = 'none';
+        tabLength.style.fontWeight = 'normal';
+        label.innerText = 'Payout Amount';
+        unit.innerText = '$';
+        document.getElementById('yearsOrPayout').value = '5000';
+    }
+}
+
+function runAnnuityPayoutCalc() {
+    const principal = parseFloat(document.getElementById('principal').value);
+    const rate = parseFloat(document.getElementById('rate').value);
+    const yearsOrPayout = parseFloat(document.getElementById('yearsOrPayout').value);
+    const frequency = parseInt(document.getElementById('frequency').value);
+    const type = document.getElementById('calcType').value;
+    const freqLabel = document.getElementById('frequency').options[document.getElementById('frequency').selectedIndex].text.toLowerCase().replace('ly', 'ly');
+
+    const res = CalculatorLogic.calculateAnnuityPayout(principal, rate, yearsOrPayout, frequency, type);
+
+    document.getElementById('visualArea').style.display = 'block';
+    document.getElementById('mResult').style.display = 'block';
+
+    if (type === 'fixlength') {
+        document.getElementById('resHeadline').innerHTML = `You can withdraw <span style="color:green">$${res.payout.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}</span> ${freqLabel}.`;
+    } else {
+        if (res.years === Infinity) {
+            document.getElementById('resHeadline').innerHTML = `<span style="color:red">The payout amount is too small. The fund will last forever.</span>`;
+        } else {
+            document.getElementById('resHeadline').innerHTML = `The fund will last <span style="color:green">${res.years.toFixed(1)}</span> years.`;
+        }
+    }
+
+    const totalPayments = (res.years === Infinity) ? 'Infinite' : Math.ceil(res.years * frequency);
+    document.getElementById('resTotalPayments').innerText = totalPayments;
+    document.getElementById('resTotalPaid').innerText = '$' + res.totalPaid.toLocaleString(undefined, {maximumFractionDigits:2});
+    document.getElementById('resTotalInterest').innerText = '$' + res.totalInterest.toLocaleString(undefined, {maximumFractionDigits:2});
+
+    // Pie Chart
+    const chartHtml = UIComponents.generatePieChart([
+        { label: 'Starting Principal', value: principal, color: '#0052cc' },
+        { label: 'Interest/Return', value: res.totalInterest, color: '#8bbc21' }
+    ]);
+    document.getElementById('pieChartContainer').innerHTML = chartHtml;
+
+    // Schedule
+    if (res.schedule && res.schedule.length > 0) {
+        document.getElementById('scheduleContainer').style.display = 'block';
+        const tbody = document.querySelector('#scheduleTable tbody');
+        tbody.innerHTML = '';
+        res.schedule.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${row.year}</td>
+                <td>$${row.interest.toLocaleString(undefined, {maximumFractionDigits:2})}</td>
+                <td>$${row.balance.toLocaleString(undefined, {maximumFractionDigits:2})}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    } else {
+        document.getElementById('scheduleContainer').style.display = 'none';
+    }
+}
+</script>
+
+</body>
+</html>

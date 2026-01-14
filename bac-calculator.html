@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BAC Calculator - Blood Alcohol Content</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html" style="color:black; font-weight:800;">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="fitness-and-health-calculator.html">Fitness & Health</a> / BAC Calculator</div>
+        <h1>BAC Calculator</h1>
+        <p>Estimate your blood alcohol content (BAC) based on your weight, gender, and the amount of alcohol you've consumed.</p>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Gender</td>
+                    <td>
+                        <label><input type="radio" name="gender" value="m" checked> Male</label>
+                        <label><input type="radio" name="gender" value="f"> Female</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Body Weight</td>
+                    <td><input type="number" id="bacWeight" value="160"> lbs</td>
+                </tr>
+                <tr>
+                    <td>Alcohol Consumed</td>
+                    <td><input type="number" id="bacAlcohol" value="28"> grams (approx 2 standard drinks)</td>
+                </tr>
+                <tr>
+                    <td>Time Since Last Drink</td>
+                    <td><input type="number" id="bacTime" value="1"> hours</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button class="calc-btn" onclick="runBACCalc()">Calculate</button></td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="bacResult" class="result-box" style="display:none; margin-top:20px;">
+            <h3>Estimated BAC: <span id="resBAC"></span>%</h3>
+            <p id="bacStatus"></p>
+        </div>
+
+        <div style="margin-top:40px;">
+            <h2>BAC Levels and Effects</h2>
+            <ul>
+                <li><strong>0.02-0.03%:</strong> No loss of coordination, slight euphoria.</li>
+                <li><strong>0.04-0.06%:</strong> Feeling of well-being, relaxation, lower inhibitions.</li>
+                <li><strong>0.07-0.09%:</strong> Slight impairment of balance, speech, vision. <strong>Legal limit is 0.08% in many places.</strong></li>
+                <li><strong>0.10-0.12%:</strong> Significant impairment of motor coordination and loss of good judgment.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Health Tools</div>
+        <a href="bmi-calculator.html" class="sidelink">BMI Calculator</a>
+        <a href="calorie-calculator.html" class="sidelink">Calorie Calculator</a>
+        <a href="bac-calculator.html" class="sidelink" style="font-weight:bold; color:black;">BAC Calculator</a>
+        <a href="body-fat-calculator.html" class="sidelink">Body Fat Calculator</a>
+    </div>
+</div>
+
+<script>
+function runBACCalc() {
+    const gender = document.querySelector('input[name="gender"]:checked').value;
+    const weight = parseFloat(document.getElementById('bacWeight').value);
+    const alcohol = parseFloat(document.getElementById('bacAlcohol').value);
+    const time = parseFloat(document.getElementById('bacTime').value);
+    
+    const bac = CalculatorLogic.calculateBAC(gender, weight, alcohol, time);
+    
+    document.getElementById('resBAC').innerText = bac.toFixed(3);
+    
+    let status = "";
+    if (bac >= 0.08) {
+        status = "You are at or above the legal driving limit (0.08%) in many jurisdictions.";
+        document.getElementById('bacResult').style.backgroundColor = "#ffebee";
+    } else {
+        status = "You are below the common legal driving limit of 0.08%.";
+        document.getElementById('bacResult').style.backgroundColor = "#e8f5e9";
+    }
+    document.getElementById('bacStatus').innerText = status;
+    document.getElementById('bacResult').style.display = 'block';
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

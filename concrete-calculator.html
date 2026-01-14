@@ -7,13 +7,63 @@
     <script src="core_logic.js"></script>
     <script src="app_controllers.js"></script>
 </head>
-...
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html" style="color:black; font-weight:800;">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="other-calculators.html">Other</a> / Concrete Calculator</div>
+        <h1>Concrete Calculator</h1>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Length (ft)</td><td><input type="number" id="cLen" value="10"></td></tr>
+                <tr><td>Width (ft)</td><td><input type="number" id="cWid" value="10"></td></tr>
                 <tr><td>Thickness (in)</td><td><input type="number" id="cThick" value="4"></td></tr>
                 <tr><td></td><td><button class="calc-btn" onclick="calculateConcrete()">Calculate</button></td></tr>
             </table>
 
             <div id="cResult" class="result-box" style="display:none; margin-top:20px;">
-...
+                <h3>Total Concrete Needed:</h3>
+                <p>Volume: <span id="resVolFt"></span> cubic feet</p>
+                <p>Volume: <span id="resVolYd"></span> cubic yards</p>
+                <hr>
+                <p>Number of 80lb bags: <span id="res80"></span></p>
+                <p>Number of 60lb bags: <span id="res60"></span></p>
+            </div>
+        </div>
+
+        <div style="margin-top:40px;">
+            <h2>How to calculate concrete?</h2>
+            <p>1. Determine the desired thickness of the concrete.</p>
+            <p>2. Measure the length and width that you'd like to cover.</p>
+            <p>3. Multiply the length by the width to determine square footage.</p>
+            <p>4. Multiply the square footage by the thickness to determine cubic feet.</p>
+            <p>5. Convert cubic feet to cubic yards by dividing by 27.</p>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Other Tools</div>
+        <a href="age-calculator.html" class="sidelink">Age Calculator</a>
+        <a href="gpa-calculator.html" class="sidelink">GPA Calculator</a>
+        <a href="concrete-calculator.html" class="sidelink" style="font-weight:bold; color:black;">Concrete Calculator</a>
+        <a href="subnet-calculator.html" class="sidelink">Subnet Calculator</a>
+    </div>
+</div>
+
 <script src="search.js"></script>
 </body>
 </html>

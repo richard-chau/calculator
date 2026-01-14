@@ -7,14 +7,61 @@
     <script src="core_logic.js"></script>
     <script src="app_controllers.js"></script>
 </head>
-...
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html" style="color:black; font-weight:800;">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="math-calculators.html">Math</a> / Triangle Calculator</div>
+        <h1>Triangle Calculator</h1>
+        
+        <p>Enter any three values (three sides, or two sides and an angle, etc.) to solve the triangle. (Currently only SSS mode supported).</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Side a</td><td><input type="number" id="sideA" value="3"></td></tr>
+                <tr><td>Side b</td><td><input type="number" id="sideB" value="4"></td></tr>
                 <tr><td>Side c</td><td><input type="number" id="sideC" value="5"></td></tr>
                 <tr><td></td><td><button class="calc-btn" onclick="calculateTriangle()">Calculate</button></td></tr>
             </table>
 
             <div id="triResult" class="result-box" style="display:none; margin-top:20px;">
-...
+                <h3>Triangle Results:</h3>
+                <p>Area: <span id="resArea"></span></p>
+                <p>Perimeter: <span id="resPeri"></span></p>
+                <p>Angle A: <span id="resAngleA"></span>°</p>
+                <p>Angle B: <span id="resAngleB"></span>°</p>
+                <p>Angle C: <span id="resAngleC"></span>°</p>
+            </div>
+        </div>
+
+        <div style="margin-top:40px;">
+            <h2>Triangle Inequality Theorem</h2>
+            <p>The sum of the lengths of any two sides of a triangle must be greater than the length of the third side.</p>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Math Tools</div>
+        <a href="scientific-calculator.html" class="sidelink">Scientific Calculator</a>
+        <a href="percentage-calculator.html" class="sidelink">Percentage Calculator</a>
+        <a href="triangle-calculator.html" class="sidelink" style="font-weight:bold; color:black;">Triangle Calculator</a>
+        <a href="fraction-calculator.html" class="sidelink">Fraction Calculator</a>
+    </div>
+</div>
+
 <script src="search.js"></script>
 </body>
 </html>
-

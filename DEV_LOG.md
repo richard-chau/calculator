@@ -56,3 +56,11 @@ Create a minimalist, robust client-side calculator using vanilla HTML/CSS/JS wit
 - **Testing**: Added unit tests for each new calculator in `tests/`.
 - **Verification**: Ran all 174 tests; 100% pass rate. Total implemented calculators reached 35+.
 
+### [2026-01-14] - Further Expansion: Added Repayment, Rental Property, and Macro Calculators
+- **Implemented**: Repayment Calculator, Rental Property Calculator, and Macro Calculator.
+- **Enhanced**: Percentage Calculator with "Percentage Change" and "Percentage Difference" features.
+- **Logic**: Added `calculateRentalProperty`, `calculateMacro`, `calculatePercentChange`, and `calculatePercentDifference` to `core_logic.js`.
+- **UI**: Created `repayment-calculator.html`, `rental-property-calculator.html`, and `macro-calculator.html`.
+- **Testing**: Added unit tests in `tests/repayment_calculator.test.js`, `tests/rental_property.test.js`, `tests/macro_calculator.test.js`, and `tests/percentage.test.js`.
+- **Verification**: Ran all 192 tests; 100% pass rate confirmed. Total implemented calculators reached 38+.
+

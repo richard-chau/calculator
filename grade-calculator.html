@@ -2,18 +2,64 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Grade Calculator - Calculator.net Clone</title>
+    <title>Grade Calculator - Calculator.net</title>
     <link rel="stylesheet" href="style.css">
     <script src="core_logic.js"></script>
     <script src="app_controllers.js"></script>
 </head>
-...
-            <button class="calc-btn" onclick="addGradeRow()" style="margin-top:10px; background:#666;">Add Row</button>
-            <br><br>
-            <button class="calc-btn" onclick="calculateGrade()">Calculate</button>
+<body>
 
-            <div id="gResult" class="result-box" style="display:none;">
-...
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html" style="color:black; font-weight:800;">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="other-calculators.html">Other</a> / Grade Calculator</div>
+        <h1>Grade Calculator</h1>
+        
+        <div class="form-wrapper">
+            <table class="form-table" id="gradeTable">
+                <tr><th>Assignment</th><th>Grade (%)</th><th>Weight (%)</th></tr>
+                <tr>
+                    <td><input type="text" value="Assignment 1"></td>
+                    <td><input type="number" class="g-score" value="90"></td>
+                    <td><input type="number" class="g-weight" value="20"></td>
+                </tr>
+                <tr>
+                    <td><input type="text" value="Exam 1"></td>
+                    <td><input type="number" class="g-score" value="85"></td>
+                    <td><input type="number" class="g-weight" value="30"></td>
+                </tr>
+            </table>
+            <button class="calc-btn" onclick="addGradeRow()" style="background:#6c757d; margin-top:10px;">Add Row</button>
+            <button class="calc-btn" onclick="calculateGrade()" style="margin-top:10px;">Calculate</button>
+
+            <div id="gResult" class="result-box" style="display:none; margin-top:20px;">
+                <h3>Results:</h3>
+                <p>Weighted Average: <span id="resAvg"></span></p>
+                <p>Total Weight: <span id="resWeight"></span>%</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Other Tools</div>
+        <a href="gpa-calculator.html" class="sidelink">GPA Calculator</a>
+        <a href="grade-calculator.html" class="sidelink" style="font-weight:bold; color:black;">Grade Calculator</a>
+        <a href="age-calculator.html" class="sidelink">Age Calculator</a>
+    </div>
+</div>
+
 <script>
 function addGradeRow() {
     const table = document.getElementById('gradeTable');

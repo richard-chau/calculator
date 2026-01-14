@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Average Return Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Average Return Calculator</div>
+        <h1>Average Return Calculator</h1>
+        
+        <div class="form-wrapper">
+            <h2>Average Return Based on Cash Flow</h2>
+            <table class="form-table" style="width:100%;">
+                <tr><td>Starting Balance</td><td><input type="number" id="beginBalance" value="5600"> $</td><td><input type="date" id="beginDate" value="2023-01-01"></td></tr>
+                <tr><td>Ending Balance</td><td><input type="number" id="endBalance" value="18000"> $</td><td><input type="date" id="endDate" value="2026-01-14"></td></tr>
+                <tbody id="flowRows">
+                    <tr><td>1. Deposit</td><td><input type="number" class="flowAmount" value="5000"> $</td><td><input type="date" class="flowDate" value="2024-01-15"></td></tr>
+                    <tr><td>2. Withdraw</td><td><input type="number" class="flowAmount" value="1500"> $</td><td><input type="date" class="flowDate" value="2024-06-01"></td></tr>
+                    <tr><td>3. Deposit</td><td><input type="number" class="flowAmount" value="3800"> $</td><td><input type="date" class="flowDate" value="2025-01-18"></td></tr>
+                </tbody>
+                <tr><td colspan="3"><button class="calc-btn" onclick="runAverageReturnCashFlow()">Calculate Average Return</button></td></tr>
+            </table>
+            <div id="resCashFlow" class="result-box" style="display:none; margin-top:10px;">
+                <h3>Average Annual Return: <span id="resCFReturn" style="color:green"></span></h3>
+            </div>
+
+            <h2 style="margin-top:40px;">Average and Cumulative Return</h2>
+            <table class="form-table" style="width:100%;">
+                <thead><tr><th>Return (%)</th><th>Years</th><th>Months</th></tr></thead>
+                <tbody id="returnRows">
+                    <tr><td><input type="number" class="retPct" value="10"> %</td><td><input type="number" class="retYrs" value="1"></td><td><input type="number" class="retMos" value="2"></td></tr>
+                    <tr><td><input type="number" class="retPct" value="-2"> %</td><td><input type="number" class="retYrs" value="0"></td><td><input type="number" class="retMos" value="5"></td></tr>
+                    <tr><td><input type="number" class="retPct" value="15"> %</td><td><input type="number" class="retYrs" value="2"></td><td><input type="number" class="retMos" value="3"></td></tr>
+                </tbody>
+                <tr><td colspan="3"><button class="calc-btn" onclick="runAverageReturnMultiple()">Calculate</button></td></tr>
+            </table>
+            <div id="resMultiple" class="result-box" style="display:none; margin-top:10px;">
+                <p>Cumulative Return: <span id="resCumReturn" style="font-weight:bold"></span></p>
+                <p>Average Annual Return: <span id="resAvgReturn" style="color:green; font-weight:bold"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function runAverageReturnCashFlow() {
+    const data = {
+        beginBalance: document.getElementById('beginBalance').value,
+        beginDate: document.getElementById('beginDate').value,
+        endBalance: document.getElementById('endBalance').value,
+        endDate: document.getElementById('endDate').value,
+        flows: []
+    };
+    const amounts = document.querySelectorAll('.flowAmount');
+    const dates = document.querySelectorAll('.flowDate');
+    const types = ['d', 'w', 'd']; // Hardcoded for this simple demo
+    
+    for (let i = 0; i < amounts.length; i++) {
+        data.flows.push({ amount: amounts[i].value, date: dates[i].value, type: types[i] });
+    }
+
+    const res = CalculatorLogic.calculateAverageReturn(data, 'cashflow');
+    document.getElementById('resCashFlow').style.display = 'block';
+    document.getElementById('resCFReturn').innerText = res.averageReturn.toFixed(2) + '%';
+}
+
+function runAverageReturnMultiple() {
+    const data = [];
+    const pcts = document.querySelectorAll('.retPct');
+    const yrs = document.querySelectorAll('.retYrs');
+    const mos = document.querySelectorAll('.retMos');
+    
+    for (let i = 0; i < pcts.length; i++) {
+        data.push({ return: pcts[i].value, years: yrs[i].value, months: mos[i].value });
+    }
+
+    const res = CalculatorLogic.calculateAverageReturn(data, 'returns');
+    document.getElementById('resMultiple').style.display = 'block';
+    document.getElementById('resCumReturn').innerText = res.cumulativeReturn.toFixed(2) + '%';
+    document.getElementById('resAvgReturn').innerText = res.averageReturn.toFixed(2) + '%';
+}
+</script>
+
+</body>
+</html>

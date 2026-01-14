@@ -106,6 +106,28 @@
             document.getElementById('resP2').style.display = 'block';
         },
 
+        calcPChange: function() {
+            if (!Logic) return;
+            const v1 = parseFloat(document.getElementById('p3Val1').value);
+            const v2 = parseFloat(document.getElementById('p3Val2').value);
+            const res = Logic.calculatePercentChange(v1, v2);
+            if (res === null) {
+                alert("Original value cannot be zero.");
+                return;
+            }
+            document.getElementById('valP3').innerText = res.toFixed(2);
+            document.getElementById('resP3').style.display = 'block';
+        },
+
+        calcPDifference: function() {
+            if (!Logic) return;
+            const v1 = parseFloat(document.getElementById('p4Val1').value);
+            const v2 = parseFloat(document.getElementById('p4Val2').value);
+            const res = Logic.calculatePercentDifference(v1, v2);
+            document.getElementById('valP4').innerText = res.toFixed(2);
+            document.getElementById('resP4').style.display = 'block';
+        },
+
         calculateAge: function() {
             if (!Logic) return;
             const dobStr = document.getElementById('dob').value;
@@ -816,6 +838,199 @@
             document.getElementById('resAprResult').innerText = result.apr.toFixed(3) + '%';
             
             document.getElementById('aprResultBox').style.display = 'block';
+        },
+
+        calculateRepayment: function() {
+            if (!Logic) return;
+            const balance = parseFloat(document.getElementById('rBalance').value);
+            const rate = parseFloat(document.getElementById('rRate').value);
+            const type = document.getElementById('rType').value;
+            const term = parseFloat(document.getElementById('rTerm').value);
+            const payment = parseFloat(document.getElementById('rPayment').value);
+
+            const res = Logic.calculatePayment(type, balance, term, rate, payment);
+
+            if (res.error) {
+                alert(res.error);
+                return;
+            }
+
+            if (type === 'payment') {
+                document.getElementById('resLabel').innerText = "Monthly Payment:";
+                document.getElementById('resValue').innerText = '$' + res.payment.toFixed(2);
+                document.getElementById('resTotalInterest').innerText = '$' + res.interest.toFixed(2);
+                document.getElementById('resTotalPayoff').innerText = '$' + res.total.toFixed(2);
+            } else {
+                document.getElementById('resLabel').innerText = "Loan Term:";
+                document.getElementById('resValue').innerText = res.term.toFixed(1) + " years";
+                document.getElementById('resTotalInterest').innerText = '$' + res.interest.toFixed(2);
+                document.getElementById('resTotalPayoff').innerText = '$' + res.total.toFixed(2);
+            }
+            document.getElementById('repaymentResult').style.display = 'block';
+        },
+
+        calculateRentalProperty: function() {
+            if (!Logic) return;
+            const params = {
+                price: document.getElementById('rpPrice').value,
+                down: document.getElementById('rpDown').value,
+                rate: document.getElementById('rpRate').value,
+                term: document.getElementById('rpTerm').value,
+                closing: document.getElementById('rpClosing').value,
+                repairs: document.getElementById('rpRepairs').value,
+                monthlyRent: document.getElementById('rpRent').value,
+                vacancy: document.getElementById('rpVacancy').value,
+                management: document.getElementById('rpManagement').value,
+                annualTax: document.getElementById('rpTax').value,
+                annualInsurance: document.getElementById('rpInsurance').value,
+                annualHOA: document.getElementById('rpHOA').value,
+                annualMaintenance: document.getElementById('rpMaint').value,
+                annualOther: document.getElementById('rpOther').value
+            };
+
+            const res = Logic.calculateRentalProperty(params);
+
+            document.getElementById('resRPInvestment').innerText = '$' + res.totalInitialInvestment.toLocaleString();
+            document.getElementById('resRPMortgage').innerText = '$' + res.monthlyMortgage.toFixed(2);
+            document.getElementById('resRPCashFlow').innerText = '$' + res.monthlyCashFlow.toFixed(2);
+            document.getElementById('resRPNOI').innerText = '$' + res.annualNOI.toLocaleString();
+            document.getElementById('resRPCapRate').innerText = res.capRate.toFixed(2) + '%';
+            document.getElementById('resRPCashOnCash').innerText = res.cashOnCash.toFixed(2) + '%';
+            
+            document.getElementById('rpResult').style.display = 'block';
+        },
+
+        calculateMacro: function() {
+            if (!Logic) return;
+            const age = parseFloat(document.getElementById('mAge').value);
+            const feet = parseFloat(document.getElementById('mFeet').value);
+            const inches = parseFloat(document.getElementById('mInches').value);
+            const lbs = parseFloat(document.getElementById('mWeight').value);
+            const gender = document.querySelector('input[name="mGender"]:checked').value;
+            const activity = document.getElementById('mActivity').value;
+            const goal = document.getElementById('mGoal').value;
+
+            const res = Logic.calculateMacro(age, gender, feet, inches, lbs, activity, goal);
+
+            document.getElementById('resMacroCalories').innerText = Math.round(res.calories);
+            document.getElementById('resMacroProtein').innerText = Math.round(res.protein) + 'g';
+            document.getElementById('resMacroFat').innerText = Math.round(res.fat) + 'g';
+            document.getElementById('resMacroCarbs').innerText = Math.round(res.carbs) + 'g';
+            
+            document.getElementById('macroResult').style.display = 'block';
+        },
+
+        calculateBMR: function() {
+            if (!Logic) return;
+            const age = parseFloat(document.getElementById('age').value);
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const hFt = parseFloat(document.getElementById('hFt').value);
+            const hIn = parseFloat(document.getElementById('hIn').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            
+            const res = Logic.calculateCalories(age, gender, hFt, hIn, weight);
+
+            document.getElementById('resBMR').innerText = Math.round(res.bmr).toLocaleString();
+            document.getElementById('bmrResult').style.display = 'block';
+        },
+
+        calculateIdealWeight: function() {
+            if (!Logic) return;
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const feet = parseFloat(document.getElementById('feet').value) || 0;
+            const inches = parseFloat(document.getElementById('inches').value) || 0;
+            
+            const res = Logic.calculateIdealWeight(gender, feet, inches);
+            
+            document.getElementById('resDevine').innerText = res.devine.toFixed(1);
+            document.getElementById('resRobinson').innerText = res.robinson.toFixed(1);
+            document.getElementById('resMiller').innerText = res.miller.toFixed(1);
+            document.getElementById('resHamwi').innerText = res.hamwi.toFixed(1);
+            
+            document.getElementById('result').style.display = 'block';
+        },
+
+        calculatePace: function() {
+            if (!Logic) return;
+            const timeH = parseFloat(document.getElementById('tH').value) || 0;
+            const timeM = parseFloat(document.getElementById('tM').value) || 0;
+            const timeS = parseFloat(document.getElementById('tS').value) || 0;
+            const dist = parseFloat(document.getElementById('dist').value) || 0;
+            const unit = document.getElementById('distUnit').value;
+            
+            const totalSeconds = timeH * 3600 + timeM * 60 + timeS;
+            const res = Logic.calculatePace(totalSeconds, dist, unit);
+            
+            document.getElementById('resPace').innerText = res.paceMin + ":" + res.paceSec.toString().padStart(2, '0');
+            const resUnitEl = document.getElementById('resUnit');
+            if (resUnitEl) resUnitEl.innerText = unit === 'miles' ? 'mile' : 'km';
+            document.getElementById('paceResult').style.display = 'block';
+        },
+
+        calculateAmortization: function() {
+            if (!Logic) return;
+            const A = parseFloat(document.getElementById('lAmount').value);
+            const T = parseFloat(document.getElementById('lTerm').value);
+            const R = parseFloat(document.getElementById('lRate').value);
+            
+            const res = Logic.calculateLoan(A, R, T);
+
+            document.getElementById('resMonthly').innerText = '$' + res.monthly.toFixed(2);
+            document.getElementById('resInterest').innerText = '$' + res.totalInterest.toFixed(2);
+            document.getElementById('resTotal').innerText = '$' + res.totalPayment.toFixed(2);
+            
+            if (root.UIComponents && root.UIComponents.generatePieChart) {
+                const chartHtml = root.UIComponents.generatePieChart([
+                    { label: 'Principal', value: A, color: '#0052cc' },
+                    { label: 'Interest', value: res.totalInterest, color: '#ff9933' }
+                ]);
+                const pieContainer = document.getElementById('pieChartContainer');
+                if (pieContainer) pieContainer.innerHTML = chartHtml;
+            }
+
+            const tbody = document.getElementById('scheduleBody');
+            if (tbody) {
+                tbody.innerHTML = res.schedule.filter((_, i) => i % 12 === 0 || i === res.schedule.length - 1).map(row => `
+                    <tr>
+                        <td align="center">${row.month}</td>
+                        <td>$${row.interest.toFixed(2)}</td>
+                        <td>$${row.principal.toFixed(2)}</td>
+                        <td>$${row.balance.toFixed(2)}</td>
+                    </tr>
+                `).join('') + `<tr><td colspan="4" style="text-align:center; font-size:12px; color:#999;">Showing annual milestones.</td></tr>`;
+            }
+
+            const visualArea = document.getElementById('visualArea');
+            if (visualArea) visualArea.style.display = 'block';
+            document.getElementById('lResult').style.display = 'block';
+            const scheduleArea = document.getElementById('scheduleArea');
+            if (scheduleArea) scheduleArea.style.display = 'block';
+        },
+
+        calculateInterestRate: function() {
+            if (!Logic) return;
+            const p = parseFloat(document.getElementById('p').value);
+            const a = parseFloat(document.getElementById('a').value);
+            const t = parseFloat(document.getElementById('t').value);
+            const f = parseFloat(document.getElementById('f').value);
+            
+            const rate = Logic.calculateInterestRate(p, a, t, f);
+            document.getElementById('resRate').innerText = rate.toFixed(3);
+            document.getElementById('result').style.display = 'block';
+        },
+
+        calculateTax: function() {
+            if (!Logic) return;
+            const income = parseFloat(document.getElementById('tIncome').value);
+            const status = document.getElementById('tStatus').value;
+
+            const res = Logic.calculateIncomeTax(income, status);
+
+            document.getElementById('tResult').style.display = 'block';
+            document.getElementById('resTax').innerText = '$' + res.tax.toLocaleString(undefined, {maximumFractionDigits: 0});
+            document.getElementById('resTaxable').innerText = '$' + res.taxableIncome.toLocaleString(undefined, {maximumFractionDigits: 0});
+            document.getElementById('resRate').innerText = res.effectiveRate.toFixed(2) + "%";
+            document.getElementById('resTakeHome').innerText = '$' + res.takeHome.toLocaleString(undefined, {maximumFractionDigits: 0});
         }
     };
 

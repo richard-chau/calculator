@@ -5,6 +5,7 @@
     <title>Interest Rate Calculator - Calculator.net</title>
     <link rel="stylesheet" href="style.css">
     <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
 </head>
 <body>
 
@@ -38,7 +39,7 @@
                         <option value="365">Daily</option>
                     </select>
                 </td></tr>
-                <tr><td></td><td><button class="calc-btn" onclick="runInterestRate()">Calculate</button></td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateInterestRate()">Calculate</button></td></tr>
             </table>
 
             <div id="result" class="result-box" style="display:none; margin-top:20px;">
@@ -48,18 +49,6 @@
     </div>
 </div>
 
-<script>
-function runInterestRate() {
-    const p = parseFloat(document.getElementById('p').value);
-    const a = parseFloat(document.getElementById('a').value);
-    const t = parseFloat(document.getElementById('t').value);
-    const f = parseFloat(document.getElementById('f').value);
-    
-    const rate = CalculatorLogic.calculateInterestRate(p, a, t, f);
-    document.getElementById('resRate').innerText = rate.toFixed(3);
-    document.getElementById('result').style.display = 'block';
-}
-</script>
 <script src="search.js"></script>
 </body>
 </html>

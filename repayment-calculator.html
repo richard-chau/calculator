@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Repayment Calculator - Calculator.net Clone</title>
+    <meta name="description" content="Calculate loan repayment options including monthly payment or time to pay off a loan.">
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Repayment Calculator</div>
+        <h1>Repayment Calculator</h1>
+        <p>This repayment calculator can be used to estimate how much you will need to pay each month to pay off a loan within a certain period, or how long it will take to pay off a loan with a fixed monthly payment.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Loan Balance</td>
+                    <td><input type="number" id="rBalance" value="10000"> $</td>
+                </tr>
+                <tr>
+                    <td>Interest Rate</td>
+                    <td><input type="number" id="rRate" value="5.0" step="0.01"> %</td>
+                </tr>
+                <tr>
+                    <td>Calculate:</td>
+                    <td>
+                        <select id="rType" onchange="toggleRepaymentInputs()">
+                            <option value="payment">Monthly Payment</option>
+                            <option value="term">Loan Term</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="rowTerm">
+                    <td>Loan Term</td>
+                    <td><input type="number" id="rTerm" value="5"> years</td>
+                </tr>
+                <tr id="rowPayment" style="display:none;">
+                    <td>Monthly Payment</td>
+                    <td><input type="number" id="rPayment" value="200"> $</td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" style="padding:15px;">
+                        <button class="calc-btn" onclick="calculateRepayment()">Calculate</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="repaymentResult" class="result-box" style="display:none;">
+                <h3 id="resMainLabel">Result</h3>
+                <div class="result-row"><strong id="resLabel">Monthly Payment:</strong> <span id="resValue" style="color:green; font-weight:bold; font-size:1.2em;"></span></div>
+                <div class="result-row"><strong>Total Interest:</strong> <span id="resTotalInterest"></span></div>
+                <div class="result-row"><strong>Total Payoff:</strong> <span id="resTotalPayoff"></span></div>
+            </div>
+        </div>
+        
+        <div style="margin-top:40px;">
+            <h2>Understanding Loan Repayment</h2>
+            <p>Repaying a loan involves paying back the principal amount borrowed along with the interest charged by the lender. The speed at which you pay off the loan depends on the interest rate, the amount borrowed, and the payment amount.</p>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box">
+            <div class="right-box-header">Financial Calculators</div>
+            <div class="right-box-content">
+                <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+                <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+                <a href="credit-card-calculator.html" class="sidelink">Credit Card Calculator</a>
+            </div>
+        </div>
+    </div>
+    <div style="clear:both;"></div>
+</div>
+
+<div id="footer">
+    &copy; 2026 Calculator.net Clone.
+</div>
+
+<script>
+    function toggleRepaymentInputs() {
+        const type = document.getElementById('rType').value;
+        if (type === 'payment') {
+            document.getElementById('rowTerm').style.display = 'table-row';
+            document.getElementById('rowPayment').style.display = 'none';
+        } else {
+            document.getElementById('rowTerm').style.display = 'none';
+            document.getElementById('rowPayment').style.display = 'table-row';
+        }
+    }
+</script>
+<script src="core_logic.js"></script>
+<script src="app_controllers.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

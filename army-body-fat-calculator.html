@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Army Body Fat Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html" style="color:black; font-weight:800;">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="fitness-and-health-calculator.html">Fitness & Health</a> / Army Body Fat Calculator</div>
+        <h1>Army Body Fat Calculator</h1>
+        
+        <div class="form-wrapper">
+            <div style="display:flex; gap:40px; flex-wrap:wrap;">
+                <!-- Inputs -->
+                <div style="flex:1; min-width:300px;">
+                    <table class="form-table" style="width:100%; box-shadow:none;">
+                        <tr><td>Gender</td><td>
+                            <label><input type="radio" name="gender" value="m" checked> Male</label>
+                            <label><input type="radio" name="gender" value="f"> Female</label>
+                        </td></tr>
+                        <tr><td>Age</td><td><input type="number" id="age" value="21"></td></tr>
+                        <tr><td>Weight</td><td><input type="number" id="weight" value="165"> lbs</td></tr>
+                        <tr><td>Waist (at belly button)</td><td>
+                            <input type="number" id="waistFeet" value="3" style="width: 50px;"> ft
+                            <input type="number" id="waistInch" value="0" style="width: 50px;"> in
+                        </td></tr>
+                        <tr><td></td><td><button class="calc-btn" onclick="runArmyBFCalc()">Calculate</button></td></tr>
+                    </table>
+                </div>
+
+                <!-- Visualization Area -->
+                <div id="visualArea" style="flex:1; min-width:250px; display:none;">
+                    <div id="pieChartContainer"></div>
+                </div>
+            </div>
+
+            <!-- Results Summary Box -->
+            <div id="mResult" class="result-box" style="display:none; margin-top: 20px;">
+                <h2 id="resBF"></h2>
+                <p id="resStatus"></p>
+                <p id="resAdvice"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Fitness Tools</div>
+        <a href="army-body-fat-calculator.html" class="sidelink" style="font-weight:bold; color:black;">Army Body Fat Calculator</a>
+        <a href="bmi-calculator.html" class="sidelink">BMI Calculator</a>
+        <a href="body-fat-calculator.html" class="sidelink">Body Fat Calculator</a>
+    </div>
+</div>
+
+<script>
+function runArmyBFCalc() {
+    const gender = document.querySelector('input[name="gender"]:checked').value;
+    const age = parseInt(document.getElementById('age').value);
+    const weight = parseFloat(document.getElementById('weight').value);
+    const waistFeet = parseFloat(document.getElementById('waistFeet').value || 0);
+    const waistInch = parseFloat(document.getElementById('waistInch').value || 0);
+    const waistTotal = waistFeet * 12 + waistInch;
+
+    const res = CalculatorLogic.calculateArmyBodyFat(gender, age, weight, waistTotal);
+
+    document.getElementById('visualArea').style.display = 'block';
+    document.getElementById('mResult').style.display = 'block';
+
+    document.getElementById('resBF').innerHTML = `Body Fat = <span style="color:${res.compliant ? 'green' : 'red'}">${res.bodyFat}%</span>`;
+    
+    if (res.compliant) {
+        document.getElementById('resStatus').innerHTML = `You meet the maximum allowable body fat percentage standard, which is ${res.standard}% for your age.`;
+        document.getElementById('resAdvice').innerHTML = "";
+    } else {
+        document.getElementById('resStatus').innerHTML = `You are not in compliance with the maximum allowable body fat percentage standard, which is ${res.standard}% for your age.`;
+        document.getElementById('resAdvice').innerHTML = `You need to reduce your body fat by ${res.diff}% to meet the standard.`;
+    }
+
+    // Pie Chart
+    const chartHtml = UIComponents.generatePieChart([
+        { label: 'Body Fat', value: res.bodyFat, color: res.compliant ? '#8bbc21' : '#910000' },
+        { label: 'Lean Mass', value: 100 - res.bodyFat, color: '#0052cc' }
+    ]);
+    document.getElementById('pieChartContainer').innerHTML = chartHtml;
+}
+</script>
+
+</body>
+</html>

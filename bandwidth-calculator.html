@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bandwidth Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html" style="color:black; font-weight:800;">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="other-calculators.html">Other</a> / Bandwidth Calculator</div>
+        <h1>Bandwidth Calculator</h1>
+        
+        <div class="form-wrapper">
+            <h2>Data Unit Converter</h2>
+            <table class="form-table">
+                <tr>
+                    <td><input type="number" id="convAmount" value="500"></td>
+                    <td>
+                        <select id="convUnit">
+                            <option value="b">bits (b)</option>
+                            <option value="kb">kilobits (kb)</option>
+                            <option value="mb">megabits (mb)</option>
+                            <option value="gb">gigabits (gb)</option>
+                            <option value="tb">terabits (tb)</option>
+                            <option value="B">Bytes (B)</option>
+                            <option value="KB">Kilobytes (KB)</option>
+                            <option value="MB" selected>Megabytes (MB)</option>
+                            <option value="GB">Gigabytes (GB)</option>
+                            <option value="TB">Terabytes (TB)</option>
+                        </select>
+                    </td>
+                    <td><button class="calc-btn" onclick="runBandwidthConvert()">Convert</button></td>
+                </tr>
+            </table>
+            <div id="resConvert" class="result-box" style="display:none; margin-top:10px;"></div>
+
+            <h2 style="margin-top:40px;">Download/Upload Time Calculator</h2>
+            <table class="form-table">
+                <tr><td>File Size</td><td><input type="number" id="dlSize" value="500"></td><td>
+                    <select id="dlSizeUnit">
+                        <option value="B">Bytes (B)</option>
+                        <option value="KB">Kilobytes (KB)</option>
+                        <option value="MB" selected>Megabytes (MB)</option>
+                        <option value="GB">Gigabytes (GB)</option>
+                        <option value="TB">Terabytes (TB)</option>
+                    </select>
+                </td></tr>
+                <tr><td>Bandwidth</td><td><input type="number" id="dlSpeed" value="5"></td><td>
+                    <select id="dlSpeedUnit">
+                        <option value="b">bit/s</option>
+                        <option value="kb">Kbit/s</option>
+                        <option value="mb" selected>Mbit/s</option>
+                        <option value="gb">Gbit/s</option>
+                        <option value="tb">Tbit/s</option>
+                    </select>
+                </td></tr>
+                <tr><td colspan="3"><button class="calc-btn" onclick="runDownloadTime()">Calculate Time</button></td></tr>
+            </table>
+            <div id="resDownload" class="result-box" style="display:none; margin-top:10px;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function runBandwidthConvert() {
+    const amount = parseFloat(document.getElementById('convAmount').value);
+    const unit = document.getElementById('convUnit').value;
+    const res = CalculatorLogic.calculateBandwidth({ type: 'convert', amount, unit });
+    
+    let html = '<h3>Results:</h3>';
+    for (const u in res) {
+        html += `<div>${amount} ${unit} = ${res[u].toLocaleString(undefined, {maximumFractionDigits:6})} ${u}</div>`;
+    }
+    document.getElementById('resConvert').innerHTML = html;
+    document.getElementById('resConvert').style.display = 'block';
+}
+
+function runDownloadTime() {
+    const size = parseFloat(document.getElementById('dlSize').value);
+    const sizeUnit = document.getElementById('dlSizeUnit').value;
+    const bandwidth = parseFloat(document.getElementById('dlSpeed').value);
+    const bandwidthUnit = document.getElementById('dlSpeedUnit').value;
+    
+    const res = CalculatorLogic.calculateBandwidth({ type: 'download', size, sizeUnit, bandwidth, bandwidthUnit });
+    
+    const h = Math.floor(res.seconds / 3600);
+    const m = Math.floor((res.seconds % 3600) / 60);
+    const s = Math.round(res.seconds % 60);
+    
+    document.getElementById('resDownload').innerHTML = `<h3>Download Time: ${h}h ${m}m ${s}s</h3>`;
+    document.getElementById('resDownload').style.display = 'block';
+}
+</script>
+
+</body>
+</html>

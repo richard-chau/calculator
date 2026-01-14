@@ -7,12 +7,57 @@
     <script src="core_logic.js"></script>
     <script src="app_controllers.js"></script>
 </head>
-...
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html" style="color:black; font-weight:800;">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="math-calculators.html">Math</a> / Standard Deviation Calculator</div>
+        <h1>Standard Deviation Calculator</h1>
+        
+        <p>Please provide numbers separated by comma (e.g: 1,2,3) or space or line break.</p>
+
+        <div class="form-wrapper">
+            <textarea id="sdInput" style="width:100%; height:100px; border:1px solid #ccc; border-radius:4px; padding:10px; font-family:inherit;">10, 2, 38, 23, 38, 23, 21</textarea>
+            <br>
             <button class="calc-btn" onclick="calculateStandardDeviation()" style="margin-top:10px;">Calculate</button>
 
             <div id="sdResult" class="result-box" style="display:none; margin-top:20px;">
-...
+                <h3>Results:</h3>
+                <p>Count (n): <span id="resCount"></span></p>
+                <p>Sum: <span id="resSum"></span></p>
+                <p>Mean (μ): <span id="resMean"></span></p>
+                <p>Standard Deviation (σ): <span id="resSD"></span></p>
+                <p>Sample Standard Deviation (s): <span id="resSampleSD"></span></p>
+            </div>
+        </div>
+
+        <div style="margin-top:40px;">
+            <h2>What is Standard Deviation?</h2>
+            <p>Standard deviation is a measure of the amount of variation or dispersion of a set of values.</p>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Math Tools</div>
+        <a href="scientific-calculator.html" class="sidelink">Scientific Calculator</a>
+        <a href="standard-deviation-calculator.html" class="sidelink" style="font-weight:bold; color:black;">Standard Deviation Calculator</a>
+        <a href="percentage-calculator.html" class="sidelink">Percentage Calculator</a>
+    </div>
+</div>
+
 <script src="search.js"></script>
 </body>
 </html>
-

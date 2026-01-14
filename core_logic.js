@@ -444,6 +444,22 @@
         }
     };
 
+    CalculatorLogic.calculateCircle = function(val, type = 'radius') {
+        let r;
+        if (type === 'radius') r = val;
+        else if (type === 'diameter') r = val / 2;
+        else if (type === 'circumference') r = val / (2 * Math.PI);
+        else if (type === 'area') r = Math.sqrt(val / Math.PI);
+        else return null;
+
+        return {
+            radius: r,
+            diameter: r * 2,
+            circumference: 2 * Math.PI * r,
+            area: Math.PI * r * r
+        };
+    };
+
     CalculatorLogic.calculateVolume = function(shape, p1, p2, p3) {
         switch(shape) {
             case 'cube': return Math.pow(p1, 3);
@@ -500,6 +516,14 @@
         const hCm = ((feet * 12) + inches) * 2.54;
         let bmr = (10 * wKg) + (6.25 * hCm) - (5 * age) + (gender === 'm' ? 5 : -161);
         return { bmr, maintenance: bmr * 1.2 };
+    };
+
+    CalculatorLogic.calculateBAC = function(gender, weightLbs, alcoholGrams, timeHours) {
+        const r = gender === 'm' ? 0.68 : 0.55;
+        const weightGrams = weightLbs * 453.592;
+        let bac = (alcoholGrams / (weightGrams * r)) * 100;
+        bac -= timeHours * 0.015;
+        return Math.max(0, bac);
     };
 
     CalculatorLogic.calculateIdealWeight = function(gender, feet, inches) {
@@ -596,6 +620,18 @@
 
     CalculatorLogic.percentOf = function(p, v) { return (p / 100) * v; };
     CalculatorLogic.percentWhat = function(v1, v2) { return (v1 / v2) * 100; };
+
+    CalculatorLogic.calculatePercentChange = function(v1, v2) {
+        if (v1 === 0) return null;
+        const change = ((v2 - v1) / v1) * 100;
+        return change;
+    };
+
+    CalculatorLogic.calculatePercentDifference = function(v1, v2) {
+        const avg = (v1 + v2) / 2;
+        if (avg === 0) return 0;
+        return (Math.abs(v1 - v2) / avg) * 100;
+    };
 
     CalculatorLogic.calculateTriangle = function(a, b, c, mode = 'sss') {
         if (mode === 'sss') {
@@ -1206,6 +1242,209 @@
         };
     };
 
+    CalculatorLogic.calculateArmyBodyFat = function(gender, age, weight, waistInches) {
+        let bf = 0;
+        if (gender === 'm') {
+            bf = 2.0 * waistInches - (4 / 35) * weight - 28.143;
+        } else {
+            bf = (7 / 6) * waistInches - (1 / 60) * weight - 5.667;
+        }
+        
+        bf = Math.round(bf);
+        if (bf < 0) bf = 0;
+
+        let standard = 0;
+        if (gender === 'm') {
+            if (age <= 20) standard = 20;
+            else if (age <= 27) standard = 22;
+            else if (age <= 39) standard = 24;
+            else standard = 26;
+        } else {
+            if (age <= 20) standard = 30;
+            else if (age <= 27) standard = 32;
+            else if (age <= 39) standard = 34;
+            else standard = 36;
+        }
+
+        return {
+            bodyFat: bf,
+            standard: standard,
+            compliant: bf <= standard,
+            diff: bf - standard
+        };
+    };
+
+    CalculatorLogic.calculateAverageReturn = function(data, type = 'cashflow') {
+        if (type === 'returns') {
+            // data: [{return: 10, years: 1, months: 2}, ...]
+            let cumulativeFactor = 1;
+            let totalYears = 0;
+            for (const item of data) {
+                const r = parseFloat(item.return) / 100;
+                const t = (parseFloat(item.years) || 0) + (parseFloat(item.months) || 0) / 12;
+                if (t > 0) {
+                    cumulativeFactor *= (1 + r);
+                    totalYears += t;
+                }
+            }
+            const cumulativeReturn = (cumulativeFactor - 1) * 100;
+            const averageReturn = (totalYears > 0) ? (Math.pow(cumulativeFactor, 1 / totalYears) - 1) * 100 : 0;
+            return {
+                cumulativeReturn,
+                averageReturn,
+                totalYears
+            };
+        } else {
+            // cashflow: {beginBalance, beginDate, endBalance, endDate, flows: [{amount, date, type: 'd'|'w'}]}
+            const flows = [];
+            const startDate = new Date(data.beginDate);
+            const endDate = new Date(data.endDate);
+            
+            flows.push({ amount: -parseFloat(data.beginBalance), days: 0 });
+            
+            for (const flow of data.flows) {
+                if (!flow.amount || !flow.date) continue;
+                const date = new Date(flow.date);
+                const days = (date - startDate) / (1000 * 60 * 60 * 24);
+                const amount = parseFloat(flow.amount) * (flow.type === 'd' ? -1 : 1);
+                flows.push({ amount, days });
+            }
+            
+            const totalDays = (endDate - startDate) / (1000 * 60 * 60 * 24);
+            flows.push({ amount: parseFloat(data.endBalance), days: totalDays });
+
+            // IRR Solver (Newton-Raphson)
+            // NPV = sum( F_i / (1+r)^(t_i/365) )
+            const npv = (r) => {
+                return flows.reduce((acc, f) => acc + f.amount / Math.pow(1 + r, f.days / 365), 0);
+            };
+            const dnpv = (r) => {
+                return flows.reduce((acc, f) => acc - (f.days / 365) * f.amount / Math.pow(1 + r, f.days / 365 + 1), 0);
+            };
+
+            let r = 0.1; // initial guess
+            for (let i = 0; i < 20; i++) {
+                const val = npv(r);
+                if (Math.abs(val) < 0.01) break;
+                const der = dnpv(r);
+                if (der === 0) break;
+                r = r - val / der;
+            }
+
+            return {
+                averageReturn: r * 100,
+                totalYears: totalDays / 365
+            };
+        }
+    };
+
+    CalculatorLogic.calculateBandwidth = function(params) {
+        const units = {
+            'b': 1, 'kb': 1000, 'mb': 1000000, 'gb': 1000000000, 'tb': 1000000000000,
+            'B': 8, 'KB': 8000, 'MB': 8000000, 'GB': 8000000000, 'TB': 8000000000000
+        };
+
+        if (params.type === 'convert') {
+            const bits = params.amount * units[params.unit];
+            const results = {};
+            for (const u in units) {
+                results[u] = bits / units[u];
+            }
+            return results;
+        } else if (params.type === 'download') {
+            const bits = params.size * units[params.sizeUnit];
+            const speed = params.bandwidth * units[params.bandwidthUnit];
+            const seconds = bits / speed;
+            return { seconds };
+        } else if (params.type === 'website') {
+            const periodUnits = { 'second': 1, 'minute': 60, 'hour': 3600, 'day': 86400, 'week': 604800, 'month': 2592000, 'year': 31536000 };
+            const totalBits = params.pageViews * params.pageSize * units[params.pageSizeUnit] * params.redundancy;
+            const bitsPerSecond = totalBits / periodUnits[params.period];
+            return { bitsPerSecond };
+        } else if (params.type === 'hosting') {
+            const bitsPerMonth = params.usage * units[params.usageUnit];
+            const bitsPerSecond = bitsPerMonth / 2592000; // 30 days
+            return { bitsPerSecond };
+        }
+    };
+
+    CalculatorLogic.calculateAnnuityPayout = function(principal, rate, yearsOrPayout, frequency = 12, type = 'fixlength') {
+        // calculator.net uses annual rate as APY for annuity payout
+        const r = Math.pow(1 + rate / 100, 1 / frequency) - 1;
+        let payout, years, totalPayments;
+
+        if (type === 'fixlength') {
+            years = yearsOrPayout;
+            const n = years * frequency;
+            if (r === 0) {
+                payout = principal / n;
+            } else {
+                payout = principal * r / (1 - Math.pow(1 + r, -n));
+            }
+            totalPayments = n;
+        } else {
+            payout = yearsOrPayout;
+            if (r === 0) {
+                totalPayments = principal / payout;
+            } else {
+                // n = -ln(1 - r*PV/P) / ln(1+r)
+                const val = 1 - (r * principal) / payout;
+                if (val <= 0) {
+                    totalPayments = Infinity; // Payout too small to cover interest
+                } else {
+                    totalPayments = -Math.log(val) / Math.log(1 + r);
+                }
+            }
+            years = totalPayments / frequency;
+        }
+
+        const schedule = [];
+        let balance = principal;
+        let totalInterest = 0;
+        let totalPaid = 0;
+
+        // Use a safe limit for iterations
+        const maxPeriods = (totalPayments === Infinity) ? 1200 : Math.ceil(totalPayments);
+        
+        for (let i = 1; i <= maxPeriods; i++) {
+            let interest = balance * r;
+            let currentPayout = payout;
+            
+            if (i === maxPeriods && totalPayments !== Infinity) {
+                // Adjust last payment
+                currentPayout = balance + interest;
+            }
+
+            if (currentPayout > balance + interest) {
+                currentPayout = balance + interest;
+            }
+
+            totalInterest += interest;
+            totalPaid += currentPayout;
+            balance = balance + interest - currentPayout;
+
+            if (i % frequency === 0 || i === maxPeriods) {
+                schedule.push({
+                    period: i,
+                    year: Math.ceil(i / frequency),
+                    balance: Math.max(0, balance),
+                    interest: totalInterest,
+                    totalPaid: totalPaid
+                });
+            }
+            
+            if (balance <= 0) break;
+        }
+
+        return {
+            payout: payout,
+            years: years,
+            totalPaid: totalPaid,
+            totalInterest: totalInterest,
+            schedule: schedule
+        };
+    };
+
     CalculatorLogic.calculateAutoLease = function(price, down, tradeIn, tax, term, moneyFactor, residual) {
         const capCost = price - down - tradeIn;
         const monthlyDepreciation = (capCost - residual) / term;
@@ -1219,6 +1458,179 @@
             totalLeaseCost: (totalMonthly * term) + down + tradeIn,
             monthlyDepreciation,
             monthlyFinance
+        };
+    };
+
+    CalculatorLogic.calculateRentalProperty = function(params) {
+        const price = parseFloat(params.price) || 0;
+        const down = parseFloat(params.down) || 0;
+        const rate = parseFloat(params.rate) || 0;
+        const term = parseFloat(params.term) || 0;
+        const closing = parseFloat(params.closing) || 0;
+        const repairs = parseFloat(params.repairs) || 0;
+        
+        const monthlyRent = parseFloat(params.monthlyRent) || 0;
+        const vacancy = parseFloat(params.vacancy) || 0; // %
+        const management = parseFloat(params.management) || 0; // %
+        
+        const annualTax = parseFloat(params.annualTax) || 0;
+        const annualInsurance = parseFloat(params.annualInsurance) || 0;
+        const annualHOA = parseFloat(params.annualHOA) || 0;
+        const annualMaintenance = parseFloat(params.annualMaintenance) || 0;
+        const annualOther = parseFloat(params.annualOther) || 0;
+
+        const totalInitialInvestment = down + closing + repairs;
+        const loanAmount = price - down;
+        
+        // Mortgage payment
+        let monthlyMortgage = 0;
+        if (loanAmount > 0) {
+            const r = (rate / 100) / 12;
+            const n = term * 12;
+            monthlyMortgage = (r === 0) ? loanAmount / n : loanAmount * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+        }
+
+        // Monthly Income
+        const grossMonthlyIncome = monthlyRent;
+        const vacancyLoss = grossMonthlyIncome * (vacancy / 100);
+        const managementFee = grossMonthlyIncome * (management / 100);
+        const netMonthlyIncome = grossMonthlyIncome - vacancyLoss - managementFee;
+
+        // Monthly Expenses
+        const monthlyTax = annualTax / 12;
+        const monthlyInsurance = annualInsurance / 12;
+        const monthlyHOA = annualHOA / 12;
+        const monthlyMaintenance = annualMaintenance / 12;
+        const monthlyOther = annualOther / 12;
+        
+        const totalOperatingExpenses = monthlyTax + monthlyInsurance + monthlyHOA + monthlyMaintenance + monthlyOther;
+        
+        const monthlyCashFlow = netMonthlyIncome - totalOperatingExpenses - monthlyMortgage;
+        const annualCashFlow = monthlyCashFlow * 12;
+        
+        const annualNOI = (netMonthlyIncome - totalOperatingExpenses) * 12;
+        const capRate = (annualNOI / price) * 100;
+        const cashOnCash = (annualCashFlow / totalInitialInvestment) * 100;
+
+        return {
+            totalInitialInvestment,
+            monthlyMortgage,
+            netMonthlyIncome,
+            totalOperatingExpenses,
+            monthlyCashFlow,
+            annualCashFlow,
+            annualNOI,
+            capRate,
+            cashOnCash
+        };
+    };
+
+    CalculatorLogic.calculateMacro = function(age, gender, feet, inches, lbs, activity, goal) {
+        const wKg = lbs * 0.453592;
+        const hCm = ((feet * 12) + inches) * 2.54;
+        
+        // Mifflin-St Jeor
+        let bmr = (10 * wKg) + (6.25 * hCm) - (5 * age) + (gender === 'm' ? 5 : -161);
+        
+        const activityFactors = {
+            'sedentary': 1.2,
+            'light': 1.375,
+            'moderate': 1.55,
+            'active': 1.725,
+            'veryActive': 1.9
+        };
+        
+        const maintenance = bmr * (activityFactors[activity] || 1.2);
+        
+        const goalOffsets = {
+            'maintain': 0,
+            'mildLoss': -250,
+            'loss': -500,
+            'extremeLoss': -1000,
+            'mildGain': 250,
+            'gain': 500,
+            'extremeGain': 1000
+        };
+        
+        const targetCalories = maintenance + (goalOffsets[goal] || 0);
+        
+        // Standard Balance: 30% Protein, 30% Fat, 40% Carbs
+        // Protein: 4 kcal/g, Fat: 9 kcal/g, Carbs: 4 kcal/g
+        return {
+            calories: targetCalories,
+            protein: (targetCalories * 0.30) / 4,
+            fat: (targetCalories * 0.30) / 9,
+            carbs: (targetCalories * 0.40) / 4,
+            bmr: bmr,
+            maintenance: maintenance
+        };
+    };
+
+    CalculatorLogic.calculateBigNumber = function(x, y, op, precision = 20) {
+        let m;
+        if (typeof require !== 'undefined') {
+            try { m = require('mathjs'); } catch(e) {}
+        }
+        if (!m && typeof root !== 'undefined' && root.math) m = root.math;
+        if (!m && typeof window !== 'undefined' && window.math) m = window.math;
+        
+        if (!m) return "Error: mathjs library not found";
+
+        const math = m.create(m.all);
+        math.config({
+            number: 'BigNumber',
+            precision: 256 // high internal precision
+        });
+
+        try {
+            const bx = math.bignumber(x);
+            let by;
+            if (y !== null && y !== undefined && y !== '' && op !== 'sqrt' && op !== 'square' && op !== 'factor') {
+                by = math.bignumber(y);
+            }
+
+            let result;
+            switch(op) {
+                case 'plus': result = math.add(bx, by); break;
+                case 'minus': result = math.subtract(bx, by); break;
+                case 'multiple': result = math.multiply(bx, by); break;
+                case 'divide': result = math.divide(bx, by); break;
+                case 'pow': result = math.pow(bx, by); break;
+                case 'sqrt': result = math.sqrt(bx); break;
+                case 'square': result = math.multiply(bx, bx); break;
+                case 'factor': result = math.factorial(bx); break;
+                case 'mod': result = math.mod(bx, by); break;
+                case 'gcd': result = math.gcd(bx, by); break;
+                case 'lcm': result = math.lcm(bx, by); break;
+                default: throw new Error("Invalid operator");
+            }
+            
+            return math.format(result, { notation: 'fixed', precision: parseInt(precision) });
+        } catch (e) {
+            return "Error: " + e.message;
+        }
+    };
+
+    CalculatorLogic.calculateBinary = function(v1, v2, op) {
+        if (!/^[01]+$/.test(v1) || !/^[01]+$/.test(v2)) return null;
+        
+        const n1 = parseInt(v1, 2);
+        const n2 = parseInt(v2, 2);
+
+        let res;
+        switch(op) {
+            case '+': res = n1 + n2; break;
+            case '-': res = n1 - n2; break;
+            case '*': res = n1 * n2; break;
+            case '/': res = n2 === 0 ? null : Math.floor(n1 / n2); break;
+            default: return null;
+        }
+
+        if (res === null) return null;
+        return {
+            binary: (res >>> 0).toString(2),
+            decimal: res.toString(10),
+            hex: res.toString(16).toUpperCase()
         };
     };
 

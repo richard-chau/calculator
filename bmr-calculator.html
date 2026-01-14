@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="core_logic.js"></script>
     <script src="ui_components.js"></script>
+    <script src="app_controllers.js"></script>
 </head>
 <body>
 
@@ -31,12 +32,12 @@
             <table class="form-table">
                 <tr><td>Age</td><td><input type="number" id="age" value="25"></td></tr>
                 <tr><td>Gender</td><td>
-                    <input type="radio" name="gender" value="m" checked> Male
-                    <input type="radio" name="gender" value="f"> Female
+                    <input type="radio" name="gender" id="gender_m" value="m" checked> <label for="gender_m">Male</label>
+                    <input type="radio" name="gender" id="gender_f" value="f"> <label for="gender_f">Female</label>
                 </td></tr>
                 <tr><td>Height</td><td><input type="number" id="hFt" value="5" style="width:50px;"> ft <input type="number" id="hIn" value="10" style="width:50px;"> in</td></tr>
                 <tr><td>Weight</td><td><input type="number" id="weight" value="160"> lbs</td></tr>
-                <tr><td></td><td><button class="calc-btn" onclick="runBMR()">Calculate</button></td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateBMR()">Calculate</button></td></tr>
             </table>
 
             <div id="bmrResult" class="result-box" style="display:none; margin-top:20px;">
@@ -60,20 +61,6 @@
     </div>
 </div>
 
-<script>
-function runBMR() {
-    const age = parseFloat(document.getElementById('age').value);
-    const gender = document.querySelector('input[name="gender"]:checked').value;
-    const hFt = parseFloat(document.getElementById('hFt').value);
-    const hIn = parseFloat(document.getElementById('hIn').value);
-    const weight = parseFloat(document.getElementById('weight').value);
-    
-    const res = CalculatorLogic.calculateCalories(age, gender, hFt, hIn, weight);
-
-    document.getElementById('resBMR').innerText = Math.round(res.bmr).toLocaleString();
-    document.getElementById('bmrResult').style.display = 'block';
-}
-</script>
 <script src="search.js"></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
     <title>Income Tax Calculator - Calculator.net Clone</title>
     <link rel="stylesheet" href="style.css">
     <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
 </head>
 <body>
 
@@ -36,7 +37,7 @@
                         <option value="married">Married Filing Jointly</option>
                     </select>
                 </td></tr>
-                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="runTaxCalc()">Calculate</button></td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateTax()">Calculate</button></td></tr>
             </table>
 
             <div id="tResult" class="result-box" style="display:none;">
@@ -49,20 +50,6 @@
     </div>
 </div>
 
-<script>
-function runTaxCalc() {
-    const income = parseFloat(document.getElementById('tIncome').value);
-    const status = document.getElementById('tStatus').value;
-
-    const res = CalculatorLogic.calculateIncomeTax(income, status);
-
-    document.getElementById('tResult').style.display = 'block';
-    document.getElementById('resTax').innerText = '$' + res.tax.toLocaleString(undefined, {maximumFractionDigits: 0});
-    document.getElementById('resTaxable').innerText = '$' + res.taxableIncome.toLocaleString(undefined, {maximumFractionDigits: 0});
-    document.getElementById('resRate').innerText = res.effectiveRate.toFixed(2) + "%";
-    document.getElementById('resTakeHome').innerText = '$' + res.takeHome.toLocaleString(undefined, {maximumFractionDigits: 0});
-}
-</script>
 <script src="search.js"></script>
 </body>
 </html>

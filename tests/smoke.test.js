@@ -483,6 +483,96 @@ describe('System Smoke Tests - All Pages', () => {
             expect(document.getElementById('mResult').style.display).toBe('block');
             expect(document.getElementById('resMonthly').innerText).not.toBe('');
         });
+
+        test('Concrete UI', () => {
+            loadHTML('concrete-calculator.html');
+            document.getElementById('cLen').value = '10';
+            document.getElementById('cWid').value = '10';
+            document.getElementById('cThick').value = '4';
+            window.calculateConcrete();
+            expect(document.getElementById('cResult').style.display).toBe('block');
+            expect(document.getElementById('resVolFt').innerText).toBe('33.33');
+        });
+
+        test('Triangle UI', () => {
+            loadHTML('triangle-calculator.html');
+            document.getElementById('sideA').value = '3';
+            document.getElementById('sideB').value = '4';
+            document.getElementById('sideC').value = '5';
+            window.calculateTriangle();
+            expect(document.getElementById('triResult').style.display).toBe('block');
+            expect(document.getElementById('resArea').innerText).toBe('6.0000');
+        });
+
+        test('Standard Deviation UI', () => {
+            loadHTML('standard-deviation-calculator.html');
+            document.getElementById('sdInput').value = '10, 20, 30';
+            window.calculateStandardDeviation();
+            expect(document.getElementById('sdResult').style.display).toBe('block');
+            expect(document.getElementById('resMean').innerText).toBe('20.0000');
+            expect(document.getElementById('resSD').innerText).toBe('8.1650');
+        });
+
+        test('Grade UI', () => {
+            loadHTML('grade-calculator.html');
+            // Default values in HTML are 90 (20%) and 85 (30%)
+            // 90*0.2 + 85*0.3 = 18 + 25.5 = 43.5
+            // Total weight 50%
+            // Result 43.5 / 0.5 = 87
+            window.calculateGrade();
+            expect(document.getElementById('gResult').style.display).toBe('block');
+            expect(document.getElementById('resAvg').innerText).toBe('87.00%');
+        });
+
+        test('BMR UI', () => {
+            loadHTML('bmr-calculator.html');
+            window.calculateBMR();
+            expect(document.getElementById('bmrResult').style.display).toBe('block');
+            expect(document.getElementById('resBMR').innerText).not.toBe('');
+        });
+
+        test('GPA UI', () => {
+            loadHTML('gpa-calculator.html');
+            window.calculateGPA();
+            expect(document.getElementById('gpaResult').style.display).toBe('block');
+            expect(document.getElementById('resGPA').innerText).toBe('4.00'); // Default A, A
+        });
+
+        test('Ideal Weight UI', () => {
+            loadHTML('ideal-weight-calculator.html');
+            window.calculateIdealWeight();
+            expect(document.getElementById('result').style.display).toBe('block');
+            expect(document.getElementById('resDevine').innerText).not.toBe('');
+        });
+
+        test('Pace UI', () => {
+            loadHTML('pace-calculator.html');
+            window.calculatePace();
+            expect(document.getElementById('paceResult').style.display).toBe('block');
+            expect(document.getElementById('resPace').innerText).toBe('6:27'); // Default 20:00 for 3.1 miles is approx 6:27/mile
+        });
+
+        test('Amortization UI', () => {
+            loadHTML('amortization-calculator.html');
+            window.calculateAmortization();
+            expect(document.getElementById('lResult').style.display).toBe('block');
+            expect(document.getElementById('resMonthly').innerText).not.toBe('');
+        });
+
+        test('Interest Rate UI', () => {
+            loadHTML('interest-rate-calculator.html');
+            window.calculateInterestRate();
+            expect(document.getElementById('result').style.display).toBe('block');
+            expect(document.getElementById('resRate').innerText).not.toBe('');
+        });
+
+        test('Income Tax UI', () => {
+            loadHTML('income-tax-calculator.html');
+            document.getElementById('tIncome').value = '50000';
+            window.calculateTax();
+            expect(document.getElementById('tResult').style.display).toBe('block');
+            expect(document.getElementById('resTakeHome').innerText).not.toBe('');
+        });
     });
 
 

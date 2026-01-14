@@ -500,5 +500,55 @@ const CALCULATORS = {
         calculate: (vals) => {
             return { 'Z-score': (vals.val - vals.mean) / vals.std };
         }
+    },
+    'binary': {
+        title: 'Binary Calculator',
+        category: 'Math',
+        description: 'Perform binary arithmetic operations.',
+        fields: [
+            { id: 'v1', label: 'Value 1', type: 'text', default: '1010' },
+            { id: 'v2', label: 'Value 2', type: 'text', default: '110' },
+            { id: 'op', label: 'Operation', type: 'select', options: ['+', '-', '*', '/'], default: '+' }
+        ],
+        calculate: (vals) => {
+            const res = CalculatorLogic.calculateBinary(vals.v1, vals.v2, vals.op);
+            if (!res) return { 'Error': 'Invalid input' };
+            return {
+                'Binary': res.binary,
+                'Decimal': res.decimal,
+                'Hex': '0x' + res.hex
+            };
+        }
+    },
+    'bac': {
+        title: 'BAC Calculator',
+        category: 'Fitness',
+        description: 'Estimate Blood Alcohol Content.',
+        fields: [
+            { id: 'gender', label: 'Gender', type: 'select', options: ['m', 'f'], default: 'm' },
+            { id: 'weight', label: 'Weight (lbs)', type: 'number', default: 160 },
+            { id: 'alcohol', label: 'Alcohol (grams)', type: 'number', default: 28 },
+            { id: 'time', label: 'Time (hours)', type: 'number', default: 1 }
+        ],
+        calculate: (vals) => {
+            const res = CalculatorLogic.calculateBAC(vals.gender, vals.weight, vals.alcohol, vals.time);
+            return { 'BAC': res.toFixed(3) + '%' };
+        }
+    },
+    'circle': {
+        title: 'Circle Calculator',
+        category: 'Math',
+        description: 'Calculate circle properties.',
+        fields: [
+            { id: 'val', label: 'Value', type: 'number', default: 10 },
+            { id: 'type', label: 'Type', type: 'select', options: ['radius', 'diameter', 'circumference', 'area'], default: 'radius' }
+        ],
+        calculate: (vals) => {
+            const res = CalculatorLogic.calculateCircle(vals.val, vals.type);
+            return {
+                'Radius': res.radius.toFixed(2),
+                'Area': res.area.toFixed(2)
+            };
+        }
     }
 };

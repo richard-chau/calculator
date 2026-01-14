@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Big Number Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="lib/math.min.js"></script>
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html" style="color:black; font-weight:800;">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="math-calculators.html">Math</a> / Big Number Calculator</div>
+        <h1>Big Number Calculator</h1>
+        
+        <div class="form-wrapper">
+            <table class="form-table" style="width:100%;">
+                <tr><td>X = </td><td><textarea id="cx" rows="3" style="width:100%;">12345678901234567890</textarea></td></tr>
+                <tr><td>Y = </td><td><textarea id="cy" rows="3" style="width:100%;">98765432109876543210</textarea></td></tr>
+                <tr><td>Precision:</td><td><input type="number" id="cp" value="20"> digits after decimal</td></tr>
+            </table>
+            
+            <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px;">
+                <button class="calc-btn" onclick="runBigCalc('plus')">X + Y</button>
+                <button class="calc-btn" onclick="runBigCalc('minus')">X - Y</button>
+                <button class="calc-btn" onclick="runBigCalc('multiple')">X * Y</button>
+                <button class="calc-btn" onclick="runBigCalc('divide')">X / Y</button>
+                <button class="calc-btn" onclick="runBigCalc('pow')">X ^ Y</button>
+                <button class="calc-btn" onclick="runBigCalc('sqrt')">√X</button>
+                <button class="calc-btn" onclick="runBigCalc('square')">X²</button>
+                <button class="calc-btn" onclick="runBigCalc('factor')">X!</button>
+                <button class="calc-btn" onclick="runBigCalc('mod')">MOD</button>
+                <button class="calc-btn" onclick="runBigCalc('gcd')">GCD</button>
+                <button class="calc-btn" onclick="runBigCalc('lcm')">LCM</button>
+            </div>
+
+            <div id="mResult" class="result-box" style="display:none; margin-top:20px;">
+                <h3>Result:</h3>
+                <textarea id="resVal" rows="5" style="width:100%; border:none; background:transparent;" readonly></textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function runBigCalc(op) {
+    const x = document.getElementById('cx').value;
+    const y = document.getElementById('cy').value;
+    const p = document.getElementById('cp').value;
+    
+    const res = CalculatorLogic.calculateBigNumber(x, y, op, p);
+    
+    document.getElementById('mResult').style.display = 'block';
+    document.getElementById('resVal').value = res;
+}
+</script>
+
+</body>
+</html>
