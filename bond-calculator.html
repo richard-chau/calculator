@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bond Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" id="calcSearch" placeholder="Search..."><button id="searchBtn">Search</button></div>
+</div>
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Bond Calculator</div>
+        <h1>Bond Calculator</h1>
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Face Value</td><td><input type="number" id="bondFace" value="1000"> $</td></tr>
+                <tr><td>Annual Coupon Rate</td><td><input type="number" id="bondCoupon" value="5" step="0.01"> %</td></tr>
+                <tr><td>Time to Maturity</td><td><input type="number" id="bondYears" value="10"> years</td></tr>
+                <tr><td>Yield to Maturity</td><td><input type="number" id="bondYield" value="6" step="0.01"> %</td></tr>
+                <tr><td>Coupon Frequency</td><td>
+                    <select id="bondFreq">
+                        <option value="1">Annually</option>
+                        <option value="2" selected>Semi-annually</option>
+                        <option value="4">Quarterly</option>
+                        <option value="12">Monthly</option>
+                    </select>
+                </td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateBond()">Calculate</button></td></tr>
+            </table>
+            <div id="bondResult" class="result-box" style="display:none;">
+                <h3>Bond Price: <span id="resBondPrice"></span></h3>
+                <p>Total Payments: <strong id="resBondTotal"></strong></p>
+                <p>Current Yield: <strong id="resBondCY"></strong></p>
+            </div>
+        </div>
+    </div>
+    <div id="rightsidebar">
+        <div class="right-box"><div class="right-box-header">Financial</div><div class="right-box-content">
+            <a href="mortgage-calculator.html" class="sidelink">Mortgage</a>
+            <a href="loan-calculator.html" class="sidelink">Loan</a>
+            <a href="investment-calculator.html" class="sidelink">Investment</a>
+        </div></div>
+    </div>
+    <div style="clear:both;"></div>
+</div>
+<script src="search.js"></script>
+<div id="footer"><p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p></div>
+</body>
+</html>

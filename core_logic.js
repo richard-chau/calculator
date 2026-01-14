@@ -68,6 +68,44 @@
         };
     };
 
+    /**
+     * Budget Calculator Logic
+     * @param {Object} inputs - Grouped inputs for income and expenses
+     */
+    CalculatorLogic.calculateBudget = function(inputs) {
+        const income = inputs.income || {};
+        const expenses = inputs.expenses || {};
+
+        const grossIncome = (income.salary || 0) + (income.pension || 0) + (income.investments || 0) + (income.other || 0);
+        
+        const preTaxContributions = (expenses.savings ? (expenses.savings.savings401k || 0) + (expenses.savings.collegeSaving || 0) : 0);
+        
+        const taxableIncome = Math.max(0, grossIncome - preTaxContributions);
+        const tax = taxableIncome * ((income.taxRate || 0) / 100);
+        const netIncome = grossIncome - tax;
+
+        let totalExpenses = 0;
+        const categoryTotals = {};
+
+        for (const category in expenses) {
+            let catTotal = 0;
+            for (const item in expenses[category]) {
+                catTotal += (expenses[category][item] || 0);
+            }
+            categoryTotals[category] = catTotal;
+            totalExpenses += catTotal;
+        }
+
+        return {
+            grossIncome,
+            tax,
+            netIncome,
+            totalExpenses,
+            netBudget: netIncome - totalExpenses,
+            categoryTotals
+        };
+    };
+
     CalculatorLogic.calculateLoan = function(amount, rate, termYears) {
         const P = amount;
         const r = (rate / 100) / 12;
@@ -295,6 +333,19 @@
         return { monthly: m, totalCost: m * n };
     };
 
+    CalculatorLogic.calculateBoatLoan = function(price, years, months, rate, down, tradeIn, tax, fees) {
+        const principal = price + tax + fees - down - tradeIn;
+        const r = (rate / 100) / 12;
+        const n = (years * 12) + months;
+        let m = (r === 0) ? principal / n : principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+        return { 
+            monthly: m, 
+            totalPayment: m * n,
+            totalInterest: (m * n) - principal,
+            principal: principal
+        };
+    };
+
     CalculatorLogic.calculateInterest = function(p, r, t, frequency = 1) {
         // frequency: 1 for annually, 12 for monthly, 4 for quarterly, etc.
         const amount = p * Math.pow(1 + (r / 100) / frequency, t * frequency);
@@ -478,6 +529,113 @@
     };
 
     // --- Health ---
+    CalculatorLogic.calculateBSA = function(weightKg, heightCm) {
+        const duBois = 0.007184 * Math.pow(weightKg, 0.425) * Math.pow(heightCm, 0.725);
+        const mosteller = Math.sqrt((weightKg * heightCm) / 3600);
+        const haycock = 0.024265 * Math.pow(weightKg, 0.5378) * Math.pow(heightCm, 0.3964);
+        const gehanGeorge = 0.0235 * Math.pow(weightKg, 0.51456) * Math.pow(heightCm, 0.42246);
+        const boyd = 0.03330 * Math.pow(weightKg, 0.6157 - 0.0188 * Math.log10(weightKg)) * Math.pow(heightCm, 0.3);
+        
+        return {
+            duBois,
+            mosteller,
+            haycock,
+            gehanGeorge,
+            boyd
+        };
+    };
+
+    CalculatorLogic.calculateBodyType = function(bust, waist, highHip, hip) {
+        let bodyType = "Unknown";
+        const waistHipRatio = waist / hip;
+
+        if ((bust - hip) <= 1 && (hip - bust) < 3.6 && ((bust - waist) >= 9 || (hip - waist) >= 10)) {
+            bodyType = "Hourglass";
+        } else if ((hip - bust) >= 3.6 && (hip - bust) < 10 && (hip - waist) >= 9 && (highHip / waist) < 1.193) {
+            bodyType = "Bottom Hourglass";
+        } else if ((bust - hip) > 1 && (bust - hip) < 10 && (bust - waist) >= 9) {
+            bodyType = "Top Hourglass";
+        } else if ((hip - bust) > 2 && (hip - waist) >= 7 && (highHip / waist) >= 1.193) {
+            bodyType = "Spoon";
+        } else if ((hip - bust) >= 3.6 && (hip - waist) < 9) {
+            bodyType = "Triangle";
+        } else if ((bust - hip) >= 3.6 && (bust - waist) < 9) {
+            bodyType = "Inverted Triangle";
+        } else if ((hip - bust) < 3.6 && (bust - hip) < 3.6 && (bust - waist) < 9 && (hip - waist) < 10) {
+            bodyType = "Rectangle";
+        }
+
+        return { bodyType, waistHipRatio };
+    };
+
+    CalculatorLogic.calculateBond = function(faceValue, couponRate, years, yieldRate, frequency) {
+        const n = years * frequency;
+        const r = (yieldRate / 100) / frequency;
+        const c = (couponRate / 100 * faceValue) / frequency;
+        
+        let price;
+        if (r === 0) {
+            price = c * n + faceValue;
+        } else {
+            price = c * (1 - Math.pow(1 + r, -n)) / r + faceValue / Math.pow(1 + r, n);
+        }
+        
+        return {
+            price: price,
+            annualPayment: c * frequency,
+            totalPayment: c * n + faceValue,
+            currentYield: (c * frequency) / price * 100
+        };
+    };
+
+    CalculatorLogic.calculateBraSize = function(bust, band, unit = 'in') {
+        const diff = bust - band;
+        let usCup = "AA";
+        let ukCup = "AA";
+        let euCup = "AA";
+
+        if (unit === 'in') {
+            const cupsUS = ["AA", "A", "B", "C", "D", "DD/E", "DDD/F", "G", "H", "I", "J", "K", "L", "M", "N"];
+            const cupsUK = ["AA", "A", "B", "C", "D", "DD", "E", "F", "FF", "G", "GG", "H", "HH", "J", "JJ"];
+            const idx = Math.max(0, Math.min(cupsUS.length - 1, Math.floor(diff)));
+            usCup = cupsUS[idx];
+            ukCup = cupsUK[idx];
+            
+            // For EU in inches, convert to cm
+            const diffCm = diff * 2.54;
+            const euIdx = Math.max(0, Math.min(11, Math.floor((diffCm - 10) / 2)));
+            const cupsEU = ["AA", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"];
+            euCup = cupsEU[euIdx];
+            
+            return {
+                band: Math.round(band),
+                us: Math.round(band) + usCup,
+                uk: Math.round(band) + ukCup,
+                eu: Math.round(band * 2.54 / 5) * 5 + euCup // EU bands are usually rounded to nearest 5
+            };
+        } else {
+            // unit === 'cm'
+            const diffCm = diff;
+            const euIdx = Math.max(0, Math.min(11, Math.floor((diffCm - 10) / 2)));
+            if (diffCm < 10) euCup = "AA";
+            else {
+                const cupsEU = ["AA", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"];
+                euCup = cupsEU[euIdx];
+            }
+
+            const diffIn = diffCm / 2.54;
+            const cupsUS = ["AA", "A", "B", "C", "D", "DD/E", "DDD/F", "G", "H", "I", "J", "K", "L", "M", "N"];
+            const usIdx = Math.max(0, Math.min(cupsUS.length - 1, Math.floor(diffIn)));
+            usCup = cupsUS[usIdx];
+
+            return {
+                band: Math.round(band / 5) * 5,
+                us: Math.round(band / 2.54) + usCup,
+                eu: Math.round(band / 5) * 5 + euCup
+            };
+        }
+    };
+
     CalculatorLogic.calculateBMI = function(feet, inches, lbs) {
         const totalInches = (feet * 12) + inches;
         const bmi = (703 * lbs) / (totalInches * totalInches);
@@ -511,11 +669,40 @@
         };
     };
 
-    CalculatorLogic.calculateCalories = function(age, gender, feet, inches, lbs) {
+    /**
+     * Calorie Calculator Logic (Mifflin-St Jeor)
+     * @param {number} age
+     * @param {string} gender - 'm' or 'f'
+     * @param {number} feet
+     * @param {number} inches
+     * @param {number} lbs
+     * @param {number} activity - Multiplier (1.2 to 1.9)
+     */
+    CalculatorLogic.calculateCalories = function(age, gender, feet, inches, lbs, activity = 1.2) {
         const wKg = lbs * 0.453592;
         const hCm = ((feet * 12) + inches) * 2.54;
         let bmr = (10 * wKg) + (6.25 * hCm) - (5 * age) + (gender === 'm' ? 5 : -161);
-        return { bmr, maintenance: bmr * 1.2 };
+        return { 
+            bmr: bmr, 
+            maintenance: bmr * activity 
+        };
+    };
+
+    /**
+     * Carbohydrate Calculator Logic
+     */
+    CalculatorLogic.calculateCarbohydrate = function(age, gender, feet, inches, lbs, activity = 1.2) {
+        const calResult = CalculatorLogic.calculateCalories(age, gender, feet, inches, lbs, activity);
+        const maintenance = calResult.maintenance;
+        
+        // Carb recommendations usually 45-65% of calories
+        // 1g carb = 4 calories
+        return {
+            maintenance: maintenance,
+            carb45: (maintenance * 0.45) / 4,
+            carb55: (maintenance * 0.55) / 4,
+            carb65: (maintenance * 0.65) / 4
+        };
     };
 
     CalculatorLogic.calculateBAC = function(gender, weightLbs, alcoholGrams, timeHours) {
@@ -1175,6 +1362,154 @@
         };
     };
 
+    /**
+     * Cash Back or Low Interest Calculator
+     */
+    CalculatorLogic.calculateCashBackVsLowInterest = function(price, term, down, tradeIn, taxRate, fees, cashBack, highRate, lowRate) {
+        const calculateLoanInternal = (p, r_percent, t) => {
+            const r = (r_percent / 100) / 12;
+            const m = (r === 0) ? p / t : p * (r * Math.pow(1 + r, t)) / (Math.pow(1 + r, t) - 1);
+            return {
+                monthly: m,
+                totalPayments: m * t,
+                interest: (m * t) - p
+            };
+        };
+
+        const tax = Math.max(0, (price - tradeIn)) * (taxRate / 100);
+        
+        // Scenario A: Cash Back
+        const principalA = price - down - tradeIn - cashBack + tax + fees;
+        const loanA = calculateLoanInternal(principalA, highRate, term);
+        const totalCostA = loanA.totalPayments + down + tradeIn;
+
+        // Scenario B: Low Interest
+        const principalB = price - down - tradeIn + tax + fees;
+        const loanB = calculateLoanInternal(principalB, lowRate, term);
+        const totalCostB = loanB.totalPayments + down + tradeIn;
+
+        return {
+            cashBack: {
+                principal: principalA,
+                monthly: loanA.monthly,
+                interest: loanA.interest,
+                totalCost: totalCostA
+            },
+            lowInterest: {
+                principal: principalB,
+                monthly: loanB.monthly,
+                interest: loanB.interest,
+                totalCost: totalCostB
+            },
+            better: totalCostA < totalCostB ? 'Cash Back' : 'Low Interest',
+            savings: Math.abs(totalCostA - totalCostB)
+        };
+    };
+
+    /**
+     * College Cost Calculator Logic
+     */
+    CalculatorLogic.calculateCollegeCost = function(currentCost, inflation, duration, savingsNow, returnRate, taxRate, yearsToStart) {
+        const r_inc = inflation / 100;
+        const r_ret = (returnRate / 100) * (1 - (taxRate / 100));
+
+        // Future annual cost when college starts
+        const annualAtStart = currentCost * Math.pow(1 + r_inc, yearsToStart);
+        
+        // Total cost for all years
+        let totalCost = 0;
+        for (let i = 0; i < duration; i++) {
+            totalCost += annualAtStart * Math.pow(1 + r_inc, i);
+        }
+
+        // Future value of current savings
+        const savingsAtStart = savingsNow * Math.pow(1 + r_ret, yearsToStart);
+
+        return {
+            annualAtStart,
+            totalCost,
+            savingsAtStart,
+            gap: Math.max(0, totalCost - savingsAtStart)
+        };
+    };
+
+    /**
+     * Multiple Debt Payoff Calculator (Debt Avalanche/Snowball)
+     * @param {Array} debts - [{name, balance, minPayment, rate}]
+     * @param {number} monthlyBudget
+     * @param {string} method - 'avalanche' or 'snowball'
+     */
+    CalculatorLogic.calculateDebtPayoff = function(debts, monthlyBudget, method = 'avalanche') {
+        let currentDebts = debts.map(d => ({...d, balance: parseFloat(d.balance)}));
+        let totalInterest = 0;
+        let months = 0;
+        const schedule = [];
+
+        while (currentDebts.some(d => d.balance > 0) && months < 600) { // Max 50 years
+            months++;
+            let monthlyInterest = 0;
+            let totalMinPayments = 0;
+            
+            // 1. Apply interest and identify active debts
+            currentDebts.forEach(d => {
+                if (d.balance > 0) {
+                    const interest = d.balance * (d.rate / 100 / 12);
+                    d.balance += interest;
+                    monthlyInterest += interest;
+                    totalInterest += interest;
+                    totalMinPayments += d.minPayment;
+                }
+            });
+
+            if (totalMinPayments > monthlyBudget) {
+                return { error: "Monthly budget is less than total minimum payments." };
+            }
+
+            let extraPayment = monthlyBudget - totalMinPayments;
+
+            // 2. Sort for strategy
+            if (method === 'avalanche') {
+                currentDebts.sort((a, b) => b.rate - a.rate);
+            } else {
+                currentDebts.sort((a, b) => a.balance - b.balance);
+            }
+
+            // 3. Make payments
+            // First, make all minimum payments
+            currentDebts.forEach(d => {
+                if (d.balance > 0) {
+                    let payment = Math.min(d.balance, d.minPayment);
+                    d.balance -= payment;
+                }
+            });
+
+            // Then, apply extra payment to the priority debt
+            for (let d of currentDebts) {
+                if (d.balance > 0) {
+                    let payment = Math.min(d.balance, extraPayment);
+                    d.balance -= payment;
+                    extraPayment -= payment;
+                    if (extraPayment <= 0) break;
+                }
+            }
+
+            if (months % 12 === 0 || !currentDebts.some(d => d.balance > 0)) {
+                schedule.push({
+                    month: months,
+                    totalRemaining: currentDebts.reduce((sum, d) => sum + d.balance, 0),
+                    totalInterest: totalInterest
+                });
+            }
+        }
+
+        return {
+            totalMonths: months,
+            totalInterest: totalInterest,
+            totalPaid: debts.reduce((sum, d) => sum + parseFloat(d.balance), 0) + totalInterest,
+            schedule: schedule
+        };
+    };
+
     CalculatorLogic.calculate401k = function(currentAge, retireAge, currentBalance, annualSalary, salaryIncrease, contributionRate, employerMatch, employerMatchLimit, expectedReturn) {
         let balance = currentBalance;
         let salary = annualSalary;
@@ -1631,6 +1966,217 @@
             binary: (res >>> 0).toString(2),
             decimal: res.toString(10),
             hex: res.toString(16).toUpperCase()
+        };
+    };
+
+    CalculatorLogic.calculateBTU = function(params) {
+        if (params.ctype === 'room') {
+            const size = parseFloat(params.roomsize) || 0;
+            const height = parseFloat(params.ceilingheight) || 8;
+            const people = parseInt(params.people) || 0;
+            const type = params.roomtype || 'living';
+            const insulation = params.insulation || 'average';
+            const exposure = params.sunexposure || 'average';
+            const climate = params.climate || 'average';
+
+            let btu = size * 20;
+
+            if (height > 8) {
+                btu *= (1 + (height - 8) * 0.1);
+            }
+
+            if (people > 2) {
+                btu += (people - 2) * 600;
+            }
+
+            if (type === 'kitchen') {
+                btu += 4000;
+            }
+
+            if (insulation === 'good') btu *= 0.9;
+            if (insulation === 'poor') btu *= 1.2;
+
+            if (exposure === 'shaded') btu *= 0.9;
+            if (exposure === 'sunny') btu *= 1.1;
+
+            if (climate === 'cold') btu *= 0.9;
+            if (climate === 'hot') btu *= 1.1;
+
+            return { btu: Math.round(btu) };
+        } else {
+            const width = parseFloat(params.width) || 0;
+            const length = parseFloat(params.length) || 0;
+            const height = parseFloat(params.height) || 0;
+            const insulation = params.insulation || 'average';
+            const tempDiff = parseFloat(params.temperature) || 0;
+
+            const volume = width * length * height;
+            
+            let factor = 0.133; // Average insulation factor
+            if (insulation === 'good') factor = 0.1;
+            if (insulation === 'poor') factor = 0.18;
+
+            let btu = volume * tempDiff * factor;
+
+            return { btu: Math.round(btu) };
+        }
+    };
+
+    CalculatorLogic.calculateBusinessLoan = function(amount, rate, years, months, paybackFreq, compoundFreq, originationFeePct, docFee, otherFees) {
+        const totalMonths = years * 12 + months;
+        const principal = amount;
+        
+        // origination fee is often a percentage of loan amount
+        const fees = (principal * (originationFeePct / 100)) + docFee + otherFees;
+        
+        // Standard loan payment formula
+        // P = L[i(1+i)^n]/[(1+i)^n-1]
+        // But we need to handle different compounding and payback frequencies
+        
+        const annualRate = rate / 100;
+        // Periodic rate based on compounding
+        // i_eff = (1 + r/n)^n - 1
+        const effAnnualRate = Math.pow(1 + annualRate / compoundFreq, compoundFreq) - 1;
+        // Periodic rate for payback
+        const periodicRate = Math.pow(1 + effAnnualRate, 1 / paybackFreq) - 1;
+        const totalPeriods = (totalMonths / 12) * paybackFreq;
+
+        let payment;
+        if (periodicRate === 0) {
+            payment = principal / totalPeriods;
+        } else {
+            payment = principal * (periodicRate * Math.pow(1 + periodicRate, totalPeriods)) / (Math.pow(1 + periodicRate, totalPeriods) - 1);
+        }
+
+        const totalPaid = payment * totalPeriods;
+        const totalInterest = totalPaid - principal;
+        const totalCost = totalPaid + (docFee + otherFees); // Origination is usually in the loan or upfront
+
+        // APR calculation: find rate 'r' such that PV of payments = (Principal - Upfront Fees)
+        // If fees are upfront, net loan = principal - fees
+        const netLoan = principal - fees;
+        
+        let low = 0;
+        let high = 1.0;
+        let apr = 0;
+        for (let i = 0; i < 100; i++) {
+            const mid = (low + high) / 2;
+            const r = mid / paybackFreq;
+            const pv = (r === 0) ? payment * totalPeriods : payment * (1 - Math.pow(1 + r, -totalPeriods)) / r;
+            if (pv > netLoan) low = mid;
+            else high = mid;
+            apr = mid;
+        }
+
+        return {
+            periodicPayment: payment,
+            totalInterest,
+            totalFees: fees,
+            totalCost: totalInterest + principal + fees,
+            apr: apr * 100
+        };
+    };
+
+    CalculatorLogic.calculateCaloriesBurned = function(weightKg, durationMinutes, met) {
+        // Calories = (Time × MET × Body Weight) / 200 (if weight in kg)
+        // Note: Some formulas use 200, others 60 if MET is per hour.
+        // The standard formula is: Calories = MET * weight_kg * (duration_hours)
+        // Or: Calories = (MET * 3.5 * weight_kg / 200) * duration_minutes
+        
+        // Let's use the one from calculator.net: (Time_min * MET * weight_kg) / 200? 
+        // Wait, (Time_min * MET * weight_kg) / 200 is actually (MET * 3.5 * weight_kg / 200) * time
+        // Actually, 1 MET = 1 kcal/kg/hour.
+        // So Calories = MET * weight_kg * (duration_minutes / 60)
+        
+        const calories = met * weightKg * (durationMinutes / 60);
+        return {
+            calories: calories
+        };
+    };
+
+    CalculatorLogic.calculateConfidenceInterval = function(sampleMean, sampleSize, stdDev, confidenceLevel) {
+        // Z-table for common confidence levels
+        const zTable = {
+            70: 1.036,
+            75: 1.150,
+            80: 1.282,
+            85: 1.440,
+            90: 1.645,
+            95: 1.960,
+            96: 2.054,
+            97: 2.170,
+            98: 2.326,
+            99: 2.576,
+            99.5: 2.807,
+            99.9: 3.291
+        };
+
+        const z = zTable[confidenceLevel] || 1.960; // Default to 95% if not found
+        const marginOfError = z * (stdDev / Math.sqrt(sampleSize));
+
+        return {
+            marginOfError: marginOfError,
+            lowerLimit: sampleMean - marginOfError,
+            upperLimit: sampleMean + marginOfError,
+            zValue: z
+        };
+    };
+
+    CalculatorLogic.calculateCreditCard = function(balance, rate, goal, value) {
+        const r = (rate / 100) / 12;
+        
+        if (goal === 'time') {
+            // value is number of months
+            const n = value;
+            if (r === 0) {
+                const pmt = balance / n;
+                return { payment: pmt, totalInterest: 0, totalPaid: balance };
+            }
+            const pmt = balance * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            const totalPaid = pmt * n;
+            return { payment: pmt, totalInterest: totalPaid - balance, totalPaid: totalPaid };
+        } else {
+            // goal is 'payment', value is monthly payment
+            const pmt = value;
+            if (pmt <= balance * r) {
+                return { error: "Payment too low to cover interest. You will never pay off the balance." };
+            }
+            if (r === 0) {
+                const n = balance / pmt;
+                return { months: n, totalInterest: 0, totalPaid: balance };
+            }
+            const n = -Math.log(1 - (balance * r) / pmt) / Math.log(1 + r);
+            const totalPaid = pmt * n;
+            return { months: n, totalInterest: totalPaid - balance, totalPaid: totalPaid };
+        }
+    };
+
+    CalculatorLogic.calculateCommission = function(salesPrice, ratePct, baseAmount = 0) {
+        const commission = salesPrice * (ratePct / 100);
+        return {
+            commission: commission,
+            total: commission + baseAmount
+        };
+    };
+
+    CalculatorLogic.calculateTieredCommission = function(salesPrice, tiers, baseAmount = 0) {
+        // tiers: [{limit: 10000, rate: 5}, {limit: 20000, rate: 10}, {limit: Infinity, rate: 15}]
+        let totalCommission = 0;
+        let remainingSales = salesPrice;
+        let prevLimit = 0;
+
+        for (const tier of tiers) {
+            if (remainingSales <= 0) break;
+            const tierRange = tier.limit - prevLimit;
+            const salesInTier = Math.min(remainingSales, tierRange);
+            totalCommission += salesInTier * (tier.rate / 100);
+            remainingSales -= salesInTier;
+            prevLimit = tier.limit;
+        }
+
+        return {
+            commission: totalCommission,
+            total: totalCommission + baseAmount
         };
     };
 

@@ -56,11 +56,19 @@ Create a minimalist, robust client-side calculator using vanilla HTML/CSS/JS wit
 - **Testing**: Added unit tests for each new calculator in `tests/`.
 - **Verification**: Ran all 174 tests; 100% pass rate. Total implemented calculators reached 35+.
 
-### [2026-01-14] - Further Expansion: Added Repayment, Rental Property, and Macro Calculators
-- **Implemented**: Repayment Calculator, Rental Property Calculator, and Macro Calculator.
-- **Enhanced**: Percentage Calculator with "Percentage Change" and "Percentage Difference" features.
-- **Logic**: Added `calculateRentalProperty`, `calculateMacro`, `calculatePercentChange`, and `calculatePercentDifference` to `core_logic.js`.
-- **UI**: Created `repayment-calculator.html`, `rental-property-calculator.html`, and `macro-calculator.html`.
-- **Testing**: Added unit tests in `tests/repayment_calculator.test.js`, `tests/rental_property.test.js`, `tests/macro_calculator.test.js`, and `tests/percentage.test.js`.
-- **Verification**: Ran all 192 tests; 100% pass rate confirmed. Total implemented calculators reached 38+.
+### [2026-01-14] - Continued Expansion: Added Boat Loan, BSA, and Body Type Calculators
+- **Implemented**: Boat Loan Calculator, Body Surface Area (BSA) Calculator, and Body Type Calculator.
+- **Logic**: Added `calculateBoatLoan`, `calculateBSA`, and `calculateBodyType` to `core_logic.js`.
+- **UI**: Created `boat-loan-calculator.html`, `body-surface-area-calculator.html`, and `body-type-calculator.html`.
+- **Integration**: Updated `financial-calculators.html` and `fitness-and-health-calculator.html`.
+- **Testing**: Added unit tests in `tests/boat_loan_calculator.test.js`, `tests/bsa_calculator.test.js`, and `tests/body_type_calculator.test.js`.
+- **Verification**: Ran all 240 tests; 100% pass rate confirmed. Total implemented calculators reached 41+.
+
+### [2026-01-14] - Continued Expansion: Added Bond and Bra Size Calculators
+- **Implemented**: Bond Calculator and Bra Size Calculator.
+- **Logic**: Added `calculateBond` and `calculateBraSize` to `core_logic.js`.
+- **UI**: Created `bond-calculator.html` and `bra-size-calculator.html`.
+- **Integration**: Updated `financial-calculators.html` and `fitness-and-health-calculator.html`.
+- **Testing**: Added unit tests in `tests/bond_calculator.test.js` and `tests/bra_size_calculator.test.js`.
+- **Verification**: Ran all 245 tests; 100% pass rate confirmed. Total implemented calculators reached 43+.
 

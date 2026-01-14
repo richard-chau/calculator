@@ -573,6 +573,41 @@ describe('System Smoke Tests - All Pages', () => {
             expect(document.getElementById('tResult').style.display).toBe('block');
             expect(document.getElementById('resTakeHome').innerText).not.toBe('');
         });
+
+        test('Budget UI', () => {
+            loadHTML('budget-calculator.html');
+            window.runBudgetCalc();
+            expect(document.getElementById('budgetResult').style.display).toBe('block');
+            expect(document.getElementById('resNetIncome').innerText).toBe('$4,100.00');
+        });
+
+        test('Carbohydrate UI', () => {
+            loadHTML('carbohydrate-calculator.html');
+            window.runCarbCalc();
+            expect(document.getElementById('carbResult').style.display).toBe('block');
+            expect(document.getElementById('resMaint').innerText).not.toBe('');
+        });
+
+        test('Cash Back UI', () => {
+            loadHTML('cash-back-or-low-interest-calculator.html');
+            window.runComparison();
+            expect(document.getElementById('resultArea').style.display).toBe('block');
+            expect(document.getElementById('resBetter').innerText).toMatch(/Better!/);
+        });
+
+        test('College Cost UI', () => {
+            loadHTML('college-cost-calculator.html');
+            window.runCollegeCalc();
+            expect(document.getElementById('resultArea').style.display).toBe('block');
+            expect(document.getElementById('resTotalCost').innerText).not.toBe('');
+        });
+
+        test('Credit Card Payoff UI', () => {
+            loadHTML('credit-card-payoff-calculator.html');
+            window.runPayoffCalc();
+            expect(document.getElementById('resultArea').style.display).toBe('block');
+            expect(document.getElementById('resMonths').innerText).not.toBe('');
+        });
     });
 
 

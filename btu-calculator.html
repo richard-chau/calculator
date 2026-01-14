@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BTU Calculator - Professional Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html" style="color:black; font-weight:800;">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="other-calculators.html">Other</a> / BTU Calculator</div>
+        <h1>BTU Calculator</h1>
+        
+        <div class="form-wrapper">
+            <h3>AC BTU Calculator for a Room</h3>
+            <table class="form-table">
+                <tr>
+                    <td>Room Size</td>
+                    <td>
+                        <input type="number" id="roomsize" value="18" style="width:80px">
+                        <select id="roomsizeunit">
+                            <option value="sqft">square feet</option>
+                            <option value="sqm">square meters</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Ceiling Height</td>
+                    <td>
+                        <input type="number" id="ceilingheight" value="8" style="width:80px">
+                        <select id="ceilingheightunit">
+                            <option value="ft">feet</option>
+                            <option value="m">meters</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>People Regularly Inside</td>
+                    <td><input type="number" id="people" value="2" style="width:100%"></td>
+                </tr>
+                <tr>
+                    <td>Room Type</td>
+                    <td>
+                        <select id="roomtype" style="width:100%">
+                            <option value="bedroom">Bedroom</option>
+                            <option value="living">Living Room</option>
+                            <option value="kitchen">Kitchen</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Insulation Condition</td>
+                    <td>
+                        <select id="insulation" style="width:100%">
+                            <option value="good">Good</option>
+                            <option value="average" selected>Average</option>
+                            <option value="poor">Poor</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Sun Exposure</td>
+                    <td>
+                        <select id="sunexposure" style="width:100%">
+                            <option value="shaded">Heavily shaded</option>
+                            <option value="average" selected>Average</option>
+                            <option value="sunny">Very sunny</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Climate</td>
+                    <td>
+                        <select id="climate" style="width:100%">
+                            <option value="cold">Cold</option>
+                            <option value="average" selected>Average</option>
+                            <option value="hot">Hot</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button class="calc-btn" onclick="calculateBTURoom()">Calculate</button></td>
+                </tr>
+            </table>
+            <div id="roomBTUResult" class="result-box" style="display:none;"></div>
+        </div>
+
+        <br>
+        <div class="form-wrapper">
+            <h3>General Purpose AC or Heating BTU Calculator</h3>
+            <table class="form-table">
+                <tr>
+                    <td>Room/House Width</td>
+                    <td>
+                        <input type="number" id="width" value="20" style="width:80px">
+                        <select id="widthunit">
+                            <option value="ft">feet</option>
+                            <option value="m">meters</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Room/House Length</td>
+                    <td>
+                        <input type="number" id="length" value="20" style="width:80px">
+                        <select id="lengthunit">
+                            <option value="ft">feet</option>
+                            <option value="m">meters</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Ceiling Height</td>
+                    <td>
+                        <input type="number" id="height" value="8" style="width:80px">
+                        <select id="heightunit">
+                            <option value="ft">feet</option>
+                            <option value="m">meters</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Insulation Condition</td>
+                    <td>
+                        <select id="houseInsulation" style="width:100%">
+                            <option value="good">Good</option>
+                            <option value="average" selected>Average</option>
+                            <option value="poor">Poor</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Desired Temp Change</td>
+                    <td>
+                        <input type="number" id="tempChange" value="20" style="width:80px">
+                        <select id="tempunit">
+                            <option value="f">Fahrenheit</option>
+                            <option value="c">Celsius</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button class="calc-btn" onclick="calculateBTUHouse()">Calculate</button></td>
+                </tr>
+            </table>
+            <div id="houseBTUResult" class="result-box" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Other Tools</div>
+        <a href="btu-calculator.html" class="sidelink" style="font-weight:bold;">BTU Calculator</a>
+        <a href="concrete-calculator.html" class="sidelink">Concrete Calculator</a>
+        <a href="password-generator.html" class="sidelink">Password Generator</a>
+    </div>
+</div>
+
+<script src="app_controllers.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

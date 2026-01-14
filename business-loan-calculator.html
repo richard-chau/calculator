@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Business Loan Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" id="calcSearch" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Business Loan Calculator</div>
+        <h1>Business Loan Calculator</h1>
+        <p>This business loan calculator helps determine the total cost and APR of a business loan, accounting for fees.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Loan Amount</td>
+                    <td><input type="number" id="cloanamount" value="100000"> $</td>
+                </tr>
+                <tr>
+                    <td>Interest Rate</td>
+                    <td><input type="number" id="cinterestrate" value="10" step="0.01"> %</td>
+                </tr>
+                <tr>
+                    <td>Compound</td>
+                    <td>
+                        <select id="ccompound" style="width:100%">
+                            <option value="1">Annually</option>
+                            <option value="2">Semi-annually</option>
+                            <option value="4">Quarterly</option>
+                            <option value="12" selected>Monthly</option>
+                            <option value="365">Daily</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Loan Term</td>
+                    <td>
+                        <input type="number" id="cyears" value="5" style="width:60px"> years 
+                        <input type="number" id="cmonths" value="0" style="width:60px"> months
+                    </td>
+                </tr>
+                <tr>
+                    <td>Pay Back</td>
+                    <td>
+                        <select id="cpayback" style="width:100%">
+                            <option value="1">Every Year</option>
+                            <option value="2">Every 6 Months</option>
+                            <option value="4">Every Quarter</option>
+                            <option value="12" selected>Every Month</option>
+                            <option value="26">Every 2 Weeks</option>
+                            <option value="52">Every Week</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Origination Fee</td>
+                    <td><input type="number" id="coriginationfee" value="2" step="0.01"> %</td>
+                </tr>
+                <tr>
+                    <td>Documentation Fee</td>
+                    <td><input type="number" id="cdocumentationfee" value="500"> $</td>
+                </tr>
+                <tr>
+                    <td>Other Fees</td>
+                    <td><input type="number" id="cotherfee" value="0"> $</td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" style="padding:15px;">
+                        <button class="calc-btn" onclick="calculateBusinessLoan()">Calculate</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="blResult" class="result-box" style="display:none;">
+                <h3 style="color:#0052cc;">Results</h3>
+                <div class="result-row"><strong>Periodic Payment:</strong> <span id="resBLPayment"></span></div>
+                <div class="result-row"><strong>Total Interest:</strong> <span id="resBLInterest"></span></div>
+                <div class="result-row"><strong>Total Fees:</strong> <span id="resBLFees"></span></div>
+                <div class="result-row"><strong>Total Cost:</strong> <span id="resBLTotal" style="color:green; font-weight:bold;"></span></div>
+                <div class="result-row"><strong>APR:</strong> <span id="resBLAPR" style="font-weight:bold;"></span></div>
+            </div>
+        </div>
+
+        <div style="margin-top:40px;">
+            <h2>Business Loan Types</h2>
+            <p>Common business loans include SBA 7(a) loans, microloans, and conventional commercial loans. Each has different terms and interest rates.</p>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box">
+            <div class="right-box-header">Financial Calculators</div>
+            <div class="right-box-content">
+                <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+                <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+                <a href="business-loan-calculator.html" class="sidelink" style="font-weight:bold;">Business Loan Calculator</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="app_controllers.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

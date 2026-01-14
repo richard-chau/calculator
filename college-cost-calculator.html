@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College Cost Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / College Cost Calculator</div>
+        <h1>College Cost Calculator</h1>
+        <p>Estimate the future cost of college and how much you need to save.</p>
+        
+        <div class="form-wrapper">
+            <div style="display:flex; gap:40px; flex-wrap:wrap;">
+                <div style="flex:1; min-width:300px;">
+                    <table class="form-table" style="width:100%;">
+                        <tr><td>Today's Annual Cost</td><td><input type="number" id="currentCost" value="30990"> $</td></tr>
+                        <tr><td>Annual Cost Increase</td><td><input type="number" id="inflation" value="5"> %</td></tr>
+                        <tr><td>Years of Attendance</td><td><input type="number" id="duration" value="4"> yrs</td></tr>
+                        <tr><td>Years until College</td><td><input type="number" id="yearsToStart" value="10"> yrs</td></tr>
+                        <tr><td>Current Savings</td><td><input type="number" id="savingsNow" value="5000"> $</td></tr>
+                        <tr><td>Annual Return</td><td><input type="number" id="returnRate" value="6"> %</td></tr>
+                        <tr><td>Tax Rate on Earnings</td><td><input type="number" id="taxRate" value="0"> %</td></tr>
+                        <tr><td></td><td><button class="calc-btn" onclick="runCollegeCalc()">Calculate</button></td></tr>
+                    </table>
+                </div>
+
+                <div id="resultArea" style="flex:1; min-width:300px; display:none;">
+                    <div class="result-box" style="display:block;">
+                        <h2>Results</h2>
+                        <p>Total Estimated Cost: <span id="resTotalCost" style="font-weight:bold;"></span></p>
+                        <p>Future Value of Savings: <span id="resSavingsAtStart" style="font-weight:bold;"></span></p>
+                        <hr>
+                        <h3 id="gapStatus">Funding Gap: <span id="resGap"></span></h3>
+                        <p id="gapNote" style="font-size:0.9em; color:#666;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top:40px;">
+            <h2>Average Annual College Costs (2023-2024)</h2>
+            <ul>
+                <li><strong>4-year Public (In-state):</strong> $28,840</li>
+                <li><strong>4-year Public (Out-of-state):</strong> $46,730</li>
+                <li><strong>4-year Private Non-profit:</strong> $60,420</li>
+            </ul>
+            <p>Costs include tuition, fees, and room and board.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function runCollegeCalc() {
+    const currentCost = parseFloat(document.getElementById('currentCost').value);
+    const inflation = parseFloat(document.getElementById('inflation').value);
+    const duration = parseFloat(document.getElementById('duration').value);
+    const savingsNow = parseFloat(document.getElementById('savingsNow').value);
+    const returnRate = parseFloat(document.getElementById('returnRate').value);
+    const taxRate = parseFloat(document.getElementById('taxRate').value);
+    const yearsToStart = parseFloat(document.getElementById('yearsToStart').value);
+
+    const res = CalculatorLogic.calculateCollegeCost(currentCost, inflation, duration, savingsNow, returnRate, taxRate, yearsToStart);
+
+    document.getElementById('resultArea').style.display = 'block';
+    document.getElementById('resTotalCost').innerText = '$' + res.totalCost.toLocaleString(undefined, {maximumFractionDigits: 0});
+    document.getElementById('resSavingsAtStart').innerText = '$' + res.savingsAtStart.toLocaleString(undefined, {maximumFractionDigits: 0});
+    
+    const gapSpan = document.getElementById('resGap');
+    gapSpan.innerText = '$' + res.gap.toLocaleString(undefined, {maximumFractionDigits: 0});
+    
+    if (res.gap > 0) {
+        document.getElementById('gapStatus').style.color = 'red';
+        document.getElementById('gapNote').innerText = "You may need to save more or consider loans to cover the remaining balance.";
+    } else {
+        document.getElementById('gapStatus').style.color = 'green';
+        document.getElementById('gapStatus').innerHTML = "Goal Reached! <span id='resGap'></span> excess";
+        document.getElementById('resGap').innerText = '$' + Math.abs(res.totalCost - res.savingsAtStart).toLocaleString(undefined, {maximumFractionDigits: 0});
+        document.getElementById('gapNote').innerText = "Your projected savings exceed the estimated costs.";
+    }
+}
+</script>
+
+</body>
+</html>

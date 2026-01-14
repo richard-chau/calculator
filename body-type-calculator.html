@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Body Type Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" id="calcSearch" placeholder="Search..."><button id="searchBtn">Search</button></div>
+</div>
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html" style="color:black; font-weight:800;">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="fitness-and-health-calculator.html">Fitness & Health</a> / Body Type Calculator</div>
+        <h1>Body Type Calculator</h1>
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Bust Size</td><td><input type="number" id="btBust" value="36"> inches</td></tr>
+                <tr><td>Waist Size</td><td><input type="number" id="btWaist" value="26"> inches</td></tr>
+                <tr><td>High Hip Size</td><td><input type="number" id="btHighHip" value="34"> inches</td></tr>
+                <tr><td>Hip Size</td><td><input type="number" id="btHip" value="36"> inches</td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateBodyType()">Calculate</button></td></tr>
+            </table>
+            <div id="btResult" class="result-box" style="display:none;">
+                <p>Your Body Type is: <strong id="resBodyType"></strong></p>
+                <p>Waist-Hip Ratio: <strong id="resWHR"></strong></p>
+            </div>
+        </div>
+    </div>
+    <div id="rightsidebar">
+        <div class="right-box"><div class="right-box-header">Fitness & Health</div><div class="right-box-content">
+            <a href="bmi-calculator.html" class="sidelink">BMI Calculator</a>
+            <a href="calorie-calculator.html" class="sidelink">Calorie Calculator</a>
+            <a href="body-surface-area-calculator.html" class="sidelink">BSA Calculator</a>
+        </div></div>
+    </div>
+    <div style="clear:both;"></div>
+</div>
+<script src="search.js"></script>
+<div id="footer"><p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p></div>
+</body>
+</html>

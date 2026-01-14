@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calories Burned Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" id="calcSearch" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html" style="color:black; font-weight:800;">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="fitness-and-health-calculator.html">Fitness & Health</a> / Calories Burned Calculator</div>
+        <h1>Calories Burned Calculator</h1>
+        <p>This calculator estimates the number of calories burned during various activities.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Activity</td>
+                    <td>
+                        <select id="cactivity" style="width:100%">
+                            <optgroup label="Walking">
+                                <option value="2.0">Walking, slow (2 mph)</option>
+                                <option value="3.5" selected>Walking, moderate (3 mph)</option>
+                                <option value="4.5">Walking, fast (4 mph)</option>
+                                <option value="5.0">Walking, very fast (5 mph)</option>
+                            </optgroup>
+                            <optgroup label="Running">
+                                <option value="8.0">Running, slow (5 mph)</option>
+                                <option value="10.0">Running, moderate (6 mph)</option>
+                                <option value="11.5">Running, fast (7 mph)</option>
+                                <option value="12.5">Running, very fast (8 mph)</option>
+                            </optgroup>
+                            <optgroup label="Cycling">
+                                <option value="4.0">Cycling, light (<10 mph)</option>
+                                <option value="8.0">Cycling, moderate (12-14 mph)</option>
+                                <option value="10.0">Cycling, vigorous (14-16 mph)</option>
+                            </optgroup>
+                            <optgroup label="Gym & Sports">
+                                <option value="6.0">Swimming, moderate</option>
+                                <option value="10.0">Swimming, vigorous</option>
+                                <option value="3.0">Weight Lifting, light</option>
+                                <option value="6.0">Weight Lifting, vigorous</option>
+                                <option value="2.5">Yoga / Stretching</option>
+                                <option value="8.0">Basketball / Football</option>
+                            </optgroup>
+                            <optgroup label="Daily Life">
+                                <option value="1.0">Sleeping</option>
+                                <option value="1.3">Watching TV</option>
+                                <option value="1.5">Sitting / Reading</option>
+                                <option value="2.5">Cooking / Light Cleaning</option>
+                            </optgroup>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Duration</td>
+                    <td>
+                        <input type="number" id="chour" value="0" style="width:60px"> hours 
+                        <input type="number" id="cmin" value="45" style="width:60px"> minutes
+                    </td>
+                </tr>
+                <tr>
+                    <td>Your Weight</td>
+                    <td>
+                        <input type="number" id="cweight" value="160" style="width:80px">
+                        <select id="cweightunit">
+                            <option value="lbs">lbs</option>
+                            <option value="kg">kg</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" style="padding:15px;">
+                        <button class="calc-btn" onclick="calculateCaloriesBurned()">Calculate</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="cbResult" class="result-box" style="display:none;">
+                <h3 style="color:#28a745;">Calories Burned: <span id="resCaloriesBurned"></span> kcal</h3>
+                <p>This is an estimation based on the MET (Metabolic Equivalent of Task) value of the selected activity.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box">
+            <div class="right-box-header">Health Tools</div>
+            <div class="right-box-content">
+                <a href="calorie-calculator.html" class="sidelink">Calorie Calculator</a>
+                <a href="bmi-calculator.html" class="sidelink">BMI Calculator</a>
+                <a href="calories-burned-calculator.html" class="sidelink" style="font-weight:bold;">Calories Burned Calculator</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="app_controllers.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

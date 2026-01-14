@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Credit Card Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" id="calcSearch" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Credit Card Calculator</div>
+        <h1>Credit Card Calculator</h1>
+        <p>This calculator can help you find out how long it will take to pay off your credit card balance, or how much you should pay monthly to pay it off in a certain time.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Credit Card Balance</td>
+                    <td><input type="number" id="ccBalance" value="5000"> $</td>
+                </tr>
+                <tr>
+                    <td>Interest Rate (APR)</td>
+                    <td><input type="number" id="ccRate" value="18" step="0.01"> %</td>
+                </tr>
+                <tr>
+                    <td>Payoff Goal</td>
+                    <td>
+                        <select id="ccGoal" onchange="updateCCGoalLabel()" style="width:100%">
+                            <option value="payment">Payoff with Fixed Monthly Payment</option>
+                            <option value="time">Payoff in Fixed Time</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td id="ccValueLabel">Monthly Payment</td>
+                    <td><input type="number" id="ccValue" value="200"> <span id="ccValueUnit">$</span></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" style="padding:15px;">
+                        <button class="calc-btn" onclick="calculateCreditCard()">Calculate</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="ccResult" class="result-box" style="display:none;">
+                <h3 style="color:#0052cc;" id="resCCLabel">Result</h3>
+                <div class="result-row"><span id="resCCValue" style="font-size:1.5rem; font-weight:bold; color:green;"></span></div>
+                <div class="result-row"><strong>Total Interest:</strong> <span id="resCCTotalInt"></span></div>
+                <div class="result-row"><strong>Total Paid:</strong> <span id="resCCTotalPaid"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box">
+            <div class="right-box-header">Financial Calculators</div>
+            <div class="right-box-content">
+                <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+                <a href="credit-card-calculator.html" class="sidelink" style="font-weight:bold;">Credit Card Calculator</a>
+                <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function updateCCGoalLabel() {
+    const goal = document.getElementById('ccGoal').value;
+    const label = document.getElementById('ccValueLabel');
+    const unit = document.getElementById('ccValueUnit');
+    if (goal === 'time') {
+        label.innerText = "Time to Payoff";
+        unit.innerText = "months";
+        document.getElementById('ccValue').value = 12;
+    } else {
+        label.innerText = "Monthly Payment";
+        unit.innerText = "$";
+        document.getElementById('ccValue').value = 200;
+    }
+}
+</script>
+<script src="app_controllers.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

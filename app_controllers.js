@@ -72,6 +72,42 @@
             document.getElementById('bmiResult').style.display = 'block';
         },
 
+        calculateBSA: function() {
+            if (!Logic) return;
+            const weight = parseFloat(document.getElementById('bsaWeight').value) || 0;
+            const height = parseFloat(document.getElementById('bsaHeight').value) || 0;
+            const weightUnit = document.getElementById('bsaWeightUnit').value;
+            const heightUnit = document.getElementById('bsaHeightUnit').value;
+
+            let wKg = weight;
+            if (weightUnit === 'lbs') wKg = weight * 0.45359237;
+
+            let hCm = height;
+            if (heightUnit === 'in') hCm = height * 2.54;
+            else if (heightUnit === 'ft') hCm = height * 30.48;
+
+            const result = Logic.calculateBSA(wKg, hCm);
+
+            document.getElementById('resMosteller').innerText = result.mosteller.toFixed(4) + " m²";
+            document.getElementById('resDuBois').innerText = result.duBois.toFixed(4) + " m²";
+            document.getElementById('resHaycock').innerText = result.haycock.toFixed(4) + " m²";
+            document.getElementById('bsaResult').style.display = 'block';
+        },
+
+        calculateBodyType: function() {
+            if (!Logic) return;
+            const bust = parseFloat(document.getElementById('btBust').value) || 0;
+            const waist = parseFloat(document.getElementById('btWaist').value) || 0;
+            const highHip = parseFloat(document.getElementById('btHighHip').value) || 0;
+            const hip = parseFloat(document.getElementById('btHip').value) || 0;
+
+            const result = Logic.calculateBodyType(bust, waist, highHip, hip);
+
+            document.getElementById('resBodyType').innerText = result.bodyType;
+            document.getElementById('resWHR').innerText = result.waistHipRatio.toFixed(2);
+            document.getElementById('btResult').style.display = 'block';
+        },
+
         calculateCalories: function() {
             if (!Logic) return;
             const age = parseFloat(document.getElementById('cAge').value);
@@ -147,6 +183,55 @@
             document.getElementById('resAMonthly').innerText = '$' + result.monthly.toFixed(2);
             document.getElementById('resATotal').innerText = '$' + result.totalCost.toFixed(2);
             document.getElementById('aResult').style.display = 'block';
+        },
+
+        calculateBoatLoan: function() {
+            if (!Logic) return;
+            const price = parseFloat(document.getElementById('bPrice').value) || 0;
+            const years = parseFloat(document.getElementById('bYears').value) || 0;
+            const months = parseFloat(document.getElementById('bMonths').value) || 0;
+            const rate = parseFloat(document.getElementById('bRate').value) || 0;
+            const down = parseFloat(document.getElementById('bDown').value) || 0;
+            const tradeIn = parseFloat(document.getElementById('bTradeIn').value) || 0;
+            const tax = parseFloat(document.getElementById('bTax').value) || 0;
+            const fees = parseFloat(document.getElementById('bFees').value) || 0;
+
+            const result = Logic.calculateBoatLoan(price, years, months, rate, down, tradeIn, tax, fees);
+
+            document.getElementById('resBMonthly').innerText = '$' + result.monthly.toFixed(2);
+            document.getElementById('resBTotal').innerText = '$' + result.totalPayment.toFixed(2);
+            document.getElementById('resBInterest').innerText = '$' + result.totalInterest.toFixed(2);
+            document.getElementById('bResult').style.display = 'block';
+        },
+
+        calculateBond: function() {
+            if (!Logic) return;
+            const face = parseFloat(document.getElementById('bondFace').value) || 1000;
+            const coupon = parseFloat(document.getElementById('bondCoupon').value) || 0;
+            const years = parseFloat(document.getElementById('bondYears').value) || 0;
+            const yieldRate = parseFloat(document.getElementById('bondYield').value) || 0;
+            const freq = parseInt(document.getElementById('bondFreq').value) || 2;
+
+            const result = Logic.calculateBond(face, coupon, years, yieldRate, freq);
+
+            document.getElementById('resBondPrice').innerText = '$' + result.price.toFixed(2);
+            document.getElementById('resBondTotal').innerText = '$' + result.totalPayment.toFixed(2);
+            document.getElementById('resBondCY').innerText = result.currentYield.toFixed(2) + '%';
+            document.getElementById('bondResult').style.display = 'block';
+        },
+
+        calculateBraSize: function() {
+            if (!Logic) return;
+            const bust = parseFloat(document.getElementById('braBust').value) || 0;
+            const band = parseFloat(document.getElementById('braBand').value) || 0;
+            const unit = document.getElementById('braUnit').value;
+
+            const result = Logic.calculateBraSize(bust, band, unit);
+
+            document.getElementById('resBraUS').innerText = result.us;
+            if (result.uk) document.getElementById('resBraUK').innerText = result.uk;
+            document.getElementById('resBraEU').innerText = result.eu;
+            document.getElementById('braResult').style.display = 'block';
         },
 
         calculateBodyFat: function() {
@@ -1031,6 +1116,327 @@
             document.getElementById('resTaxable').innerText = '$' + res.taxableIncome.toLocaleString(undefined, {maximumFractionDigits: 0});
             document.getElementById('resRate').innerText = res.effectiveRate.toFixed(2) + "%";
             document.getElementById('resTakeHome').innerText = '$' + res.takeHome.toLocaleString(undefined, {maximumFractionDigits: 0});
+        },
+
+        calculateBTURoom: function() {
+            if (!Logic) return;
+            let size = parseFloat(document.getElementById('roomsize').value);
+            if (document.getElementById('roomsizeunit').value === 'sqm') {
+                size *= 10.7639;
+            }
+            let height = parseFloat(document.getElementById('ceilingheight').value);
+            if (document.getElementById('ceilingheightunit').value === 'm') {
+                height *= 3.28084;
+            }
+
+            const params = {
+                ctype: 'room',
+                roomsize: size,
+                ceilingheight: height,
+                people: document.getElementById('people').value,
+                roomtype: document.getElementById('roomtype').value,
+                insulation: document.getElementById('insulation').value,
+                sunexposure: document.getElementById('sunexposure').value,
+                climate: document.getElementById('climate').value
+            };
+
+            const res = Logic.calculateBTU(params);
+            const div = document.getElementById('roomBTUResult');
+            div.style.display = 'block';
+            div.innerHTML = `<h3>Result: ${res.btu.toLocaleString()} BTUs</h3>
+                             <p>Estimated cooling capacity needed for this room.</p>`;
+        },
+
+        calculateBTUHouse: function() {
+            if (!Logic) return;
+            let w = parseFloat(document.getElementById('width').value);
+            let l = parseFloat(document.getElementById('length').value);
+            let h = parseFloat(document.getElementById('height').value);
+            let t = parseFloat(document.getElementById('tempChange').value);
+
+            if (document.getElementById('widthunit').value === 'm') w *= 3.28084;
+            if (document.getElementById('lengthunit').value === 'm') l *= 3.28084;
+            if (document.getElementById('heightunit').value === 'm') h *= 3.28084;
+            if (document.getElementById('tempunit').value === 'c') t *= 1.8;
+
+            const params = {
+                ctype: 'house',
+                width: w,
+                length: l,
+                height: h,
+                insulation: document.getElementById('houseInsulation').value,
+                temperature: t
+            };
+
+            const res = Logic.calculateBTU(params);
+            const div = document.getElementById('houseBTUResult');
+            div.style.display = 'block';
+            div.innerHTML = `<h3>Result: ${res.btu.toLocaleString()} BTUs</h3>
+                             <p>Estimated heating/cooling capacity needed based on volume and temperature difference.</p>`;
+        },
+
+        calculateBusinessLoan: function() {
+            if (!Logic) return;
+            const amount = parseFloat(document.getElementById('cloanamount').value);
+            const rate = parseFloat(document.getElementById('cinterestrate').value);
+            const years = parseFloat(document.getElementById('cyears').value || 0);
+            const months = parseFloat(document.getElementById('cmonths').value || 0);
+            const compound = parseInt(document.getElementById('ccompound').value);
+            const payback = parseInt(document.getElementById('cpayback').value);
+            const origination = parseFloat(document.getElementById('coriginationfee').value || 0);
+            const doc = parseFloat(document.getElementById('cdocumentationfee').value || 0);
+            const other = parseFloat(document.getElementById('cotherfee').value || 0);
+
+            const res = Logic.calculateBusinessLoan(amount, rate, years, months, payback, compound, origination, doc, other);
+
+            document.getElementById('resBLPayment').innerText = '$' + res.periodicPayment.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('resBLInterest').innerText = '$' + res.totalInterest.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('resBLFees').innerText = '$' + res.totalFees.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('resBLTotal').innerText = '$' + res.totalCost.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('resBLAPR').innerText = res.apr.toFixed(3) + '%';
+            document.getElementById('blResult').style.display = 'block';
+        },
+
+        calculateCaloriesBurned: function() {
+            if (!Logic) return;
+            const weight = parseFloat(document.getElementById('cweight').value);
+            const unit = document.getElementById('cweightunit').value;
+            let weightKg = weight;
+            if (unit === 'lbs') weightKg = weight * 0.453592;
+
+            const hours = parseFloat(document.getElementById('chour').value || 0);
+            const minutes = parseFloat(document.getElementById('cmin').value || 0);
+            const duration = (hours * 60) + minutes;
+
+            const activitySelect = document.getElementById('cactivity');
+            const met = parseFloat(activitySelect.value);
+
+            const res = Logic.calculateCaloriesBurned(weightKg, duration, met);
+
+            document.getElementById('resCaloriesBurned').innerText = Math.round(res.calories).toLocaleString();
+            document.getElementById('cbResult').style.display = 'block';
+        },
+
+        calculateConfidenceInterval: function() {
+            if (!Logic) return;
+            const mean = parseFloat(document.getElementById('ciMean').value);
+            const size = parseFloat(document.getElementById('ciSize').value);
+            const sd = parseFloat(document.getElementById('ciSD').value);
+            const level = parseFloat(document.getElementById('ciLevel').value);
+
+            const res = Logic.calculateConfidenceInterval(mean, size, sd, level);
+
+            document.getElementById('resCIMargin').innerText = res.marginOfError.toFixed(4);
+            document.getElementById('resCIRange').innerText = `${res.lowerLimit.toFixed(4)} to ${res.upperLimit.toFixed(4)}`;
+            document.getElementById('resCIZ').innerText = res.zValue.toFixed(3);
+            document.getElementById('ciResult').style.display = 'block';
+        },
+
+        calculateCreditCard: function() {
+            if (!Logic) return;
+            const balance = parseFloat(document.getElementById('ccBalance').value);
+            const rate = parseFloat(document.getElementById('ccRate').value);
+            const goal = document.getElementById('ccGoal').value;
+            const value = parseFloat(document.getElementById('ccValue').value);
+
+            const res = Logic.calculateCreditCard(balance, rate, goal, value);
+
+            if (res.error) {
+                alert(res.error);
+                return;
+            }
+
+            if (goal === 'time') {
+                document.getElementById('resCCLabel').innerText = "Monthly Payment Needed:";
+                document.getElementById('resCCValue').innerText = '$' + res.payment.toFixed(2);
+            } else {
+                document.getElementById('resCCLabel').innerText = "Time to Payoff:";
+                document.getElementById('resCCValue').innerText = Math.ceil(res.months) + " months";
+            }
+            document.getElementById('resCCTotalInt').innerText = '$' + res.totalInterest.toFixed(2);
+            document.getElementById('resCCTotalPaid').innerText = '$' + res.totalPaid.toFixed(2);
+            document.getElementById('ccResult').style.display = 'block';
+        },
+
+        calculateCommission: function() {
+            if (!Logic) return;
+            const price = parseFloat(document.getElementById('commPrice').value);
+            const rate = parseFloat(document.getElementById('commRate').value);
+            const base = parseFloat(document.getElementById('commBase').value || 0);
+
+            const res = Logic.calculateCommission(price, rate, base);
+
+            document.getElementById('resCommission').innerText = '$' + res.commission.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('resCommTotal').innerText = '$' + res.total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('commResult').style.display = 'block';
+        },
+
+        runBudgetCalc: function() {
+            if (!Logic) return;
+            const inputs = {
+                income: {
+                    salary: parseFloat(document.getElementById('incSalary').value) || 0,
+                    pension: parseFloat(document.getElementById('incPension').value) || 0,
+                    investments: parseFloat(document.getElementById('incInvestments').value) || 0,
+                    other: parseFloat(document.getElementById('incOther').value) || 0,
+                    taxRate: parseFloat(document.getElementById('incTaxRate').value) || 0
+                },
+                expenses: {
+                    housing: {
+                        mortgage: parseFloat(document.getElementById('expMortgage').value) || 0,
+                        propTax: parseFloat(document.getElementById('expPropTax').value) || 0,
+                        rent: parseFloat(document.getElementById('expRent').value) || 0,
+                        ins: parseFloat(document.getElementById('expIns').value) || 0,
+                        hoa: parseFloat(document.getElementById('expHOA').value) || 0,
+                        maint: parseFloat(document.getElementById('expMaint').value) || 0,
+                        utils: parseFloat(document.getElementById('expUtils').value) || 0
+                    },
+                    transportation: {
+                        autoLoan: parseFloat(document.getElementById('expAutoLoan').value) || 0,
+                        autoIns: parseFloat(document.getElementById('expAutoIns').value) || 0,
+                        gas: parseFloat(document.getElementById('expGas').value) || 0,
+                        autoMaint: parseFloat(document.getElementById('expAutoMaint').value) || 0,
+                        parking: parseFloat(document.getElementById('expParking').value) || 0,
+                        other: parseFloat(document.getElementById('expOtherTrans').value) || 0
+                    },
+                    living: {
+                        food: parseFloat(document.getElementById('expFood').value) || 0,
+                        clothing: parseFloat(document.getElementById('expClothing').value) || 0,
+                        supplies: parseFloat(document.getElementById('expSupplies').value) || 0,
+                        mealsOut: parseFloat(document.getElementById('expMealsOut').value) || 0,
+                        other: parseFloat(document.getElementById('expOtherLiving').value) || 0
+                    },
+                    debt: {
+                        creditCard: parseFloat(document.getElementById('expCreditCard').value) || 0,
+                        studentLoan: parseFloat(document.getElementById('expStudentLoan').value) || 0,
+                        other: parseFloat(document.getElementById('expOtherDebt').value) || 0
+                    },
+                    savings: {
+                        savings401k: parseFloat(document.getElementById('exp401k').value) || 0,
+                        collegeSaving: parseFloat(document.getElementById('expCollege').value) || 0,
+                        investments: parseFloat(document.getElementById('expInvestmentsExp').value) || 0,
+                        emergencyFund: parseFloat(document.getElementById('expEmergency').value) || 0
+                    },
+                    healthcareAndKids: {
+                        medIns: parseFloat(document.getElementById('expMedIns').value) || 0,
+                        medSpending: parseFloat(document.getElementById('expMedSpending').value) || 0,
+                        childCare: parseFloat(document.getElementById('expChildCare').value) || 0,
+                        tuition: parseFloat(document.getElementById('expTuition').value) || 0
+                    }
+                }
+            };
+
+            const result = Logic.calculateBudget(inputs);
+
+            document.getElementById('budgetResult').style.display = 'block';
+            document.getElementById('resGrossIncome').innerText = '$' + result.grossIncome.toLocaleString(undefined, {minimumFractionDigits: 2});
+            document.getElementById('resTax').innerText = '-$' + result.tax.toLocaleString(undefined, {minimumFractionDigits: 2});
+            document.getElementById('resNetIncome').innerText = '$' + result.netIncome.toLocaleString(undefined, {minimumFractionDigits: 2});
+            document.getElementById('resTotalExpenses').innerText = '$' + result.totalExpenses.toLocaleString(undefined, {minimumFractionDigits: 2});
+            
+            const netBudgetSpan = document.getElementById('resNetBudget');
+            netBudgetSpan.innerText = (result.netBudget >= 0 ? '$' : '-$') + Math.abs(result.netBudget).toLocaleString(undefined, {minimumFractionDigits: 2});
+            netBudgetSpan.style.color = result.netBudget >= 0 ? 'green' : 'red';
+        },
+
+        runCarbCalc: function() {
+            if (!Logic) return;
+            const age = parseFloat(document.getElementById('cAge').value);
+            const genderEl = document.querySelector('input[name="cGender"]:checked');
+            const gender = genderEl ? genderEl.value : 'm';
+            const feet = parseFloat(document.getElementById('cFeet').value);
+            const inches = parseFloat(document.getElementById('cInches').value);
+            const lbs = parseFloat(document.getElementById('cWeight').value);
+            const activity = parseFloat(document.getElementById('cActivity').value);
+
+            const result = Logic.calculateCarbohydrate(age, gender, feet, inches, lbs, activity);
+
+            document.getElementById('carbResult').style.display = 'block';
+            document.getElementById('resMaint').innerText = Math.round(result.maintenance).toLocaleString();
+            document.getElementById('res45').innerText = Math.round(result.carb45);
+            document.getElementById('res55').innerText = Math.round(result.carb55);
+            document.getElementById('res65').innerText = Math.round(result.carb65);
+        },
+
+        runComparison: function() {
+            if (!Logic) return;
+            const price = parseFloat(document.getElementById('autoPrice').value);
+            const term = parseFloat(document.getElementById('loanTerm').value);
+            const down = parseFloat(document.getElementById('downPayment').value);
+            const tradeIn = parseFloat(document.getElementById('tradeIn').value);
+            const taxRate = parseFloat(document.getElementById('taxRate').value);
+            const fees = parseFloat(document.getElementById('fees').value);
+            const cashBack = parseFloat(document.getElementById('cashBack').value);
+            const highRate = parseFloat(document.getElementById('highRate').value);
+            const lowRate = parseFloat(document.getElementById('lowRate').value);
+
+            const res = Logic.calculateCashBackVsLowInterest(price, term, down, tradeIn, taxRate, fees, cashBack, highRate, lowRate);
+
+            document.getElementById('resultArea').style.display = 'block';
+            document.getElementById('resBetter').innerText = res.better + " is Better!";
+            document.getElementById('resSavings').innerText = '$' + res.savings.toLocaleString(undefined, {minimumFractionDigits: 2});
+
+            document.getElementById('resMonthlyA').innerText = '$' + res.cashBack.monthly.toFixed(2);
+            document.getElementById('resMonthlyB').innerText = '$' + res.lowInterest.monthly.toFixed(2);
+            
+            document.getElementById('resInterestA').innerText = '$' + res.cashBack.interest.toLocaleString(undefined, {minimumFractionDigits: 2});
+            document.getElementById('resInterestB').innerText = '$' + res.lowInterest.interest.toLocaleString(undefined, {minimumFractionDigits: 2});
+            
+            document.getElementById('resTotalA').innerText = '$' + res.cashBack.totalCost.toLocaleString(undefined, {minimumFractionDigits: 2});
+            document.getElementById('resTotalB').innerText = '$' + res.lowInterest.totalCost.toLocaleString(undefined, {minimumFractionDigits: 2});
+        },
+
+        runCollegeCalc: function() {
+            if (!Logic) return;
+            const currentCost = parseFloat(document.getElementById('currentCost').value);
+            const inflation = parseFloat(document.getElementById('inflation').value);
+            const duration = parseFloat(document.getElementById('duration').value);
+            const savingsNow = parseFloat(document.getElementById('savingsNow').value);
+            const returnRate = parseFloat(document.getElementById('returnRate').value);
+            const taxRate = parseFloat(document.getElementById('taxRate').value);
+            const yearsToStart = parseFloat(document.getElementById('yearsToStart').value);
+
+            const res = Logic.calculateCollegeCost(currentCost, inflation, duration, savingsNow, returnRate, taxRate, yearsToStart);
+
+            document.getElementById('resultArea').style.display = 'block';
+            document.getElementById('resTotalCost').innerText = '$' + res.totalCost.toLocaleString(undefined, {maximumFractionDigits: 0});
+            document.getElementById('resSavingsAtStart').innerText = '$' + res.savingsAtStart.toLocaleString(undefined, {maximumFractionDigits: 0});
+            document.getElementById('resGap').innerText = '$' + res.gap.toLocaleString(undefined, {maximumFractionDigits: 0});
+        },
+
+        runPayoffCalc: function() {
+            if (!Logic) return;
+            const budget = parseFloat(document.getElementById('totalBudget').value);
+            const method = document.getElementById('payoffMethod').value;
+            
+            const names = document.getElementsByClassName('d-name');
+            const balances = document.getElementsByClassName('d-balance');
+            const mins = document.getElementsByClassName('d-min');
+            const rates = document.getElementsByClassName('d-rate');
+            
+            const debts = [];
+            for (let i = 0; i < names.length; i++) {
+                debts.push({
+                    name: names[i].value,
+                    balance: parseFloat(balances[i].value) || 0,
+                    minPayment: parseFloat(mins[i].value) || 0,
+                    rate: parseFloat(rates[i].value) || 0
+                });
+            }
+
+            const res = Logic.calculateDebtPayoff(debts, budget, method);
+
+            if (res.error) {
+                alert(res.error);
+                return;
+            }
+
+            document.getElementById('resultArea').style.display = 'block';
+            const years = Math.floor(res.totalMonths / 12);
+            const months = res.totalMonths % 12;
+            document.getElementById('resMonths').innerText = (years > 0 ? years + " years " : "") + months + " months";
+            document.getElementById('resInterest').innerText = '$' + res.totalInterest.toLocaleString(undefined, {minimumFractionDigits: 2});
+            document.getElementById('resTotal').innerText = '$' + res.totalPaid.toLocaleString(undefined, {minimumFractionDigits: 2});
         }
     };
 

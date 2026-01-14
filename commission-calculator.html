@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Commission Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" id="calcSearch" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Commission Calculator</div>
+        <h1>Commission Calculator</h1>
+        <p>This calculator helps you find the commission amount based on sales price and commission rate.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Sales Price</td>
+                    <td><input type="number" id="commPrice" value="5000"> $</td>
+                </tr>
+                <tr>
+                    <td>Commission Rate</td>
+                    <td><input type="number" id="commRate" value="5" step="0.1"> %</td>
+                </tr>
+                <tr>
+                    <td>Base Salary / Amount</td>
+                    <td><input type="number" id="commBase" value="0"> $</td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" style="padding:15px;">
+                        <button class="calc-btn" onclick="calculateCommission()">Calculate</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="commResult" class="result-box" style="display:none;">
+                <h3 style="color:#0052cc;">Result</h3>
+                <div class="result-row"><strong>Commission:</strong> <span id="resCommission" style="color:green; font-weight:bold;"></span></div>
+                <div class="result-row"><strong>Total (Base + Comm):</strong> <span id="resCommTotal" style="font-weight:bold;"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box">
+            <div class="right-box-header">Financial Calculators</div>
+            <div class="right-box-content">
+                <a href="sales-tax-calculator.html" class="sidelink">Sales Tax Calculator</a>
+                <a href="commission-calculator.html" class="sidelink" style="font-weight:bold;">Commission Calculator</a>
+                <a href="salary-calculator.html" class="sidelink">Salary Calculator</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="app_controllers.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

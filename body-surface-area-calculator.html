@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Body Surface Area Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" id="calcSearch" placeholder="Search..."><button id="searchBtn">Search</button></div>
+</div>
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html" style="color:black; font-weight:800;">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="fitness-and-health-calculator.html">Fitness & Health</a> / BSA Calculator</div>
+        <h1>Body Surface Area Calculator</h1>
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Weight</td><td>
+                    <input type="number" id="bsaWeight" value="70"> 
+                    <select id="bsaWeightUnit"><option value="kg">kg</option><option value="lbs">lbs</option></select>
+                </td></tr>
+                <tr><td>Height</td><td>
+                    <input type="number" id="bsaHeight" value="175"> 
+                    <select id="bsaHeightUnit"><option value="cm">cm</option><option value="in">in</option></select>
+                </td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateBSA()">Calculate</button></td></tr>
+            </table>
+            <div id="bsaResult" class="result-box" style="display:none;">
+                <p>Mosteller: <strong id="resMosteller"></strong></p>
+                <p>Du Bois: <strong id="resDuBois"></strong></p>
+                <p>Haycock: <strong id="resHaycock"></strong></p>
+            </div>
+        </div>
+    </div>
+    <div id="rightsidebar">
+        <div class="right-box"><div class="right-box-header">Fitness & Health</div><div class="right-box-content">
+            <a href="bmi-calculator.html" class="sidelink">BMI Calculator</a>
+            <a href="calorie-calculator.html" class="sidelink">Calorie Calculator</a>
+            <a href="body-fat-calculator.html" class="sidelink">Body Fat Calculator</a>
+        </div></div>
+    </div>
+    <div style="clear:both;"></div>
+</div>
+<script src="search.js"></script>
+<div id="footer"><p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p></div>
+</body>
+</html>

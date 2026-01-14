@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Carbohydrate Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html" style="color:black; font-weight:800;">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="fitness-and-health-calculator.html">Fitness & Health</a> / Carbohydrate Calculator</div>
+        <h1>Carbohydrate Calculator</h1>
+        <p>The Carbohydrate Calculator estimates the percentage of carbohydrates a person should consume each day.</p>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Age</td>
+                    <td><input type="number" id="cAge" value="25" min="18" max="80"> 18 - 80</td>
+                </tr>
+                <tr>
+                    <td>Gender</td>
+                    <td>
+                        <input type="radio" name="cGender" value="m" checked> Male
+                        <input type="radio" name="cGender" value="f"> Female
+                    </td>
+                </tr>
+                <tr>
+                    <td>Height</td>
+                    <td>
+                        <input type="number" id="cFeet" value="5" style="width:50px;"> ft
+                        <input type="number" id="cInches" value="10" style="width:50px;"> in
+                    </td>
+                </tr>
+                <tr>
+                    <td>Weight</td>
+                    <td><input type="number" id="cWeight" value="160"> lbs</td>
+                </tr>
+                <tr>
+                    <td>Activity</td>
+                    <td>
+                        <select id="cActivity">
+                            <option value="1.2">Basal Metabolic Rate (BMR)</option>
+                            <option value="1.2" selected>Sedentary: little or no exercise</option>
+                            <option value="1.375">Light: exercise 1-3 times/week</option>
+                            <option value="1.465">Moderate: exercise 4-5 times/week</option>
+                            <option value="1.55">Active: daily exercise or intense exercise 3-4 times/week</option>
+                            <option value="1.725">Very Active: intense exercise 6-7 times/week</option>
+                            <option value="1.9">Extra Active: very intense exercise daily, or physical job</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button class="calc-btn" onclick="runCarbCalc()">Calculate</button></td>
+                </tr>
+            </table>
+
+            <div id="carbResult" class="result-box" style="display:none; margin-top:30px;">
+                <h2>Results</h2>
+                <p>To maintain your weight, you need approximately <strong><span id="resMaint"></span> calories</strong> per day.</p>
+                <table class="form-table" style="width:100%; margin-top:20px;">
+                    <tr style="background:#eee;">
+                        <th>Carbohydrate %</th>
+                        <th>Grams per day</th>
+                    </tr>
+                    <tr>
+                        <td>45% (Lower bound)</td>
+                        <td><span id="res45"></span> g</td>
+                    </tr>
+                    <tr>
+                        <td>55% (Moderate)</td>
+                        <td><span id="res55"></span> g</td>
+                    </tr>
+                    <tr>
+                        <td>65% (Upper bound)</td>
+                        <td><span id="res65"></span> g</td>
+                    </tr>
+                </table>
+                <div id="pieChartContainer" style="margin-top:20px;"></div>
+            </div>
+        </div>
+
+        <div style="margin-top:40px;">
+            <h2>About Carbohydrates</h2>
+            <p>Carbohydrates are one of the three main macronutrients, along with proteins and fats. They are the body's primary source of energy.</p>
+            <h3>Types of Carbohydrates</h3>
+            <ul>
+                <li><strong>Simple Carbohydrates:</strong> Sugars found naturally in fruits and milk, or added to processed foods.</li>
+                <li><strong>Complex Carbohydrates:</strong> Starches and fibers found in whole grains, legumes, and starchy vegetables.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+function runCarbCalc() {
+    const age = parseFloat(document.getElementById('cAge').value);
+    const gender = document.querySelector('input[name="cGender"]:checked').value;
+    const feet = parseFloat(document.getElementById('cFeet').value);
+    const inches = parseFloat(document.getElementById('cInches').value);
+    const lbs = parseFloat(document.getElementById('cWeight').value);
+    const activity = parseFloat(document.getElementById('cActivity').value);
+
+    const result = CalculatorLogic.calculateCarbohydrate(age, gender, feet, inches, lbs, activity);
+
+    document.getElementById('carbResult').style.display = 'block';
+    document.getElementById('resMaint').innerText = Math.round(result.maintenance).toLocaleString();
+    document.getElementById('res45').innerText = Math.round(result.carb45);
+    document.getElementById('res55').innerText = Math.round(result.carb55);
+    document.getElementById('res65').innerText = Math.round(result.carb65);
+
+    // Show a sample pie chart for 55% carbs
+    const chartData = [
+        { label: 'Carbs (55%)', value: 55, color: '#3366cc' },
+        { label: 'Other (45%)', value: 45, color: '#eeeeee' }
+    ];
+    document.getElementById('pieChartContainer').innerHTML = UIComponents.generatePieChart(chartData);
+}
+</script>
+
+</body>
+</html>

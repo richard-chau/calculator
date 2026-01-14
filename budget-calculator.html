@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Budget Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Budget Calculator</div>
+        <h1>Budget Calculator</h1>
+        <p>This budget calculator helps you evaluate the components of a personal budget and highlights which specific areas need improvement.</p>
+        
+        <div class="form-wrapper">
+            <div style="display:flex; flex-direction:column; gap:20px;">
+                
+                <!-- Income Section -->
+                <div class="category-section">
+                    <h3 style="background:#eee; padding:5px;">Incomes (Monthly)</h3>
+                    <table class="form-table" style="width:100%;">
+                        <tr><td>Salary & Earned Income</td><td><input type="number" id="incSalary" value="5000"> $</td></tr>
+                        <tr><td>Pension & Social Security</td><td><input type="number" id="incPension" value="0"> $</td></tr>
+                        <tr><td>Investments & Savings</td><td><input type="number" id="incInvestments" value="0"> $</td></tr>
+                        <tr><td>Other Income</td><td><input type="number" id="incOther" value="0"> $</td></tr>
+                        <tr><td>Income Tax Rate (Federal+State+Local)</td><td><input type="number" id="incTaxRate" value="20"> %</td></tr>
+                    </table>
+                </div>
+
+                <div style="display:flex; gap:20px; flex-wrap:wrap;">
+                    <!-- Housing -->
+                    <div style="flex:1; min-width:300px;">
+                        <h3 style="background:#eee; padding:5px;">Housing & Utilities</h3>
+                        <table class="form-table" style="width:100%;">
+                            <tr><td>Mortgage</td><td><input type="number" id="expMortgage" value="1000"> $</td></tr>
+                            <tr><td>Property Tax</td><td><input type="number" id="expPropTax" value="200"> $</td></tr>
+                            <tr><td>Rental</td><td><input type="number" id="expRent" value="0"> $</td></tr>
+                            <tr><td>Insurance</td><td><input type="number" id="expIns" value="100"> $</td></tr>
+                            <tr><td>HOA/Co-Op Fee</td><td><input type="number" id="expHOA" value="0"> $</td></tr>
+                            <tr><td>Home Maintenance</td><td><input type="number" id="expMaint" value="50"> $</td></tr>
+                            <tr><td>Utilities</td><td><input type="number" id="expUtils" value="200"> $</td></tr>
+                        </table>
+                    </div>
+                    
+                    <!-- Transportation -->
+                    <div style="flex:1; min-width:300px;">
+                        <h3 style="background:#eee; padding:5px;">Transportation</h3>
+                        <table class="form-table" style="width:100%;">
+                            <tr><td>Auto Loan</td><td><input type="number" id="expAutoLoan" value="300"> $</td></tr>
+                            <tr><td>Auto Insurance</td><td><input type="number" id="expAutoIns" value="100"> $</td></tr>
+                            <tr><td>Gasoline</td><td><input type="number" id="expGas" value="100"> $</td></tr>
+                            <tr><td>Auto Maintenance</td><td><input type="number" id="expAutoMaint" value="50"> $</td></tr>
+                            <tr><td>Parking/Tolls</td><td><input type="number" id="expParking" value="0"> $</td></tr>
+                            <tr><td>Other</td><td><input type="number" id="expOtherTrans" value="0"> $</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:20px; flex-wrap:wrap;">
+                    <!-- Living Expenses -->
+                    <div style="flex:1; min-width:300px;">
+                        <h3 style="background:#eee; padding:5px;">Living Expenses</h3>
+                        <table class="form-table" style="width:100%;">
+                            <tr><td>Food</td><td><input type="number" id="expFood" value="400"> $</td></tr>
+                            <tr><td>Clothing</td><td><input type="number" id="expClothing" value="100"> $</td></tr>
+                            <tr><td>Household Supplies</td><td><input type="number" id="expSupplies" value="50"> $</td></tr>
+                            <tr><td>Meals Out</td><td><input type="number" id="expMealsOut" value="150"> $</td></tr>
+                            <tr><td>Other</td><td><input type="number" id="expOtherLiving" value="50"> $</td></tr>
+                        </table>
+                    </div>
+                    
+                    <!-- Debt -->
+                    <div style="flex:1; min-width:300px;">
+                        <h3 style="background:#eee; padding:5px;">Other Debt & Loans</h3>
+                        <table class="form-table" style="width:100%;">
+                            <tr><td>Credit Card</td><td><input type="number" id="expCreditCard" value="100"> $</td></tr>
+                            <tr><td>Student Loan</td><td><input type="number" id="expStudentLoan" value="200"> $</td></tr>
+                            <tr><td>Other Loans</td><td><input type="number" id="expOtherDebt" value="0"> $</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:20px; flex-wrap:wrap;">
+                    <!-- Savings -->
+                    <div style="flex:1; min-width:300px;">
+                        <h3 style="background:#eee; padding:5px;">Savings & Investments</h3>
+                        <table class="form-table" style="width:100%;">
+                            <tr><td>401k & IRA (pre-tax)</td><td><input type="number" id="exp401k" value="500"> $</td></tr>
+                            <tr><td>College Saving (pre-tax)</td><td><input type="number" id="expCollege" value="0"> $</td></tr>
+                            <tr><td>Investments</td><td><input type="number" id="expInvestmentsExp" value="200"> $</td></tr>
+                            <tr><td>Emergency Fund</td><td><input type="number" id="expEmergency" value="100"> $</td></tr>
+                        </table>
+                    </div>
+
+                    <!-- Others -->
+                    <div style="flex:1; min-width:300px;">
+                        <h3 style="background:#eee; padding:5px;">Healthcare & Kids</h3>
+                        <table class="form-table" style="width:100%;">
+                            <tr><td>Medical Insurance</td><td><input type="number" id="expMedIns" value="200"> $</td></tr>
+                            <tr><td>Medical Spending</td><td><input type="number" id="expMedSpending" value="50"> $</td></tr>
+                            <tr><td>Child Care</td><td><input type="number" id="expChildCare" value="0"> $</td></tr>
+                            <tr><td>Tuition</td><td><input type="number" id="expTuition" value="0"> $</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin-top:20px;">
+                    <button class="calc-btn" onclick="runBudgetCalc()">Calculate</button>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div id="budgetResult" class="result-box" style="display:none; margin-top:30px;">
+                <h2>Budget Summary</h2>
+                <div style="display:flex; gap:40px; flex-wrap:wrap; align-items:flex-start;">
+                    <div id="pieChartContainer" style="flex:1; min-width:250px;"></div>
+                    <div style="flex:1; min-width:250px;">
+                        <p>Total Gross Income: <span id="resGrossIncome" style="font-weight:bold;"></span></p>
+                        <p>Total Tax: <span id="resTax" style="font-weight:bold; color:red;"></span></p>
+                        <p>Net Take-home Pay: <span id="resNetIncome" style="font-weight:bold; color:green;"></span></p>
+                        <hr>
+                        <p>Total Expenses: <span id="resTotalExpenses" style="font-weight:bold;"></span></p>
+                        <p>Net Budget: <span id="resNetBudget" style="font-weight:bold; font-size:1.2em;"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top:40px;">
+            <h2>Budgeting Tips</h2>
+            <ul>
+                <li><strong>50/30/20 Rule:</strong> Aim to spend 50% of your net income on needs, 30% on wants, and 20% on savings and debt repayment.</li>
+                <li><strong>Emergency Fund:</strong> Try to save at least 3-6 months of expenses for unexpected situations.</li>
+                <li><strong>Track Regularly:</strong> Review your budget monthly to adjust for changes in income or spending patterns.</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div id="mainright">
+        <!-- Right sidebar content can go here if needed -->
+    </div>
+</div>
+
+<script>
+function runBudgetCalc() {
+    const inputs = {
+        income: {
+            salary: parseFloat(document.getElementById('incSalary').value) || 0,
+            pension: parseFloat(document.getElementById('incPension').value) || 0,
+            investments: parseFloat(document.getElementById('incInvestments').value) || 0,
+            other: parseFloat(document.getElementById('incOther').value) || 0,
+            taxRate: parseFloat(document.getElementById('incTaxRate').value) || 0
+        },
+        expenses: {
+            housing: {
+                mortgage: parseFloat(document.getElementById('expMortgage').value) || 0,
+                propTax: parseFloat(document.getElementById('expPropTax').value) || 0,
+                rent: parseFloat(document.getElementById('expRent').value) || 0,
+                ins: parseFloat(document.getElementById('expIns').value) || 0,
+                hoa: parseFloat(document.getElementById('expHOA').value) || 0,
+                maint: parseFloat(document.getElementById('expMaint').value) || 0,
+                utils: parseFloat(document.getElementById('expUtils').value) || 0
+            },
+            transportation: {
+                autoLoan: parseFloat(document.getElementById('expAutoLoan').value) || 0,
+                autoIns: parseFloat(document.getElementById('expAutoIns').value) || 0,
+                gas: parseFloat(document.getElementById('expGas').value) || 0,
+                autoMaint: parseFloat(document.getElementById('expAutoMaint').value) || 0,
+                parking: parseFloat(document.getElementById('expParking').value) || 0,
+                other: parseFloat(document.getElementById('expOtherTrans').value) || 0
+            },
+            living: {
+                food: parseFloat(document.getElementById('expFood').value) || 0,
+                clothing: parseFloat(document.getElementById('expClothing').value) || 0,
+                supplies: parseFloat(document.getElementById('expSupplies').value) || 0,
+                mealsOut: parseFloat(document.getElementById('expMealsOut').value) || 0,
+                other: parseFloat(document.getElementById('expOtherLiving').value) || 0
+            },
+            debt: {
+                creditCard: parseFloat(document.getElementById('expCreditCard').value) || 0,
+                studentLoan: parseFloat(document.getElementById('expStudentLoan').value) || 0,
+                other: parseFloat(document.getElementById('expOtherDebt').value) || 0
+            },
+            savings: {
+                savings401k: parseFloat(document.getElementById('exp401k').value) || 0,
+                collegeSaving: parseFloat(document.getElementById('expCollege').value) || 0,
+                investments: parseFloat(document.getElementById('expInvestmentsExp').value) || 0,
+                emergencyFund: parseFloat(document.getElementById('expEmergency').value) || 0
+            },
+            healthcareAndKids: {
+                medIns: parseFloat(document.getElementById('expMedIns').value) || 0,
+                medSpending: parseFloat(document.getElementById('expMedSpending').value) || 0,
+                childCare: parseFloat(document.getElementById('expChildCare').value) || 0,
+                tuition: parseFloat(document.getElementById('expTuition').value) || 0
+            }
+        }
+    };
+
+    const result = CalculatorLogic.calculateBudget(inputs);
+
+    document.getElementById('budgetResult').style.display = 'block';
+    document.getElementById('resGrossIncome').innerText = '$' + result.grossIncome.toLocaleString(undefined, {minimumFractionDigits: 2});
+    document.getElementById('resTax').innerText = '-$' + result.tax.toLocaleString(undefined, {minimumFractionDigits: 2});
+    document.getElementById('resNetIncome').innerText = '$' + result.netIncome.toLocaleString(undefined, {minimumFractionDigits: 2});
+    document.getElementById('resTotalExpenses').innerText = '$' + result.totalExpenses.toLocaleString(undefined, {minimumFractionDigits: 2});
+    
+    const netBudgetSpan = document.getElementById('resNetBudget');
+    netBudgetSpan.innerText = (result.netBudget >= 0 ? '$' : '-$') + Math.abs(result.netBudget).toLocaleString(undefined, {minimumFractionDigits: 2});
+    netBudgetSpan.style.color = result.netBudget >= 0 ? 'green' : 'red';
+
+    // Pie Chart
+    const chartData = [
+        { label: 'Housing', value: result.categoryTotals.housing, color: '#ff9900' },
+        { label: 'Trans', value: result.categoryTotals.transportation, color: '#3366cc' },
+        { label: 'Living', value: result.categoryTotals.living, color: '#109618' },
+        { label: 'Debt', value: result.categoryTotals.debt, color: '#dc3912' },
+        { label: 'Savings', value: result.categoryTotals.savings, color: '#990099' },
+        { label: 'Health/Kids', value: result.categoryTotals.healthcareAndKids, color: '#0099c6' },
+    ].filter(item => item.value > 0);
+
+    document.getElementById('pieChartContainer').innerHTML = UIComponents.generatePieChart(chartData);
+}
+</script>
+
+</body>
+</html>

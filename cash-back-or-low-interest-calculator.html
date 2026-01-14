@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cash Back or Low Interest Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Cash Back vs Low Interest</div>
+        <h1>Cash Back or Low Interest Calculator</h1>
+        <p>This calculator helps you determine whether a cash back rebate or a low-interest rate offer is more financially beneficial.</p>
+        
+        <div class="form-wrapper">
+            <div style="display:flex; gap:20px; flex-wrap:wrap;">
+                <div style="flex:1; min-width:300px;">
+                    <table class="form-table" style="width:100%;">
+                        <tr><td colspan="2" style="background:#eee; font-weight:bold;">General Information</td></tr>
+                        <tr><td>Auto Price</td><td><input type="number" id="autoPrice" value="30000"> $</td></tr>
+                        <tr><td>Loan Term</td><td><input type="number" id="loanTerm" value="60"> months</td></tr>
+                        <tr><td>Down Payment</td><td><input type="number" id="downPayment" value="2000"> $</td></tr>
+                        <tr><td>Trade-in Value</td><td><input type="number" id="tradeIn" value="0"> $</td></tr>
+                        <tr><td>Sales Tax</td><td><input type="number" id="taxRate" value="7"> %</td></tr>
+                        <tr><td>Fees</td><td><input type="number" id="fees" value="500"> $</td></tr>
+                        
+                        <tr><td colspan="2" style="background:#eee; font-weight:bold;">Offer 1: Cash Back</td></tr>
+                        <tr><td>Cash Back Amount</td><td><input type="number" id="cashBack" value="2000"> $</td></tr>
+                        <tr><td>Interest Rate (High)</td><td><input type="number" id="highRate" value="6.5"> %</td></tr>
+                        
+                        <tr><td colspan="2" style="background:#eee; font-weight:bold;">Offer 2: Low Interest</td></tr>
+                        <tr><td>Interest Rate (Low)</td><td><input type="number" id="lowRate" value="2.9"> %</td></tr>
+                        
+                        <tr><td></td><td><button class="calc-btn" onclick="runComparison()">Calculate</button></td></tr>
+                    </table>
+                </div>
+
+                <div id="resultArea" style="flex:1; min-width:300px; display:none;">
+                    <div class="result-box" style="display:block;">
+                        <h2 id="resBetter" style="color:green; text-align:center;"></h2>
+                        <p style="text-align:center; font-size:1.1em;">Estimated Savings: <span id="resSavings" style="font-weight:bold;"></span></p>
+                        
+                        <table class="form-table" style="width:100%; margin-top:20px;">
+                            <tr style="background:#f4f4f4;">
+                                <th></th>
+                                <th>Cash Back</th>
+                                <th>Low Interest</th>
+                            </tr>
+                            <tr>
+                                <td>Monthly Pay</td>
+                                <td id="resMonthlyA"></td>
+                                <td id="resMonthlyB"></td>
+                            </tr>
+                            <tr>
+                                <td>Total Interest</td>
+                                <td id="resInterestA"></td>
+                                <td id="resInterestB"></td>
+                            </tr>
+                            <tr>
+                                <td>Total Cost</td>
+                                <td id="resTotalA"></td>
+                                <td id="resTotalB"></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function runComparison() {
+    const price = parseFloat(document.getElementById('autoPrice').value);
+    const term = parseFloat(document.getElementById('loanTerm').value);
+    const down = parseFloat(document.getElementById('downPayment').value);
+    const tradeIn = parseFloat(document.getElementById('tradeIn').value);
+    const taxRate = parseFloat(document.getElementById('taxRate').value);
+    const fees = parseFloat(document.getElementById('fees').value);
+    const cashBack = parseFloat(document.getElementById('cashBack').value);
+    const highRate = parseFloat(document.getElementById('highRate').value);
+    const lowRate = parseFloat(document.getElementById('lowRate').value);
+
+    const res = CalculatorLogic.calculateCashBackVsLowInterest(price, term, down, tradeIn, taxRate, fees, cashBack, highRate, lowRate);
+
+    document.getElementById('resultArea').style.display = 'block';
+    document.getElementById('resBetter').innerText = res.better + " is Better!";
+    document.getElementById('resSavings').innerText = '$' + res.savings.toLocaleString(undefined, {minimumFractionDigits: 2});
+
+    document.getElementById('resMonthlyA').innerText = '$' + res.cashBack.monthly.toFixed(2);
+    document.getElementById('resMonthlyB').innerText = '$' + res.lowInterest.monthly.toFixed(2);
+    
+    document.getElementById('resInterestA').innerText = '$' + res.cashBack.interest.toLocaleString(undefined, {minimumFractionDigits: 2});
+    document.getElementById('resInterestB').innerText = '$' + res.lowInterest.interest.toLocaleString(undefined, {minimumFractionDigits: 2});
+    
+    document.getElementById('resTotalA').innerText = '$' + res.cashBack.totalCost.toLocaleString(undefined, {minimumFractionDigits: 2});
+    document.getElementById('resTotalB').innerText = '$' + res.lowInterest.totalCost.toLocaleString(undefined, {minimumFractionDigits: 2});
+}
+</script>
+
+</body>
+</html>

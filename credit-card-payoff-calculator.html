@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Credit Card Payoff Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Credit Card Payoff Calculator</div>
+        <h1>Credit Card Payoff Calculator</h1>
+        <p>This calculator helps you find the best way to pay off multiple credit cards using the Debt Avalanche or Debt Snowball method.</p>
+        
+        <div class="form-wrapper">
+            <div style="margin-bottom:20px;">
+                <label><strong>Total Monthly Budget:</strong></label>
+                <input type="number" id="totalBudget" value="1000"> $
+                
+                <label style="margin-left:20px;"><strong>Strategy:</strong></label>
+                <select id="payoffMethod">
+                    <option value="avalanche">Debt Avalanche (Highest Interest First)</option>
+                    <option value="snowball">Debt Snowball (Lowest Balance First)</option>
+                </select>
+            </div>
+
+            <table id="debtTable" class="form-table" style="width:100%;">
+                <thead>
+                    <tr style="background:#eee;">
+                        <th>Card Name</th>
+                        <th>Balance ($)</th>
+                        <th>Min Payment ($)</th>
+                        <th>Interest Rate (%)</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="debtBody">
+                    <tr>
+                        <td><input type="text" value="Card 1" class="d-name"></td>
+                        <td><input type="number" value="5000" class="d-balance"></td>
+                        <td><input type="number" value="150" class="d-min"></td>
+                        <td><input type="number" value="18" class="d-rate"></td>
+                        <td><button onclick="removeRow(this)">X</button></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" value="Card 2" class="d-name"></td>
+                        <td><input type="number" value="3000" class="d-balance"></td>
+                        <td><input type="number" value="100" class="d-min"></td>
+                        <td><input type="number" value="24" class="d-rate"></td>
+                        <td><button onclick="removeRow(this)">X</button></td>
+                    </tr>
+                </tbody>
+            </table>
+            <button class="calc-btn" style="background:#666; margin-top:10px;" onclick="addRow()">+ Add Card</button>
+            
+            <div style="text-align:center; margin-top:20px;">
+                <button class="calc-btn" onclick="runPayoffCalc()">Calculate Payoff Plan</button>
+            </div>
+
+            <div id="resultArea" class="result-box" style="display:none; margin-top:30px;">
+                <h2>Payoff Summary</h2>
+                <div style="display:flex; gap:40px; flex-wrap:wrap;">
+                    <div style="flex:1;">
+                        <p>Total Time: <span id="resMonths" style="font-weight:bold;"></span></p>
+                        <p>Total Interest: <span id="resInterest" style="font-weight:bold; color:red;"></span></p>
+                        <p>Total Amount Paid: <span id="resTotal" style="font-weight:bold;"></span></p>
+                    </div>
+                    <div id="pieChartContainer" style="flex:1;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function addRow() {
+    const tbody = document.getElementById('debtBody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+        <td><input type="text" value="New Card" class="d-name"></td>
+        <td><input type="number" value="0" class="d-balance"></td>
+        <td><input type="number" value="0" class="d-min"></td>
+        <td><input type="number" value="15" class="d-rate"></td>
+        <td><button onclick="removeRow(this)">X</button></td>
+    `;
+    tbody.appendChild(tr);
+}
+
+function removeRow(btn) {
+    btn.parentElement.parentElement.remove();
+}
+
+function runPayoffCalc() {
+    const budget = parseFloat(document.getElementById('totalBudget').value);
+    const method = document.getElementById('payoffMethod').value;
+    
+    const names = document.getElementsByClassName('d-name');
+    const balances = document.getElementsByClassName('d-balance');
+    const mins = document.getElementsByClassName('d-min');
+    const rates = document.getElementsByClassName('d-rate');
+    
+    const debts = [];
+    for (let i = 0; i < names.length; i++) {
+        debts.push({
+            name: names[i].value,
+            balance: parseFloat(balances[i].value) || 0,
+            minPayment: parseFloat(mins[i].value) || 0,
+            rate: parseFloat(rates[i].value) || 0
+        });
+    }
+
+    const res = CalculatorLogic.calculateDebtPayoff(debts, budget, method);
+
+    if (res.error) {
+        alert(res.error);
+        return;
+    }
+
+    document.getElementById('resultArea').style.display = 'block';
+    const years = Math.floor(res.totalMonths / 12);
+    const months = res.totalMonths % 12;
+    document.getElementById('resMonths').innerText = (years > 0 ? years + " years " : "") + months + " months";
+    document.getElementById('resInterest').innerText = '$' + res.totalInterest.toLocaleString(undefined, {minimumFractionDigits: 2});
+    document.getElementById('resTotal').innerText = '$' + res.totalPaid.toLocaleString(undefined, {minimumFractionDigits: 2});
+
+    const totalPrincipal = debts.reduce((sum, d) => sum + d.balance, 0);
+    const chartData = [
+        { label: 'Principal', value: totalPrincipal, color: '#3366cc' },
+        { label: 'Interest', value: res.totalInterest, color: '#dc3912' }
+    ];
+    document.getElementById('pieChartContainer').innerHTML = UIComponents.generatePieChart(chartData);
+}
+</script>
+
+</body>
+</html>
