@@ -166,6 +166,16 @@ describe('System Smoke Tests - All Pages', () => {
         expect(document.getElementById('resTotalDays').innerText).toMatch(/367 days/); // Leap year 2024 + include end day
     });
 
+    test('Add/Subtract Date UI', () => {
+        loadHTML('date-calculator.html');
+        document.getElementById('adsStart').value = '2026-01-14';
+        document.getElementById('adsD').value = '10';
+        document.querySelector('input[name="adsOp"][value="add"]').checked = true;
+        window.addSubtractDate();
+        expect(document.getElementById('adsResult').style.display).toBe('block');
+        expect(document.getElementById('resAdsDate').innerText).toMatch(/Jan 24 2026/);
+    });
+
     test('Salary Calculator UI', () => {
         loadHTML('salary-calculator.html');
         document.getElementById('sAmount').value = '52000';
@@ -224,5 +234,34 @@ describe('System Smoke Tests - All Pages', () => {
         window.calculateDiscount();
         expect(document.getElementById('dResult').style.display).toBe('block');
         expect(document.getElementById('resDFinal').innerText).toBe('$80.00');
+    });
+
+    test('ROI UI', () => {
+        loadHTML('roi-calculator.html');
+        document.getElementById('roiInvested').value = '1000';
+        document.getElementById('roiReturned').value = '1200';
+        document.getElementById('roiYears').value = '1';
+        window.calculateROI();
+        expect(document.getElementById('roiResult').style.display).toBe('block');
+        expect(document.getElementById('resROI').innerText).toBe('20.00%');
+    });
+
+    test('Margin UI', () => {
+        loadHTML('margin-calculator.html');
+        document.getElementById('mCost').value = '100';
+        document.getElementById('mRevenue').value = '125';
+        window.calculateMargin();
+        expect(document.getElementById('marginResult').style.display).toBe('block');
+        expect(document.getElementById('resMMargin').innerText).toBe('20.00%');
+        expect(document.getElementById('resMMarkup').innerText).toBe('25.00%');
+    });
+
+    test('Percent Error UI', () => {
+        loadHTML('percent-error-calculator.html');
+        document.getElementById('peExperimental').value = '90';
+        document.getElementById('peTheoretical').value = '100';
+        window.calculatePercentError();
+        expect(document.getElementById('peResult').style.display).toBe('block');
+        expect(document.getElementById('resPE').innerText).toBe('10.00%');
     });
 });

@@ -374,6 +374,28 @@
         return null;
     };
 
+    CalculatorLogic.calculateROI = function(invested, returned, years) {
+        const profit = returned - invested;
+        const roi = (profit / invested) * 100;
+        let annualizedROI = null;
+        if (years && years > 0) {
+            annualizedROI = (Math.pow(returned / invested, 1 / years) - 1) * 100;
+        }
+        return { profit, roi, annualizedROI };
+    };
+
+    CalculatorLogic.calculateMargin = function(cost, revenue) {
+        const profit = revenue - cost;
+        const margin = (profit / revenue) * 100;
+        const markup = (profit / cost) * 100;
+        return { profit, margin, markup };
+    };
+
+    CalculatorLogic.calculatePercentError = function(experimental, theoretical) {
+        const error = Math.abs((experimental - theoretical) / theoretical) * 100;
+        return error;
+    };
+
     // --- Health ---
     CalculatorLogic.calculateBMI = function(feet, inches, lbs) {
         const totalInches = (feet * 12) + inches;
@@ -548,6 +570,19 @@
         const days = Math.floor((totalDays % 365.25) % 30.44);
 
         return { totalDays, years, months, days };
+    };
+
+    CalculatorLogic.addSubtractDate = function(startDateStr, years, months, weeks, days, op = 'add') {
+        const date = new Date(startDateStr);
+        if (isNaN(date)) return null;
+        
+        const sign = op === 'add' ? 1 : -1;
+        
+        date.setFullYear(date.getFullYear() + (years * sign));
+        date.setMonth(date.getMonth() + (months * sign));
+        date.setDate(date.getDate() + (weeks * 7 * sign) + (days * sign));
+        
+        return date;
     };
 
     CalculatorLogic.calculateGPA = function(courses) {

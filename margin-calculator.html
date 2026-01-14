@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Margin Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Margin Calculator</div>
+        <h1>Margin Calculator</h1>
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Cost ($)</td><td><input type="number" id="mCost" value="100"></td></tr>
+                <tr><td>Revenue ($)</td><td><input type="number" id="mRevenue" value="125"></td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateMargin()">Calculate</button></td></tr>
+            </table>
+            <div id="marginResult" class="result-box" style="display:none;">
+                <h3>Results</h3>
+                <table class="result-table">
+                    <tr><td>Gross Profit</td><td><span id="resMProfit"></span></td></tr>
+                    <tr><td>Gross Margin</td><td><span id="resMMargin"></span></td></tr>
+                    <tr><td>Markup</td><td><span id="resMMarkup"></span></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="search.js"></script>
+<div id="footer"><p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p></div>
+</body>
+</html>

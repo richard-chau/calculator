@@ -45,6 +45,27 @@
                 <p>Total: <strong id="resTotalDays"></strong></p>
             </div>
         </div>
+
+        <br><br>
+        <h2>Add or Subtract Time</h2>
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Start Date</td><td><input type="date" id="adsStart" value="2026-01-14" style="width:200px"></td></tr>
+                <tr><td>Action</td><td>
+                    <input type="radio" name="adsOp" value="add" checked> Add 
+                    <input type="radio" name="adsOp" value="sub"> Subtract
+                </td></tr>
+                <tr><td>Years</td><td><input type="number" id="adsY" value="0"></td></tr>
+                <tr><td>Months</td><td><input type="number" id="adsM" value="0"></td></tr>
+                <tr><td>Weeks</td><td><input type="number" id="adsW" value="0"></td></tr>
+                <tr><td>Days</td><td><input type="number" id="adsD" value="0"></td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="addSubtractDate()">Calculate</button></td></tr>
+            </table>
+            <div id="adsResult" class="result-box" style="display:none;">
+                <h3>Result Date:</h3>
+                <p id="resAdsDate" style="font-size:1.2rem; font-weight:bold; color:green;"></p>
+            </div>
+        </div>
     </div>
 
     <div id="rightsidebar">

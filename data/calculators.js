@@ -71,6 +71,43 @@ const CALCULATORS = {
             };
         }
     },
+    'roi': {
+        title: 'ROI Calculator',
+        category: 'Financial',
+        description: 'Calculate Return on Investment.',
+        fields: [
+            { id: 'invested', label: 'Amount Invested', type: 'money', default: 1000 },
+            { id: 'returned', label: 'Amount Returned', type: 'money', default: 1200 },
+            { id: 'years', label: 'Investment Time (years)', type: 'number', default: 1 }
+        ],
+        calculate: (vals) => {
+            const profit = vals.returned - vals.invested;
+            const roi = (profit / vals.invested) * 100;
+            return {
+                'Total Profit': '$' + profit.toFixed(2),
+                'ROI': roi.toFixed(2) + '%'
+            };
+        }
+    },
+    'margin': {
+        title: 'Margin Calculator',
+        category: 'Financial',
+        description: 'Calculate gross margin and markup.',
+        fields: [
+            { id: 'cost', label: 'Cost', type: 'money', default: 100 },
+            { id: 'revenue', label: 'Revenue', type: 'money', default: 125 }
+        ],
+        calculate: (vals) => {
+            const profit = vals.revenue - vals.cost;
+            const margin = (profit / vals.revenue) * 100;
+            const markup = (profit / vals.cost) * 100;
+            return {
+                'Gross Profit': '$' + profit.toFixed(2),
+                'Gross Margin': margin.toFixed(2) + '%',
+                'Markup': markup.toFixed(2) + '%'
+            };
+        }
+    },
     'amortization': {
         title: 'Amortization Calculator',
         category: 'Financial',
@@ -191,6 +228,21 @@ const CALCULATORS = {
         calculate: (vals) => {
             return {
                 'Result': (vals.what / 100) * vals.of
+            };
+        }
+    },
+    'percent-error': {
+        title: 'Percent Error Calculator',
+        category: 'Math',
+        description: 'Calculate the percentage error between experimental and theoretical values.',
+        fields: [
+            { id: 'exp', label: 'Experimental Value', type: 'number', default: 95 },
+            { id: 'theo', label: 'Theoretical Value', type: 'number', default: 100 }
+        ],
+        calculate: (vals) => {
+            const error = Math.abs((vals.exp - vals.theo) / vals.theo) * 100;
+            return {
+                'Percentage Error': error.toFixed(2) + '%'
             };
         }
     },

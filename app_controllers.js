@@ -273,6 +273,22 @@
             }
         },
 
+        addSubtractDate: function() {
+            if (!Logic) return;
+            const start = document.getElementById('adsStart').value;
+            const y = parseInt(document.getElementById('adsY').value || 0);
+            const m = parseInt(document.getElementById('adsM').value || 0);
+            const w = parseInt(document.getElementById('adsW').value || 0);
+            const d = parseInt(document.getElementById('adsD').value || 0);
+            const op = document.querySelector('input[name="adsOp"]:checked').value;
+
+            const res = Logic.addSubtractDate(start, y, m, w, d, op);
+            if (res) {
+                document.getElementById('resAdsDate').innerText = res.toDateString();
+                document.getElementById('adsResult').style.display = 'block';
+            }
+        },
+
         calculateInvestment: function() {
             if (!Logic) return;
             const p = parseFloat(document.getElementById('invPrincipal').value);
@@ -287,6 +303,47 @@
             document.getElementById('resInvPrincipal').innerText = '$' + res.totalPrincipal.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
             document.getElementById('resInvInterest').innerText = '$' + res.totalInterest.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
             document.getElementById('invResult').style.display = 'block';
+        },
+
+        calculateROI: function() {
+            if (!Logic) return;
+            const invested = parseFloat(document.getElementById('roiInvested').value);
+            const returned = parseFloat(document.getElementById('roiReturned').value);
+            const years = parseFloat(document.getElementById('roiYears').value || 0);
+
+            const res = Logic.calculateROI(invested, returned, years);
+
+            document.getElementById('resROIProfit').innerText = '$' + res.profit.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('resROI').innerText = res.roi.toFixed(2) + '%';
+            if (res.annualizedROI !== null) {
+                document.getElementById('resROIAnn').innerText = res.annualizedROI.toFixed(2) + '%';
+                document.getElementById('roiAnnRow').style.display = 'table-row';
+            } else {
+                document.getElementById('roiAnnRow').style.display = 'none';
+            }
+            document.getElementById('roiResult').style.display = 'block';
+        },
+
+        calculateMargin: function() {
+            if (!Logic) return;
+            const cost = parseFloat(document.getElementById('mCost').value);
+            const revenue = parseFloat(document.getElementById('mRevenue').value);
+
+            const res = Logic.calculateMargin(cost, revenue);
+
+            document.getElementById('resMProfit').innerText = '$' + res.profit.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('resMMargin').innerText = res.margin.toFixed(2) + '%';
+            document.getElementById('resMMarkup').innerText = res.markup.toFixed(2) + '%';
+            document.getElementById('marginResult').style.display = 'block';
+        },
+
+        calculatePercentError: function() {
+            if (!Logic) return;
+            const exp = parseFloat(document.getElementById('peExperimental').value);
+            const theo = parseFloat(document.getElementById('peTheoretical').value);
+            const res = Logic.calculatePercentError(exp, theo);
+            document.getElementById('resPE').innerText = res.toFixed(2) + '%';
+            document.getElementById('peResult').style.display = 'block';
         }
     };
 

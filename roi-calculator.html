@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ROI Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / ROI Calculator</div>
+        <h1>ROI Calculator</h1>
+        <p>ROI (Return on Investment) is a performance measure used to evaluate the efficiency of an investment.</p>
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Amount Invested</td><td><input type="number" id="roiInvested" value="1000"></td></tr>
+                <tr><td>Amount Returned</td><td><input type="number" id="roiReturned" value="1200"></td></tr>
+                <tr><td>Investment Time (years)</td><td><input type="number" id="roiYears" value="1"></td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateROI()">Calculate</button></td></tr>
+            </table>
+            <div id="roiResult" class="result-box" style="display:none;">
+                <h3>Investment Results</h3>
+                <table class="result-table">
+                    <tr><td>Total Profit</td><td><span id="resROIProfit"></span></td></tr>
+                    <tr><td>ROI</td><td><span id="resROI"></span></td></tr>
+                    <tr id="roiAnnRow"><td>Annualized ROI</td><td><span id="resROIAnn"></span></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="search.js"></script>
+<div id="footer"><p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p></div>
+</body>
+</html>
