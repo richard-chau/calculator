@@ -5,67 +5,16 @@
     <title>Triangle Calculator - Calculator.net</title>
     <link rel="stylesheet" href="style.css">
     <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
 </head>
-<body>
-
-<div id="header">
-    <div id="logo"><a href="index.html">Calculator.net</a></div>
-</div>
-
-<div id="topmenu">
-    <a href="index.html">HOME</a>
-    <a href="financial-calculators.html">FINANCIAL</a>
-    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
-    <a href="math-calculators.html" style="color:black; font-weight:800;">MATH</a>
-    <a href="other-calculators.html">OTHER</a>
-</div>
-
-<div id="contentout">
-    <div id="mainleft">
-        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="math-calculators.html">Math</a> / Triangle Calculator</div>
-        <h1>Triangle Calculator</h1>
-        
-        <p>Enter 3 sides of the triangle.</p>
-        <div class="form-wrapper">
-            <table class="form-table">
-                <tr><td>Side a</td><td><input type="number" id="sideA" value="3"></td></tr>
-                <tr><td>Side b</td><td><input type="number" id="sideB" value="4"></td></tr>
+...
                 <tr><td>Side c</td><td><input type="number" id="sideC" value="5"></td></tr>
-                <tr><td></td><td><button class="calc-btn" onclick="runTriangle()">Calculate</button></td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateTriangle()">Calculate</button></td></tr>
             </table>
 
             <div id="triResult" class="result-box" style="display:none; margin-top:20px;">
-                <p><strong>Area:</strong> <span id="resArea"></span></p>
-                <p><strong>Perimeter:</strong> <span id="resPeri"></span></p>
-                <p><strong>Angles:</strong> <br>
-                    Angle A: <span id="resAngleA"></span>&deg;<br>
-                    Angle B: <span id="resAngleB"></span>&deg;<br>
-                    Angle C: <span id="resAngleC"></span>&deg;
-                </p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-function runTriangle() {
-    const a = parseFloat(document.getElementById('sideA').value);
-    const b = parseFloat(document.getElementById('sideB').value);
-    const c = parseFloat(document.getElementById('sideC').value);
-    
-    const res = CalculatorLogic.calculateTriangle(a, b, c, 'sss');
-    if (!res) {
-        alert("Invalid triangle sides.");
-        return;
-    }
-    document.getElementById('resArea').innerText = res.area.toFixed(4);
-    document.getElementById('resPeri').innerText = res.perimeter.toFixed(4);
-    document.getElementById('resAngleA').innerText = res.angles[0].toFixed(2);
-    document.getElementById('resAngleB').innerText = res.angles[1].toFixed(2);
-    document.getElementById('resAngleC').innerText = res.angles[2].toFixed(2);
-    document.getElementById('triResult').style.display = 'block';
-}
-</script>
+...
 <script src="search.js"></script>
 </body>
 </html>
+

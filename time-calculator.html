@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Time Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html" style="color:black; font-weight:800;">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="other-calculators.html">Other</a> / Time Calculator</div>
+        <h1>Time Calculator</h1>
+        <p>Add or subtract time (hours, minutes, seconds).</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Time 1</td>
+                    <td>
+                        <input type="number" id="tH1" value="0" style="width:60px"> hr 
+                        <input type="number" id="tM1" value="0" style="width:60px"> min 
+                        <input type="number" id="tS1" value="0" style="width:60px"> sec
+                    </td>
+                </tr>
+                <tr>
+                    <td>Operation</td>
+                    <td>
+                        <select id="tOp">
+                            <option value="+">+</option>
+                            <option value="-">-</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Time 2</td>
+                    <td>
+                        <input type="number" id="tH2" value="0" style="width:60px"> hr 
+                        <input type="number" id="tM2" value="0" style="width:60px"> min 
+                        <input type="number" id="tS2" value="0" style="width:60px"> sec
+                    </td>
+                </tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateTime()">Calculate</button></td></tr>
+            </table>
+
+            <div id="timeResult" class="result-box" style="display:none;">
+                <h3>Result:</h3>
+                <p id="resTime" style="font-size:1.2rem; font-weight:bold; color:green;"></p>
+                <p>Total: <strong id="resTotalSeconds"></strong></p>
+            </div>
+        </div>
+
+        <br><br>
+        <h2>About Time Calculator</h2>
+        <p>The Time Calculator can add or subtract time values in terms of hours, minutes, and seconds. It is useful for tracking time spent on tasks, calculating durations, or simple time arithmetic.</p>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Other Tools</div>
+        <a href="age-calculator.html" class="sidelink">Age Calculator</a>
+        <a href="date-calculator.html" class="sidelink">Date Calculator</a>
+        <a href="time-calculator.html" class="sidelink" style="font-weight:bold;">Time Calculator</a>
+        <a href="random-number-generator.html" class="sidelink">Random Number Generator</a>
+    </div>
+</div>
+
+<div id="footer">
+    <p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

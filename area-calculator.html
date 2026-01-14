@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Area Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html" style="color:black; font-weight:800;">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="math-calculators.html">Math</a> / Area Calculator</div>
+        <h1>Area Calculator</h1>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Shape</td>
+                    <td>
+                        <select id="shapeSelect" onchange="updateInputs()">
+                            <option value="rectangle">Rectangle</option>
+                            <option value="circle">Circle</option>
+                            <option value="triangle">Triangle</option>
+                            <option value="trapezoid">Trapezoid</option>
+                            <option value="ellipse">Ellipse</option>
+                            <option value="sector">Sector</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="row1">
+                    <td id="label1">Length</td>
+                    <td><input type="number" id="p1" value="10"></td>
+                </tr>
+                <tr id="row2">
+                    <td id="label2">Width</td>
+                    <td><input type="number" id="p2" value="5"></td>
+                </tr>
+                <tr id="row3" style="display:none;">
+                    <td id="label3">Height</td>
+                    <td><input type="number" id="p3" value="0"></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button class="calc-btn" onclick="calculateArea()">Calculate</button></td>
+                </tr>
+            </table>
+
+            <div id="resultBox" class="result-box" style="display:none; margin-top:20px;">
+                <p><strong>Area:</strong> <span id="resArea"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function updateInputs() {
+    const shape = document.getElementById('shapeSelect').value;
+    const row1 = document.getElementById('row1');
+    const row2 = document.getElementById('row2');
+    const row3 = document.getElementById('row3');
+    const label1 = document.getElementById('label1');
+    const label2 = document.getElementById('label2');
+    const label3 = document.getElementById('label3');
+
+    row1.style.display = 'table-row';
+    row2.style.display = 'table-row';
+    row3.style.display = 'none';
+
+    if (shape === 'rectangle') {
+        label1.innerText = 'Length';
+        label2.innerText = 'Width';
+    } else if (shape === 'circle') {
+        label1.innerText = 'Radius';
+        row2.style.display = 'none';
+    } else if (shape === 'triangle') {
+        label1.innerText = 'Base';
+        label2.innerText = 'Height';
+    } else if (shape === 'trapezoid') {
+        label1.innerText = 'Base a';
+        label2.innerText = 'Base b';
+        label3.innerText = 'Height';
+        row3.style.display = 'table-row';
+    } else if (shape === 'ellipse') {
+        label1.innerText = 'Semi-major Axis (a)';
+        label2.innerText = 'Semi-minor Axis (b)';
+    } else if (shape === 'sector') {
+        label1.innerText = 'Radius';
+        label2.innerText = 'Angle (degrees)';
+    }
+}
+
+updateInputs();
+</script>
+<script src="search.js"></script>
+</body>
+</html>

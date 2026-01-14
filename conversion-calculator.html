@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversion Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html" style="color:black; font-weight:800;">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="other-calculators.html">Other</a> / Conversion Calculator</div>
+        <h1>Conversion Calculator</h1>
+        <p>Convert between various units of measurement.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Conversion Type</td>
+                    <td>
+                        <select id="convType" onchange="updateUnits()">
+                            <option value="length">Length</option>
+                            <option value="weight">Weight</option>
+                            <option value="temperature">Temperature</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>From</td>
+                    <td>
+                        <input type="number" id="convVal" value="1" style="width:100px">
+                        <select id="convFrom"></select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>To</td>
+                    <td>
+                        <select id="convTo"></select>
+                    </td>
+                </tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateConversion()">Convert</button></td></tr>
+            </table>
+
+            <div id="convResult" class="result-box" style="display:none; text-align:center;">
+                <h3>Result:</h3>
+                <p id="resConv" style="font-size:1.5rem; font-weight:bold; color:green;"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    const units = {
+        length: ['meter', 'kilometer', 'centimeter', 'millimeter', 'mile', 'yard', 'foot', 'inch'],
+        weight: ['kilogram', 'gram', 'milligram', 'pound', 'ounce'],
+        temperature: ['celsius', 'fahrenheit', 'kelvin']
+    };
+
+    function updateUnits() {
+        const type = document.getElementById('convType').value;
+        const fromSel = document.getElementById('convFrom');
+        const toSel = document.getElementById('convTo');
+        
+        fromSel.innerHTML = '';
+        toSel.innerHTML = '';
+        
+        units[type].forEach(u => {
+            const opt1 = document.createElement('option');
+            opt1.value = u;
+            opt1.textContent = u.charAt(0).toUpperCase() + u.slice(1);
+            fromSel.appendChild(opt1);
+            
+            const opt2 = document.createElement('option');
+            opt2.value = u;
+            opt2.textContent = u.charAt(0).toUpperCase() + u.slice(1);
+            toSel.appendChild(opt2);
+        });
+        
+        // Set default "To" unit
+        if (toSel.options.length > 1) toSel.selectedIndex = 1;
+    }
+
+    window.onload = updateUnits;
+    </script>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Other Tools</div>
+        <a href="age-calculator.html" class="sidelink">Age Calculator</a>
+        <a href="conversion-calculator.html" class="sidelink" style="font-weight:bold;">Conversion Calculator</a>
+        <a href="random-number-generator.html" class="sidelink">Random Number Generator</a>
+    </div>
+</div>
+
+<div id="footer">
+    <p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

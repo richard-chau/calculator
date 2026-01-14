@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>APR Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / APR Calculator</div>
+        <h1>APR Calculator</h1>
+        
+        <p>Calculate the Annual Percentage Rate (APR) for a loan including upfront fees.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Loan Amount</td><td><input type="number" id="aprAmount" value="300000"> $</td></tr>
+                <tr><td>Interest Rate</td><td><input type="number" id="aprRate" value="6.5" step="0.01"> %</td></tr>
+                <tr><td>Loan Term</td><td><input type="number" id="aprTerm" value="30"> yrs</td></tr>
+                <tr><td>Upfront Fees</td><td><input type="number" id="aprFees" value="5000"> $</td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateAPR()">Calculate</button></td></tr>
+            </table>
+
+            <div id="aprResultBox" class="result-box" style="display:none; margin-top:20px;">
+                <h3>Your Results:</h3>
+                <p>Monthly Payment: <span id="resAprMonthly" style="font-weight:bold;"></span></p>
+                <p>APR: <span id="resAprResult" style="font-weight:bold; font-size:1.5em; color:green;"></span></p>
+            </div>
+        </div>
+
+        <div style="margin-top:40px;">
+            <h2>What is APR?</h2>
+            <p>The Annual Percentage Rate (APR) reflects the true cost of borrowing by including both the interest rate and any upfront fees or other costs associated with the loan. It is usually higher than the stated interest rate.</p>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Related Calculators</div>
+        <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+        <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+        <a href="apr-calculator.html" class="sidelink" style="font-weight:bold; color:black;">APR Calculator</a>
+    </div>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

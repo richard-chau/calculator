@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Savings Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Savings Calculator</div>
+        <h1>Savings Calculator</h1>
+        <p>Calculate how much you can save over time with interest and regular contributions.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Initial Amount</td><td><input type="number" id="sPrincipal" value="1000"> $</td></tr>
+                <tr><td>Years</td><td><input type="number" id="sTerm" value="10"></td></tr>
+                <tr><td>Interest Rate</td><td><input type="number" id="sRate" value="5"> %</td></tr>
+                <tr><td>Monthly Contribution</td><td><input type="number" id="sContrib" value="100"> $</td></tr>
+                <tr><td>Tax Rate (optional)</td><td><input type="number" id="sTax" value="0"> %</td></tr>
+                <tr><td>Inflation Rate (optional)</td><td><input type="number" id="sInflation" value="0"> %</td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateSavings()">Calculate</button></td></tr>
+            </table>
+
+            <div id="sResult" class="result-box" style="display:none;">
+                <h3>Total Savings: <span id="resSTotal"></span></h3>
+                <p>Total Principal: <span id="resSPrincipal"></span></p>
+                <p>Total Interest: <span id="resSInterest"></span></p>
+                <p>Purchasing Power (Real Value): <span id="resSReal"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Financial Tools</div>
+        <a href="savings-calculator.html" class="sidelink" style="font-weight:bold;">Savings Calculator</a>
+        <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+        <a href="compound-interest-calculator.html" class="sidelink">Compound Interest Calculator</a>
+        <a href="investment-calculator.html" class="sidelink">Investment Calculator</a>
+    </div>
+</div>
+
+<div id="footer">
+    <p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

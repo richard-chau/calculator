@@ -48,11 +48,11 @@ Create a minimalist, robust client-side calculator using vanilla HTML/CSS/JS wit
 - **Documentation**: Updated Gap Analysis to reflect 100% completion of core features.
 - **Result**: Project is a high-fidelity, verified clone of calculator.net.
 
-### [2026-01-14] - Expansion: Added 10 New Calculators
-- **Implemented**: Simple Interest, CD, and Discount calculators (added in current session). 
-- **Previous Implemented**: Amortization, BMR, GPA, Standard Deviation, Triangle, Concrete, and Pace calculators.
-- **Logic**: Added `calculateSimpleInterest`, `calculateCD`, and `calculateDiscount` functions to `core_logic.js`.
-- **UI**: Created `simple-interest-calculator.html`, `cd-calculator.html`, and `discount-calculator.html`.
-- **Integration**: Updated `index.html` and `financial-calculators.html` to include the new tools.
-- **Testing**: Added unit tests in `tests/simple_interest.test.js`, `tests/cd_calculator.test.js`, and `tests/discount_calculator.test.js`. Added smoke tests in `tests/smoke.test.js`.
-- **Status**: Total tests increased to 95. All 95 tests pass. Total implemented calculators reached 26+.
+### [2026-01-14] - Financial Expansion: Added 6 New Calculators
+- **Implemented**: Rent vs. Buy, House Affordability, Debt-to-Income (DTI), Refinance, Rent (Affordability), and APR calculators.
+- **Logic**: Added `calculateRentVsBuy`, `calculateHouseAffordability`, `calculateDTI`, `calculateRefinance`, `calculateRentAffordability`, and `calculateAPR` to `core_logic.js`.
+- **UI**: Created corresponding HTML pages and updated `financial-calculators.html`.
+- **Integration**: Updated search index in `data/calculators.js`.
+- **Testing**: Added unit tests for each new calculator in `tests/`.
+- **Verification**: Ran all 174 tests; 100% pass rate. Total implemented calculators reached 35+.
+

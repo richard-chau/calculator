@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Finance Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Finance Calculator</div>
+        <h1>Finance Calculator</h1>
+        <p>A comprehensive financial calculator for TVM (Time Value of Money) calculations.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Solve For</td>
+                    <td>
+                        <select id="tvmSolveFor">
+                            <option value="fv" selected>Future Value (FV)</option>
+                            <option value="pv">Present Value (PV)</option>
+                            <option value="pmt">Payment (PMT)</option>
+                            <option value="n">Periods (N)</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr><td>Periods (N)</td><td><input type="number" id="tvmN" value="120"></td></tr>
+                <tr><td>Interest Rate (I/Y)</td><td><input type="number" id="tvmI" value="5"> %</td></tr>
+                <tr><td>Present Value (PV)</td><td><input type="number" id="tvmPV" value="-10000"></td></tr>
+                <tr><td>Payment (PMT)</td><td><input type="number" id="tvmPMT" value="-100"></td></tr>
+                <tr><td>Future Value (FV)</td><td><input type="number" id="tvmFV" value="0"></td></tr>
+                <tr>
+                    <td>Mode</td>
+                    <td>
+                        <select id="tvmType">
+                            <option value="0" selected>End of Period</option>
+                            <option value="1">Beginning of Period</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateTVM()">Calculate</button></td></tr>
+            </table>
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">Note: PV, PMT, and FV should have opposite signs if they represent cash inflows vs outflows.</p>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Financial Tools</div>
+        <a href="finance-calculator.html" class="sidelink" style="font-weight:bold;">Finance Calculator</a>
+        <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+        <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+    </div>
+</div>
+
+<div id="footer">
+    <p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

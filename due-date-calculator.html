@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Due Date Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html" style="color:black; font-weight:800;">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="fitness-and-health-calculator.html">Fitness</a> / Due Date Calculator</div>
+        <h1>Due Date Calculator</h1>
+        <p>Calculate your estimated due date.</p>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Calculate Based On:</td>
+                    <td>
+                        <select id="calcType" onchange="toggleInput()">
+                            <option value="lmp">Last Menstrual Period</option>
+                            <option value="conception">Conception Date</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="inputRow">
+                    <td id="inputLabel">Last Menstrual Period:</td>
+                    <td><input type="date" id="inputDate"></td>
+                </tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="runDueDateCalc()">Calculate</button></td></tr>
+            </table>
+
+            <div id="resultBox" class="result-box" style="display:none;">
+                <h3>Estimated Due Date: <span id="resDue" style="color:green"></span></h3>
+                <p>Conception Date: <span id="resConception"></span></p>
+                <p>Current Progress: <span id="resProgress"></span></p>
+                <p>Trimester: <span id="resTrimester"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const d = new Date();
+d.setDate(d.getDate() - 28);
+document.getElementById('inputDate').value = d.toISOString().split('T')[0];
+
+function toggleInput() {
+    const type = document.getElementById('calcType').value;
+    document.getElementById('inputLabel').innerText = type === 'lmp' ? 'Last Menstrual Period:' : 'Conception Date:';
+}
+</script>
+<script src="search.js"></script>
+</body>
+</html>

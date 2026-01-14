@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rent vs. Buy Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Rent vs. Buy Calculator</div>
+        <h1>Rent vs. Buy Calculator</h1>
+        
+        <p>Determine whether it is more financially advantageous to rent or buy a home based on your specific situation.</p>
+
+        <div class="form-wrapper" style="display:block; min-width:auto;">
+            <div style="display:flex; gap:40px; flex-wrap:wrap;">
+                <!-- Inputs -->
+                <div style="flex:1; min-width:300px;">
+                    <table class="form-table" style="width:100%; box-shadow:none;">
+                        <tr style="background:#eee;"><td colspan="2" style="text-align:center; font-weight:bold;">General</td></tr>
+                        <tr><td>Years to Stay</td><td><input type="number" id="stayYears" value="7"></td></tr>
+                        
+                        <tr style="background:#eee;"><td colspan="2" style="text-align:center; font-weight:bold;">Buying Info</td></tr>
+                        <tr><td>Home Price</td><td><input type="number" id="homePrice" value="400000"> $</td></tr>
+                        <tr><td>Down Payment</td><td><input type="number" id="downPayment" value="80000"> $</td></tr>
+                        <tr><td>Interest Rate</td><td><input type="number" id="interestRate" value="3.5" step="0.01"> %</td></tr>
+                        <tr><td>Loan Term</td><td><input type="number" id="loanTerm" value="30"> yrs</td></tr>
+                        <tr><td>Property Tax Rate</td><td><input type="number" id="propertyTaxRate" value="1.2" step="0.01"> %</td></tr>
+                        <tr><td>Annual Maintenance</td><td><input type="number" id="maintenanceRate" value="1.0" step="0.1"> %</td></tr>
+                        <tr><td>Annual Insurance</td><td><input type="number" id="homeInsurance" value="1200"> $</td></tr>
+                        <tr><td>Annual Appreciation</td><td><input type="number" id="appreciationRate" value="3.0" step="0.1"> %</td></tr>
+                        <tr><td>Buying Closing Costs</td><td><input type="number" id="buyingClosingCosts" value="2.0" step="0.1"> %</td></tr>
+                        <tr><td>Selling Closing Costs</td><td><input type="number" id="sellingClosingCosts" value="6.0" step="0.1"> %</td></tr>
+
+                        <tr style="background:#eee;"><td colspan="2" style="text-align:center; font-weight:bold;">Renting Info</td></tr>
+                        <tr><td>Monthly Rent</td><td><input type="number" id="monthlyRent" value="2000"> $</td></tr>
+                        <tr><td>Monthly Rent Insurance</td><td><input type="number" id="rentInsurance" value="15"> $</td></tr>
+                        <tr><td>Annual Rent Inflation</td><td><input type="number" id="rentInflationRate" value="2.0" step="0.1"> %</td></tr>
+                        <tr><td>Investment Return</td><td><input type="number" id="investmentReturnRate" value="5.0" step="0.1"> %</td></tr>
+
+                        <tr><td></td><td><button class="calc-btn" onclick="calculateRentVsBuy()">Calculate</button></td></tr>
+                    </table>
+                </div>
+
+                <!-- Visualization Area -->
+                <div style="flex:1; min-width:250px;">
+                    <div id="rbChartContainer"></div>
+                </div>
+            </div>
+
+            <!-- Results Summary Box -->
+            <div id="rbResult" class="result-box" style="display:none; margin-top:20px;">
+                <h3>It is better to <span id="resBetter"></span>!</h3>
+                <p>Buy Net Cost: <span id="resBuyNetCost"></span></p>
+                <p>Rent Net Cost: <span id="resRentNetCost"></span></p>
+                <p>Difference: <span id="resDifference"></span></p>
+            </div>
+        </div>
+
+        <div style="margin-top:40px;">
+            <h2>Understanding Rent vs. Buy</h2>
+            <p>The decision to buy or rent a home is one of the biggest financial choices most people make. This calculator compares the total cost of each option over a specified period.</p>
+            <h3>Factors to Consider</h3>
+            <ul>
+                <li><strong>Duration:</strong> The longer you stay in a home, the more sense it makes to buy.</li>
+                <li><strong>Appreciation:</strong> If home values rise quickly, buying is more attractive.</li>
+                <li><strong>Investment Return:</strong> Renting allows you to invest your down payment elsewhere.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Related Calculators</div>
+        <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+        <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+        <a href="rent-vs-buy-calculator.html" class="sidelink" style="font-weight:bold; color:black;">Rent vs. Buy Calculator</a>
+    </div>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

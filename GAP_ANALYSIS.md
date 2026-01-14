@@ -22,3 +22,21 @@ Current clone provides core mathematical logic, basic UI structure, and advanced
 ## 5. Content Density & SEO Context
 - **Status:** IN PROGRESS (Improved)
 - **Implementation:** Added structured FAQ sections and professional literature to Mortgage Calculator and Loan Calculator. Ongoing effort for other pages.
+
+## 6. Recently Implemented Calculators
+- **Status:** COMPLETED
+- **Calculators Added:**
+    - **Rent vs. Buy Calculator:** Comprehensive comparison between renting and home ownership.
+    - **House Affordability Calculator:** Estimate maximum home price based on income and debt.
+    - **Debt-to-Income (DTI) Ratio Calculator:** Calculate front-end and back-end DTI ratios.
+    - **Refinance Calculator:** Compare current vs. new mortgage terms and calculate break-even point.
+    - **Rent Calculator:** Estimate affordable monthly rent based on income.
+    - **APR Calculator:** Calculate the true Annual Percentage Rate including fees.
+    - **Time Calculator:** Duration arithmetic (h/m/s).
+    - **Hours Calculator:** Work hours/timesheet duration.
+    - **Subnet Calculator:** IP network arithmetic.
+    - **Password Generator:** Secure random string generation.
+    - **Conversion Calculator:** Length, Weight, and Temperature conversion.
+    - **Compound Interest Calculator:** Advanced compounding with contributions.
+    - **Finance Calculator (TVM):** Time Value of Money (N, I/Y, PV, PMT, FV) solver.
+- **Verification:** Unit tests and smoke tests added for all new calculators.

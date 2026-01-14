@@ -1,9 +1,11 @@
 const calculators = [
     { name: "Scientific Calculator", url: "scientific-calculator.html", keywords: ["math", "trig", "sin", "cos", "log"] },
     { name: "Mortgage Calculator", url: "mortgage-calculator.html", keywords: ["loan", "home", "interest", "finance"] },
+    { name: "Finance Calculator", url: "finance-calculator.html", keywords: ["finance", "tvm", "pv", "fv", "pmt"] },
     { name: "Loan Calculator", url: "loan-calculator.html", keywords: ["finance", "interest", "credit"] },
     { name: "Auto Loan Calculator", url: "auto-loan-calculator.html", keywords: ["car", "vehicle", "finance"] },
     { name: "Interest Calculator", url: "interest-calculator.html", keywords: ["finance", "savings", "compound"] },
+    { name: "Compound Interest Calculator", url: "compound-interest-calculator.html", keywords: ["finance", "savings", "interest", "investment"] },
     { name: "Investment Calculator", url: "investment-calculator.html", keywords: ["finance", "savings", "investment", "future value"] },
     { name: "BMI Calculator", url: "bmi-calculator.html", keywords: ["health", "weight", "fitness"] },
     { name: "Calorie Calculator", url: "calorie-calculator.html", keywords: ["health", "diet", "nutrition"] },
@@ -14,7 +16,12 @@ const calculators = [
     { name: "Sales Tax Calculator", url: "sales-tax-calculator.html", keywords: ["finance", "tax", "shopping"] },
     { name: "Random Number Generator", url: "random-number-generator.html", keywords: ["math", "chance"] },
     { name: "Age Calculator", url: "age-calculator.html", keywords: ["other", "date", "birthday"] },
-    { name: "Date Calculator", url: "date-calculator.html", keywords: ["other", "days", "calendar"] }
+    { name: "Date Calculator", url: "date-calculator.html", keywords: ["other", "days", "calendar"] },
+    { name: "Time Calculator", url: "time-calculator.html", keywords: ["other", "hours", "minutes", "seconds", "duration"] },
+    { name: "Hours Calculator", url: "hours-calculator.html", keywords: ["other", "work", "time", "duration", "timesheet"] },
+    { name: "Subnet Calculator", url: "subnet-calculator.html", keywords: ["other", "network", "ip", "it", "admin"] },
+    { name: "Password Generator", url: "password-generator.html", keywords: ["other", "security", "pass", "random"] },
+    { name: "Conversion Calculator", url: "conversion-calculator.html", keywords: ["other", "unit", "measure", "metric", "imperial"] }
 ];
 
 function performSearch() {

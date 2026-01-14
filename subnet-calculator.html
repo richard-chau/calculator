@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Subnet Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html" style="color:black; font-weight:800;">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="other-calculators.html">Other</a> / Subnet Calculator</div>
+        <h1>Subnet Calculator</h1>
+        <p>Calculate network details like broadcast address, range of usable IPs, and subnet mask.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>IP Address</td>
+                    <td><input type="text" id="sIP" value="192.168.1.1"></td>
+                </tr>
+                <tr>
+                    <td>Subnet Mask (CIDR)</td>
+                    <td><input type="number" id="sMask" value="24" min="0" max="32"></td>
+                </tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateSubnet()">Calculate</button></td></tr>
+            </table>
+
+            <div id="subnetResult" class="result-box" style="display:none;">
+                <h3>Subnet Details:</h3>
+                <table class="form-table" style="box-shadow:none;">
+                    <tr><td>Network Address:</td><td><strong id="resNet"></strong></td></tr>
+                    <tr><td>Broadcast Address:</td><td><strong id="resBroad"></strong></td></tr>
+                    <tr><td>First Usable IP:</td><td><strong id="resFirst"></strong></td></tr>
+                    <tr><td>Last Usable IP:</td><td><strong id="resLast"></strong></td></tr>
+                    <tr><td>Usable Hosts:</td><td><strong id="resHosts"></strong></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Other Tools</div>
+        <a href="age-calculator.html" class="sidelink">Age Calculator</a>
+        <a href="date-calculator.html" class="sidelink">Date Calculator</a>
+        <a href="subnet-calculator.html" class="sidelink" style="font-weight:bold;">Subnet Calculator</a>
+    </div>
+</div>
+
+<div id="footer">
+    <p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

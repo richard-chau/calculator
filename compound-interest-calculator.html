@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Compound Interest Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Compound Interest Calculator</div>
+        <h1>Compound Interest Calculator</h1>
+        <p>Calculate the future value of your savings with compound interest.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Initial Investment</td><td><input type="number" id="ciPrincipal" value="10000"> $</td></tr>
+                <tr><td>Years</td><td><input type="number" id="ciTerm" value="10"></td></tr>
+                <tr><td>Interest Rate</td><td><input type="number" id="ciRate" value="5"> %</td></tr>
+                <tr><td>Monthly Contribution</td><td><input type="number" id="ciContrib" value="100"> $</td></tr>
+                <tr style="display:none;"><td>Contrib. Frequency</td><td>
+                    <select id="ciContribFreq">
+                        <option value="12" selected>Monthly</option>
+                        <option value="1">Annually</option>
+                    </select>
+                </td></tr>
+                <tr><td>Compounding</td><td>
+                    <select id="ciInterestFreq">
+                        <option value="12" selected>Monthly</option>
+                        <option value="1">Annually</option>
+                        <option value="4">Quarterly</option>
+                        <option value="365">Daily</option>
+                    </select>
+                </td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateCompoundInterest()">Calculate</button></td></tr>
+            </table>
+
+            <div id="ciResult" class="result-box" style="display:none;">
+                <h3>End Balance: <span id="resCITotal"></span></h3>
+                <p>Total Principal: <span id="resCIPrincipal"></span></p>
+                <p>Total Interest: <span id="resCIInterest"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Financial Tools</div>
+        <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+        <a href="compound-interest-calculator.html" class="sidelink" style="font-weight:bold;">Compound Interest Calculator</a>
+        <a href="investment-calculator.html" class="sidelink">Investment Calculator</a>
+    </div>
+</div>
+
+<div id="footer">
+    <p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

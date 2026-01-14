@@ -264,4 +264,203 @@ describe('System Smoke Tests - All Pages', () => {
         expect(document.getElementById('peResult').style.display).toBe('block');
         expect(document.getElementById('resPE').innerText).toBe('10.00%');
     });
-});
+
+    test('Area UI', () => {
+        loadHTML('area-calculator.html');
+        document.getElementById('shapeSelect').value = 'rectangle';
+        document.getElementById('p1').value = '10';
+        document.getElementById('p2').value = '5';
+        window.calculateArea();
+        expect(document.getElementById('resultBox').style.display).toBe('block');
+        expect(document.getElementById('resArea').innerText).toBe('50.0000');
+    });
+
+    test('Volume UI', () => {
+        loadHTML('volume-calculator.html');
+        document.getElementById('shapeSelect').value = 'cube';
+        document.getElementById('p1').value = '10';
+        window.calculateVolume();
+        expect(document.getElementById('resultBox').style.display).toBe('block');
+        expect(document.getElementById('resVolume').innerText).toBe('1000.0000');
+    });
+
+    test('Z-score UI', () => {
+        loadHTML('z-score-calculator.html');
+        document.getElementById('zValue').value = '110';
+        document.getElementById('zMean').value = '100';
+        document.getElementById('zStdDev').value = '15';
+        window.calculateZScore();
+        expect(document.getElementById('zResult').style.display).toBe('block');
+        expect(document.getElementById('resZScore').innerText).toBe('0.6667');
+    });
+
+    test('Time Calculator UI', () => {
+        loadHTML('time-calculator.html');
+        document.getElementById('tH1').value = '1';
+        document.getElementById('tM1').value = '30';
+        document.getElementById('tH2').value = '2';
+        document.getElementById('tM2').value = '45';
+        document.getElementById('tOp').value = '+';
+        window.calculateTime();
+        expect(document.getElementById('timeResult').style.display).toBe('block');
+        expect(document.getElementById('resTime').innerText).toMatch(/4 hours, 15 minutes/);
+    });
+
+    test('Hours Calculator UI', () => {
+        loadHTML('hours-calculator.html');
+        document.getElementById('hH1').value = '9';
+        document.getElementById('hM1').value = '0';
+        document.getElementById('hP1').value = 'am';
+        document.getElementById('hH2').value = '5';
+        document.getElementById('hM2').value = '0';
+        document.getElementById('hP2').value = 'pm';
+        window.calculateHours();
+        expect(document.getElementById('hoursResult').style.display).toBe('block');
+        expect(document.getElementById('resHours').innerText).toMatch(/8 hours/);
+    });
+
+    test('Subnet Calculator UI', () => {
+        loadHTML('subnet-calculator.html');
+        document.getElementById('sIP').value = '192.168.1.1';
+        document.getElementById('sMask').value = '24';
+        window.calculateSubnet();
+        expect(document.getElementById('subnetResult').style.display).toBe('block');
+        expect(document.getElementById('resNet').innerText).toBe('192.168.1.0');
+    });
+
+    test('Password Generator UI', () => {
+        loadHTML('password-generator.html');
+        document.getElementById('pgLength').value = '16';
+        window.generatePassword();
+        expect(document.getElementById('passwordResult').style.display).toBe('block');
+        expect(document.getElementById('resPassword').innerText.length).toBe(16);
+    });
+
+    test('Conversion Calculator UI', () => {
+        loadHTML('conversion-calculator.html');
+        document.getElementById('convType').value = 'length';
+        // Need to manually trigger updateUnits since window.onload doesn't fire in JSDOM easily this way
+        // But the script is in the HTML, so we might need to eval it or call it
+        // For simplicity, let's assume we can set the values if we mock the units
+        const fromSel = document.getElementById('convFrom');
+        const toSel = document.getElementById('convTo');
+        fromSel.innerHTML = '<option value="meter">Meter</option>';
+        toSel.innerHTML = '<option value="kilometer">Kilometer</option>';
+        
+        document.getElementById('convVal').value = '1000';
+        fromSel.value = 'meter';
+        toSel.value = 'kilometer';
+        
+        window.calculateConversion();
+        expect(document.getElementById('convResult').style.display).toBe('block');
+        expect(document.getElementById('resConv').innerText).toMatch(/1\.0000 kilometer/);
+    });
+
+    test('Compound Interest UI', () => {
+        loadHTML('compound-interest-calculator.html');
+        document.getElementById('ciPrincipal').value = '10000';
+        document.getElementById('ciTerm').value = '10';
+        document.getElementById('ciRate').value = '5';
+        document.getElementById('ciContrib').value = '0';
+        document.getElementById('ciContribFreq').value = '1';
+        document.getElementById('ciInterestFreq').value = '1';
+        window.calculateCompoundInterest();
+        expect(document.getElementById('ciResult').style.display).toBe('block');
+        expect(document.getElementById('resCITotal').innerText).toMatch(/\$16,288.95/);
+    });
+
+        test('Finance Calculator UI', () => {
+
+            loadHTML('finance-calculator.html');
+
+            document.getElementById('tvmN').value = '120';
+
+            document.getElementById('tvmI').value = '5';
+
+            document.getElementById('tvmPV').value = '-10000';
+
+            document.getElementById('tvmPMT').value = '-100';
+
+            document.getElementById('tvmFV').value = '0';
+
+            document.getElementById('tvmSolveFor').value = 'fv';
+
+            window.calculateTVM();
+
+            expect(document.getElementById('tvmFV').value).toBe('31998.32');
+
+        });
+
+    
+
+        test('Pregnancy UI', () => {
+
+            loadHTML('pregnancy-calculator.html');
+
+            document.getElementById('lmpDate').value = '2025-01-01';
+
+            window.runPregnancyCalc();
+
+            expect(document.getElementById('pregResult').style.display).toBe('block');
+
+            expect(document.getElementById('resDue').innerText).toMatch(/2025/);
+
+        });
+
+    
+
+            test('Pregnancy Conception UI', () => {
+
+    
+
+                loadHTML('pregnancy-conception-calculator.html');
+
+    
+
+                document.getElementById('calcType').value = 'due';
+
+    
+
+                document.getElementById('inputDate').value = '2025-10-08';
+
+    
+
+                window.runConceptionCalc();
+
+    
+
+                expect(document.getElementById('resultBox').style.display).toBe('block');
+
+    
+
+                expect(document.getElementById('resDate').innerText).toMatch(/Jan 15 2025/);
+
+    
+
+            });
+
+    
+
+        
+
+    
+
+        test('Due Date UI', () => {
+
+            loadHTML('due-date-calculator.html');
+
+            document.getElementById('calcType').value = 'lmp';
+
+            document.getElementById('inputDate').value = '2025-01-01';
+
+            window.runDueDateCalc();
+
+            expect(document.getElementById('resultBox').style.display).toBe('block');
+
+            expect(document.getElementById('resDue').innerText).toMatch(/Oct 08 2025/);
+
+        });
+
+    });
+
+    

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Debt-to-Income (DTI) Ratio Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / DTI Calculator</div>
+        <h1>Debt-to-Income Ratio Calculator</h1>
+        
+        <p>Calculate your debt-to-income ratio (DTI), an important metric used by lenders to determine your creditworthiness.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Annual Gross Income</td><td><input type="number" id="dtiIncome" value="100000"> $</td></tr>
+                <tr><td>Monthly Mortgage/Rent</td><td><input type="number" id="dtiHousing" value="2000"> $</td></tr>
+                <tr><td>Monthly Car Loan</td><td><input type="number" id="dtiCar" value="400"> $</td></tr>
+                <tr><td>Monthly Student Loan</td><td><input type="number" id="dtiStudent" value="200"> $</td></tr>
+                <tr><td>Monthly Credit Card</td><td><input type="number" id="dtiCredit" value="100"> $</td></tr>
+                <tr><td>Other Monthly Debts</td><td><input type="number" id="dtiOther" value="0"> $</td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateDTI()">Calculate</button></td></tr>
+            </table>
+
+            <div id="dtiResult" class="result-box" style="display:none; margin-top:20px;">
+                <h3>Your DTI Results:</h3>
+                <p>Front-End DTI: <span id="resFrontDTI" style="font-weight:bold;"></span></p>
+                <p>Back-End DTI: <span id="resBackDTI" style="font-weight:bold; font-size:1.2em;"></span></p>
+                <p>Status: <span id="resDTIStatus" style="font-weight:bold;"></span></p>
+            </div>
+        </div>
+
+        <div style="margin-top:40px;">
+            <h2>What is Debt-to-Income Ratio?</h2>
+            <p>Your debt-to-income ratio (DTI) is the percentage of your gross monthly income that goes to paying your monthly debt payments. Lenders use it to measure your ability to manage monthly payments and repay debts.</p>
+            <h3>Front-End vs. Back-End DTI</h3>
+            <ul>
+                <li><strong>Front-End Ratio:</strong> Also known as the housing ratio, it shows what percentage of your income goes toward housing costs (rent or mortgage).</li>
+                <li><strong>Back-End Ratio:</strong> Shows what portion of your income goes toward ALL recurring monthly debt payments.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Related Calculators</div>
+        <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+        <a href="house-affordability-calculator.html" class="sidelink">House Affordability Calculator</a>
+        <a href="debt-to-income-ratio-calculator.html" class="sidelink" style="font-weight:bold; color:black;">DTI Calculator</a>
+    </div>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

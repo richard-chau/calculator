@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VAT Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / VAT Calculator</div>
+        <h1>VAT Calculator</h1>
+        <p>Calculate Value Added Tax (VAT) for any amount and rate.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Amount</td><td><input type="number" id="vAmount" value="100"> $</td></tr>
+                <tr><td>VAT Rate</td><td><input type="number" id="vRate" value="20"> %</td></tr>
+                <tr><td>Type</td><td>
+                    <input type="radio" name="vType" value="add" checked> Add VAT
+                    <input type="radio" name="vType" value="remove"> Remove VAT
+                </td></tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateVAT()">Calculate</button></td></tr>
+            </table>
+
+            <div id="vatResult" class="result-box" style="display:none;">
+                <p>Net Amount: <span id="resVNet"></span></p>
+                <p>VAT Amount: <span id="resVVAT"></span></p>
+                <h3>Gross Amount: <span id="resVGross"></span></h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

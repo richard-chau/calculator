@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rent Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="ui_components.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox"><input type="text" placeholder="Search..."></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Rent Calculator</div>
+        <h1>Rent Calculator</h1>
+        
+        <p>Determine how much you can afford to spend on rent based on your income.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Annual Gross Income</td><td><input type="number" id="raIncome" value="60000"> $</td></tr>
+                <tr><td>Percentage for Rent</td><td><input type="number" id="raPercent" value="30"> %</td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateRentAffordability()">Calculate</button></td></tr>
+            </table>
+
+            <div id="raResult" class="result-box" style="display:none; margin-top:20px;">
+                <h3>Recommended Rent:</h3>
+                <h2 style="color:green;"><span id="resAffordableRent"></span> / month</h2>
+                <p>Annual Total: <span id="resAnnualRent"></span></p>
+            </div>
+        </div>
+
+        <div style="margin-top:40px;">
+            <h2>How much should you spend on rent?</h2>
+            <p>A common rule of thumb is to spend no more than 30% of your gross monthly income on rent. This leaves enough room for other expenses like utilities, food, and savings.</p>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Related Calculators</div>
+        <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+        <a href="rent-vs-buy-calculator.html" class="sidelink">Rent vs. Buy Calculator</a>
+        <a href="rent-calculator.html" class="sidelink" style="font-weight:bold; color:black;">Rent Calculator</a>
+    </div>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

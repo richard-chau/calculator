@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hours Calculator - Calculator.net Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html" style="color:black; font-weight:800;">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="other-calculators.html">Other</a> / Hours Calculator</div>
+        <h1>Hours Calculator</h1>
+        <p>Calculate the number of hours and minutes between two times.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Start Time</td>
+                    <td>
+                        <input type="number" id="hH1" value="9" style="width:60px" min="1" max="12">:
+                        <input type="number" id="hM1" value="0" style="width:60px" min="0" max="59">
+                        <select id="hP1">
+                            <option value="am">AM</option>
+                            <option value="pm">PM</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>End Time</td>
+                    <td>
+                        <input type="number" id="hH2" value="5" style="width:60px" min="1" max="12">:
+                        <input type="number" id="hM2" value="0" style="width:60px" min="0" max="59">
+                        <select id="hP2">
+                            <option value="am">AM</option>
+                            <option value="pm" selected>PM</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr><td colspan="2" align="center"><button class="calc-btn" onclick="calculateHours()">Calculate</button></td></tr>
+            </table>
+
+            <div id="hoursResult" class="result-box" style="display:none;">
+                <h3>Duration:</h3>
+                <p id="resHours" style="font-size:1.2rem; font-weight:bold; color:green;"></p>
+                <p>Total Decimal Hours: <strong id="resTotalHours"></strong></p>
+            </div>
+        </div>
+
+        <br><br>
+        <h2>How to use the Hours Calculator?</h2>
+        <p>This calculator is commonly used to find the number of hours worked in a day. For example, if you start at 8:30 AM and end at 4:45 PM, you can enter these times to get the total duration of 8 hours and 15 minutes.</p>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box-header">Other Tools</div>
+        <a href="age-calculator.html" class="sidelink">Age Calculator</a>
+        <a href="date-calculator.html" class="sidelink">Date Calculator</a>
+        <a href="time-calculator.html" class="sidelink">Time Calculator</a>
+        <a href="hours-calculator.html" class="sidelink" style="font-weight:bold;">Hours Calculator</a>
+    </div>
+</div>
+
+<div id="footer">
+    <p>&copy; 2008 - 2026 Calculator.net Clone. All Rights Reserved.</p>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

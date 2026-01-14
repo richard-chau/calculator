@@ -5,6 +5,7 @@
     <title>Statistics Calculator - Calculator.net</title>
     <link rel="stylesheet" href="style.css">
     <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
 </head>
 <body>
 
@@ -44,26 +45,6 @@
     </div>
 </div>
 
-<script>
-function runStats() {
-    const input = document.getElementById('statInput').value;
-    const nums = input.split(/[\s,]+/).map(n => parseFloat(n)).filter(n => !isNaN(n));
-    if (nums.length === 0) {
-        alert("Please enter some numbers.");
-        return;
-    }
-    const res = CalculatorLogic.calculateStatistics(nums);
-    document.getElementById('resCount').innerText = res.count;
-    document.getElementById('resSum').innerText = res.sum;
-    document.getElementById('resMean').innerText = res.mean.toFixed(4);
-    document.getElementById('resMedian').innerText = res.median;
-    document.getElementById('resMode').innerText = Array.isArray(res.mode) ? res.mode.join(', ') : res.mode;
-    document.getElementById('resRange').innerText = res.range;
-    document.getElementById('resMin').innerText = res.min;
-    document.getElementById('resMax').innerText = res.max;
-    document.getElementById('statResult').style.display = 'block';
-}
-</script>
 <script src="search.js"></script>
 </body>
 </html>

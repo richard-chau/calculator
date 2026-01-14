@@ -5,54 +5,15 @@
     <title>Grade Calculator - Calculator.net Clone</title>
     <link rel="stylesheet" href="style.css">
     <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
 </head>
-<body>
-
-<div id="header">
-    <div id="logo"><a href="index.html">Calculator.net</a></div>
-    <div id="searchbox"><input type="text" placeholder="Search..."></div>
-</div>
-
-<div id="topmenu">
-    <a href="index.html">HOME</a>
-    <a href="financial-calculators.html">FINANCIAL</a>
-    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
-    <a href="math-calculators.html">MATH</a>
-    <a href="other-calculators.html" style="color:black; font-weight:800;">OTHER</a>
-</div>
-
-<div id="contentout">
-    <div id="mainleft">
-        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="other-calculators.html">Other</a> / Grade Calculator</div>
-        <h1>Grade Calculator</h1>
-        <p>Calculate your weighted average grade.</p>
-        
-        <div class="form-wrapper">
-            <table class="form-table" id="gradeTable">
-                <tr><th>Assignment</th><th>Score (%)</th><th>Weight (%)</th></tr>
-                <tr>
-                    <td><input type="text" value="Assignment 1"></td>
-                    <td><input type="number" class="g-score" value="90"></td>
-                    <td><input type="number" class="g-weight" value="50"></td>
-                </tr>
-                <tr>
-                    <td><input type="text" value="Exam 1"></td>
-                    <td><input type="number" class="g-score" value="80"></td>
-                    <td><input type="number" class="g-weight" value="50"></td>
-                </tr>
-            </table>
+...
             <button class="calc-btn" onclick="addGradeRow()" style="margin-top:10px; background:#666;">Add Row</button>
             <br><br>
-            <button class="calc-btn" onclick="runGradeCalc()">Calculate</button>
+            <button class="calc-btn" onclick="calculateGrade()">Calculate</button>
 
             <div id="gResult" class="result-box" style="display:none;">
-                <h3>Average Grade: <span id="resAvg" style="color:blue"></span></h3>
-                <p>Total Weight: <span id="resWeight"></span>%</p>
-            </div>
-        </div>
-    </div>
-</div>
-
+...
 <script>
 function addGradeRow() {
     const table = document.getElementById('gradeTable');
@@ -60,21 +21,6 @@ function addGradeRow() {
     row.innerHTML = '<td><input type="text" value="New Item"></td>' +
                     '<td><input type="number" class="g-score" value="0"></td>' +
                     '<td><input type="number" class="g-weight" value="0"></td>';
-}
-
-function runGradeCalc() {
-    const scores = document.getElementsByClassName('g-score');
-    const weights = document.getElementsByClassName('g-weight');
-    const grades = [];
-    for (let i = 0; i < scores.length; i++) {
-        grades.push({ score: scores[i].value, weight: weights[i].value });
-    }
-
-    const res = CalculatorLogic.calculateGrade(grades);
-
-    document.getElementById('gResult').style.display = 'block';
-    document.getElementById('resAvg').innerText = res.average.toFixed(2) + "%";
-    document.getElementById('resWeight').innerText = res.totalWeight.toFixed(0);
 }
 </script>
 <script src="search.js"></script>

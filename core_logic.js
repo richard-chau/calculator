@@ -199,20 +199,56 @@
         };
     };
 
-    CalculatorLogic.calculatePregnancy = function(lmpDateStr) {
-        const lmp = new Date(lmpDateStr);
-        if (isNaN(lmp.getTime())) return null;
+    CalculatorLogic.calculatePregnancy = function(dateStr, type = 'lmp') {
+        let lmp;
+        const inputDate = new Date(dateStr);
+        if (isNaN(inputDate.getTime())) return null;
+
+        if (type === 'lmp') {
+            lmp = inputDate;
+        } else if (type === 'conception') {
+            lmp = new Date(inputDate.getTime() - 14 * 24 * 60 * 60 * 1000);
+        } else if (type === 'due') {
+            lmp = new Date(inputDate.getTime() - 280 * 24 * 60 * 60 * 1000);
+        } else {
+            return null;
+        }
 
         const dueDate = new Date(lmp.getTime() + 280 * 24 * 60 * 60 * 1000);
+        const conceptionDate = new Date(lmp.getTime() + 14 * 24 * 60 * 60 * 1000);
         const today = new Date();
         const diff = today - lmp;
         const weeks = Math.floor(diff / (7 * 24 * 60 * 60 * 1000));
         const days = Math.floor((diff % (7 * 24 * 60 * 60 * 1000)) / (24 * 60 * 60 * 1000));
 
         return {
+            lmp,
             dueDate,
+            conceptionDate,
             currentProgress: { weeks, days },
             trimester: weeks < 13 ? 1 : weeks < 27 ? 2 : 3
+        };
+    };
+
+    CalculatorLogic.calculatePregnancyConception = function(dateStr, type = 'due') {
+        const inputDate = new Date(dateStr);
+        if (isNaN(inputDate.getTime())) return null;
+
+        let conceptionDate;
+        if (type === 'due') {
+            conceptionDate = new Date(inputDate.getTime() - 266 * 24 * 60 * 60 * 1000);
+        } else if (type === 'lmp') {
+            conceptionDate = new Date(inputDate.getTime() + 14 * 24 * 60 * 60 * 1000);
+        } else {
+            return null;
+        }
+
+        return {
+            conceptionDate,
+            conceptionRange: [
+                new Date(conceptionDate.getTime() - 3 * 24 * 60 * 60 * 1000),
+                new Date(conceptionDate.getTime() + 3 * 24 * 60 * 60 * 1000)
+            ]
         };
     };
 
@@ -394,6 +430,35 @@
     CalculatorLogic.calculatePercentError = function(experimental, theoretical) {
         const error = Math.abs((experimental - theoretical) / theoretical) * 100;
         return error;
+    };
+
+    CalculatorLogic.calculateArea = function(shape, p1, p2, p3) {
+        switch(shape) {
+            case 'rectangle': return p1 * p2;
+            case 'circle': return Math.PI * p1 * p1;
+            case 'triangle': return 0.5 * p1 * p2;
+            case 'trapezoid': return 0.5 * (p1 + p2) * p3;
+            case 'ellipse': return Math.PI * p1 * p2;
+            case 'sector': return 0.5 * p1 * p1 * (p2 * Math.PI / 180);
+            default: return null;
+        }
+    };
+
+    CalculatorLogic.calculateVolume = function(shape, p1, p2, p3) {
+        switch(shape) {
+            case 'cube': return Math.pow(p1, 3);
+            case 'rect_tank': return p1 * p2 * p3;
+            case 'cylinder': return Math.PI * Math.pow(p1, 2) * p2;
+            case 'sphere': return (4/3) * Math.PI * Math.pow(p1, 3);
+            case 'cone': return (1/3) * Math.PI * Math.pow(p1, 2) * p2;
+            case 'pyramid': return (1/3) * p1 * p2 * p3; // p1, p2 are base sides, p3 is height
+            default: return null;
+        }
+    };
+
+    CalculatorLogic.calculateZScore = function(value, mean, stdDev) {
+        if (stdDev === 0) return null;
+        return (value - mean) / stdDev;
     };
 
     // --- Health ---
@@ -611,6 +676,466 @@
             volumeYd3,
             bags80lb: Math.ceil(bags80lb),
             bags60lb: Math.ceil(bags60lb)
+        };
+    };
+
+    CalculatorLogic.calculateHours = function(h1, m1, p1, h2, m2, p2) {
+        let startH = (parseInt(h1) % 12) + (p1.toLowerCase() === 'pm' ? 12 : 0);
+        let endH = (parseInt(h2) % 12) + (p2.toLowerCase() === 'pm' ? 12 : 0);
+        
+        let startMins = startH * 60 + parseInt(m1);
+        let endMins = endH * 60 + parseInt(m2);
+        
+        let diff = endMins - startMins;
+        if (diff < 0) diff += 24 * 60; 
+        
+        return {
+            hours: Math.floor(diff / 60),
+            minutes: diff % 60,
+            totalHours: diff / 60
+        };
+    };
+
+    CalculatorLogic.calculateSubnet = function(ip, mask) {
+        const ipToLong = (ip) => ip.split('.').reduce((acc, octet) => (acc * 256) + parseInt(octet, 10), 0);
+        const longToIp = (long) => [
+            (long >>> 24) & 0xFF,
+            (long >>> 16) & 0xFF,
+            (long >>> 8) & 0xFF,
+            long & 0xFF
+        ].join('.');
+        
+        let maskLong;
+        if (mask.toString().includes('.')) {
+            maskLong = ipToLong(mask);
+        } else {
+            maskLong = (0xFFFFFFFF << (32 - parseInt(mask, 10))) >>> 0;
+        }
+        
+        const ipLong = ipToLong(ip);
+        const networkLong = (ipLong & maskLong) >>> 0;
+        const broadcastLong = (networkLong | (~maskLong)) >>> 0;
+        const numHosts = (broadcastLong - networkLong) > 1 ? (broadcastLong - networkLong - 1) : 0;
+        
+        return {
+            network: longToIp(networkLong),
+            broadcast: longToIp(broadcastLong),
+            mask: longToIp(maskLong),
+            firstHost: numHosts > 0 ? longToIp(networkLong + 1) : "N/A",
+            lastHost: numHosts > 0 ? longToIp(broadcastLong - 1) : "N/A",
+            numHosts: numHosts
+        };
+    };
+
+    CalculatorLogic.generatePassword = function(length, upper, lower, numbers, symbols) {
+        const uppers = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const lowers = "abcdefghijklmnopqrstuvwxyz";
+        const nums = "0123456789";
+        const syms = "!@#$%^&*()_+~`|}{[]:;?><,./-=";
+        
+        let charset = "";
+        if (upper) charset += uppers;
+        if (lower) charset += lowers;
+        if (numbers) charset += nums;
+        if (symbols) charset += syms;
+        
+        if (charset === "") return "";
+        
+        let retVal = "";
+        for (let i = 0; i < length; ++i) {
+            retVal += charset.charAt(Math.floor(Math.random() * charset.length));
+        }
+        return retVal;
+    };
+
+    CalculatorLogic.convertUnits = function(value, from, to, type) {
+        const conversions = {
+            length: {
+                meter: 1,
+                kilometer: 1000,
+                centimeter: 0.01,
+                millimeter: 0.001,
+                mile: 1609.344,
+                yard: 0.9144,
+                foot: 0.3048,
+                inch: 0.0254
+            },
+            weight: {
+                kilogram: 1,
+                gram: 0.001,
+                milligram: 0.000001,
+                pound: 0.453592,
+                ounce: 0.0283495
+            },
+            temperature: {
+                // Special case handled in function
+            }
+        };
+
+        if (type === 'temperature') {
+            let celsius;
+            if (from === 'celsius') celsius = value;
+            else if (from === 'fahrenheit') celsius = (value - 32) * 5/9;
+            else if (from === 'kelvin') celsius = value - 273.15;
+
+            if (to === 'celsius') return celsius;
+            else if (to === 'fahrenheit') return (celsius * 9/5) + 32;
+            else if (to === 'kelvin') return celsius + 273.15;
+            return null;
+        }
+        
+        if (!conversions[type] || !conversions[type][from] || !conversions[type][to]) return null;
+        const baseValue = value * conversions[type][from];
+        return baseValue / conversions[type][to];
+    };
+
+    CalculatorLogic.calculateSavings = function(p, t, rPct, c, taxPct = 0, inflationPct = 0) {
+        const months = t * 12;
+        const monthlyRate = (rPct / 100) / 12;
+        const taxFactor = taxPct / 100;
+        const monthlyInflation = (inflationPct / 100) / 12;
+
+        let balance = p;
+        let totalPrincipal = p;
+        
+        for (let i = 1; i <= months; i++) {
+            const interest = balance * monthlyRate;
+            const taxedInterest = interest * (1 - taxFactor);
+            balance += taxedInterest + c;
+            totalPrincipal += c;
+        }
+
+        const realValue = balance / Math.pow(1 + monthlyInflation, months);
+
+        return {
+            totalValue: balance,
+            totalPrincipal: totalPrincipal,
+            totalInterest: balance - totalPrincipal,
+            realValue: realValue
+        };
+    };
+
+    CalculatorLogic.calculateVAT = function(amount, rate, type = 'add') {
+        if (type === 'add') {
+            const vat = amount * (rate / 100);
+            return {
+                net: amount,
+                vat: vat,
+                gross: amount + vat
+            };
+        } else {
+            const net = amount / (1 + (rate / 100));
+            return {
+                net: net,
+                vat: amount - net,
+                gross: amount
+            };
+        }
+    };
+
+    CalculatorLogic.calculateMortgagePayoff = function(price, down, rate, termYears, extraMonthly) {
+        const standard = CalculatorLogic.calculateMortgageAdvanced(price, down, rate, termYears, 0);
+        const accelerated = CalculatorLogic.calculateMortgageAdvanced(price, down, rate, termYears, extraMonthly);
+        
+        return {
+            standard: standard,
+            accelerated: accelerated,
+            savings: {
+                interest: standard.totalInterest - accelerated.totalInterest,
+                months: standard.monthsTaken - accelerated.monthsTaken,
+                years: (standard.monthsTaken - accelerated.monthsTaken) / 12
+            }
+        };
+    };
+
+    CalculatorLogic.calculateCompoundInterest = function(p, t, rPct, c, cFreq, iFreq) {
+        const r = rPct / 100;
+        const n = iFreq; // Compounding frequency (e.g., 12 for monthly)
+        const tTotal = t; 
+        const nt = n * tTotal;
+        
+        // Future value of principal
+        let fvPrincipal = p * Math.pow(1 + r/n, nt);
+        
+        // Future value of annuity (contributions)
+        // PMT * (((1 + r/n)^(nt) - 1) / (r/n))
+        // Note: This assumes contribution frequency matches compounding for simplicity, 
+        // but calculator.net handles them separately. Let's stick to a common model.
+        let fvAnnuity = 0;
+        const pmt = c;
+        const pmtFreq = cFreq;
+        const totalPmts = t * pmtFreq;
+        
+        // If interest is compounded more/less frequently than contributions, it gets complex.
+        // Let's use a step-by-step approach for accuracy.
+        let balance = p;
+        const months = t * 12;
+        const monthlyRate = r / 12; // Approximate if not monthly
+        
+        // Standard formula for equal frequencies:
+        if (cFreq === iFreq) {
+            const ratePerPeriod = r / iFreq;
+            const periods = t * iFreq;
+            fvAnnuity = ratePerPeriod === 0 ? pmt * periods : pmt * (Math.pow(1 + ratePerPeriod, periods) - 1) / ratePerPeriod;
+            balance = fvPrincipal + fvAnnuity;
+        } else {
+            // Step-by-step monthly simulation
+            for (let m = 1; m <= months; m++) {
+                // Add contribution
+                if (12 / cFreq === 1 || m % (12 / cFreq) === 0) {
+                    balance += pmt;
+                }
+                // Add interest (simplified to monthly for this simulation)
+                // In reality, interest is added based on iFreq.
+                if (12 / iFreq === 1 || m % (12 / iFreq) === 0) {
+                    const periodsInYear = iFreq;
+                    const periodRate = r / periodsInYear;
+                    balance *= (1 + periodRate);
+                }
+            }
+        }
+
+        const totalContributions = pmt * totalPmts;
+        const totalPrincipal = p + totalContributions;
+        
+        return {
+            totalValue: balance,
+            totalPrincipal: totalPrincipal,
+            totalInterest: balance - totalPrincipal
+        };
+    };
+
+    CalculatorLogic.calculateTVM = function(n, i, pv, pmt, fv, solveFor, type = 0) {
+        const r = i / 100 / 12;
+        const q = (type === 0) ? 0 : 1;
+        
+        if (solveFor === 'fv') {
+            // FV = -PV*(1+r)^n - PMT*(1+r*q)*((1+r)^n - 1)/r
+            let res;
+            if (r === 0) res = -pv - pmt * n;
+            else res = -pv * Math.pow(1 + r, n) - pmt * (1 + r * q) * (Math.pow(1 + r, n) - 1) / r;
+            return res;
+        } else if (solveFor === 'pv') {
+            // PV = (-FV - PMT*(1+r*q)*((1+r)^n - 1)/r) / (1+r)^n
+            let res;
+            if (r === 0) res = -fv - pmt * n;
+            else res = (-fv - pmt * (1 + r * q) * (Math.pow(1 + r, n) - 1) / r) / Math.pow(1 + r, n);
+            return res;
+        } else if (solveFor === 'pmt') {
+            // PMT = (-FV - PV*(1+r)^n) / ((1+r*q)*((1+r)^n - 1)/r)
+            let res;
+            if (r === 0) res = (-fv - pv) / n;
+            else res = (-fv - pv * Math.pow(1 + r, n)) / ((1 + r * q) * (Math.pow(1 + r, n) - 1) / r);
+            return res;
+        } else if (solveFor === 'n') {
+            // n = log((-FV*r + PMT*(1+r*q)) / (PV*r + PMT*(1+r*q))) / log(1+r)
+            if (r === 0) return (-fv - pv) / pmt;
+            const num = -fv * r + pmt * (1 + r * q);
+            const den = pv * r + pmt * (1 + r * q);
+            return Math.log(num / den) / Math.log(1 + r);
+        } else if (solveFor === 'i') {
+            // Newton's method to solve for i
+            let rate = 0.1; // Initial guess 10%
+            const maxIter = 100;
+            const precision = 1e-10;
+            
+            for (let j = 0; j < maxIter; j++) {
+                const r = rate / 12;
+                const f = pv * Math.pow(1 + r, n) + pmt * (1 + r * q) * (Math.pow(1 + r, n) - 1) / r + fv;
+                const df = n * pv * Math.pow(1 + r, n - 1) / 12 + 
+                           pmt * ( ( (1+r*q)*n*Math.pow(1+r, n-1)/12 + q*(Math.pow(1+r,n)-1) ) * r/12 - (1+r*q)*(Math.pow(1+r,n)-1)/144 ) / Math.pow(r/12, 2);
+                
+                const newRate = rate - f / df;
+                if (Math.abs(newRate - rate) < precision) return newRate * 100;
+                rate = newRate;
+            }
+            return rate * 100;
+        }
+        return null;
+    };
+
+    CalculatorLogic.calculateRentVsBuy = function(params) {
+        const stayYears = parseFloat(params.stayYears) || 7;
+        const homePrice = parseFloat(params.homePrice) || 400000;
+        const downPayment = parseFloat(params.downPayment) || 80000;
+        const interestRate = parseFloat(params.interestRate) || 3.5;
+        const loanTerm = parseFloat(params.loanTerm) || 30;
+        const propertyTaxRate = parseFloat(params.propertyTaxRate) || 1.2;
+        const maintenanceRate = parseFloat(params.maintenanceRate) || 1.0;
+        const homeInsurance = parseFloat(params.homeInsurance) || 1200;
+        const appreciationRate = parseFloat(params.appreciationRate) || 3.0;
+        const buyingClosingCosts = parseFloat(params.buyingClosingCosts) || 2.0;
+        const sellingClosingCosts = parseFloat(params.sellingClosingCosts) || 6.0;
+        
+        const monthlyRent = parseFloat(params.monthlyRent) || 2000;
+        const rentInsurance = parseFloat(params.rentInsurance) || 15;
+        const rentInflationRate = parseFloat(params.rentInflationRate) || 2.0;
+        const investmentReturnRate = parseFloat(params.investmentReturnRate) || 5.0;
+
+        let buyTotalOut = downPayment + homePrice * (buyingClosingCosts / 100);
+        let rentTotalOut = 0;
+        
+        const monthlyInterestRate = (interestRate / 100) / 12;
+        const totalMonths = loanTerm * 12;
+        const mortgagePayment = (monthlyInterestRate === 0) 
+            ? (homePrice - downPayment) / totalMonths 
+            : (homePrice - downPayment) * (monthlyInterestRate * Math.pow(1 + monthlyInterestRate, totalMonths)) / (Math.pow(1 + monthlyInterestRate, totalMonths) - 1);
+
+        let currentHomePrice = homePrice;
+        let currentRent = monthlyRent;
+        let mortgageBalance = homePrice - downPayment;
+        let investedDownPayment = downPayment + homePrice * (buyingClosingCosts / 100);
+        
+        const stayMonths = stayYears * 12;
+        for (let m = 1; m <= stayMonths; m++) {
+            // Buying recurring costs
+            const interestPaid = mortgageBalance * monthlyInterestRate;
+            const principalPaid = mortgagePayment - interestPaid;
+            mortgageBalance -= principalPaid;
+            
+            const monthlyPropertyTax = (currentHomePrice * (propertyTaxRate / 100)) / 12;
+            const monthlyMaintenance = (currentHomePrice * (maintenanceRate / 100)) / 12;
+            const monthlyInsurance = homeInsurance / 12;
+            
+            buyTotalOut += mortgagePayment + monthlyPropertyTax + monthlyMaintenance + monthlyInsurance;
+
+            // Renting recurring costs
+            rentTotalOut += currentRent + rentInsurance;
+
+            // Opportunity cost: Investment growth
+            investedDownPayment *= (1 + (investmentReturnRate / 100) / 12);
+
+            if (m % 12 === 0) {
+                currentHomePrice *= (1 + appreciationRate / 100);
+                currentRent *= (1 + rentInflationRate / 100);
+            }
+        }
+
+        const finalEquity = currentHomePrice - mortgageBalance - (currentHomePrice * sellingClosingCosts / 100);
+        const buyNetCost = buyTotalOut - finalEquity;
+        const rentNetCost = rentTotalOut + (investedDownPayment - (downPayment + homePrice * (buyingClosingCosts / 100)));
+
+        return {
+            buyNetCost,
+            rentNetCost,
+            difference: Math.abs(buyNetCost - rentNetCost),
+            better: buyNetCost < rentNetCost ? 'Buy' : 'Rent',
+            finalHomeValue: currentHomePrice,
+            finalMortgageBalance: mortgageBalance,
+            finalEquity
+        };
+    };
+
+    CalculatorLogic.calculateHouseAffordability = function(annualIncome, downPayment, monthlyDebts, interestRate, loanTerm, propertyTaxAnnual, insuranceAnnual) {
+        const monthlyIncome = annualIncome / 12;
+        const dtiLimit = 0.36; 
+        
+        const maxMonthlyPIPlusTaxes = monthlyIncome * dtiLimit - monthlyDebts;
+        const monthlyTax = propertyTaxAnnual / 12;
+        const monthlyInsurance = insuranceAnnual / 12;
+        
+        const maxMonthlyPI = maxMonthlyPIPlusTaxes - monthlyTax - monthlyInsurance;
+        
+        if (maxMonthlyPI <= 0) return { affordablePrice: downPayment, error: "Monthly debts and taxes exceed affordable limit." };
+
+        const r = (interestRate / 100) / 12;
+        const n = loanTerm * 12;
+        
+        let principal;
+        if (r === 0) {
+            principal = maxMonthlyPI * n;
+        } else {
+            principal = maxMonthlyPI / ((r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
+        }
+        
+        return {
+            affordablePrice: principal + downPayment,
+            maxMonthlyPI: maxMonthlyPI,
+            totalMonthlyPayment: maxMonthlyPIPlusTaxes
+        };
+    };
+
+    CalculatorLogic.calculateDTI = function(annualIncome, monthlyHousing, carLoan, studentLoan, creditCard, otherDebts) {
+        const monthlyGrossIncome = annualIncome / 12;
+        if (monthlyGrossIncome <= 0) return { error: "Income must be greater than zero." };
+
+        const totalDebt = monthlyHousing + carLoan + studentLoan + creditCard + otherDebts;
+        
+        return {
+            frontEndDTI: (monthlyHousing / monthlyGrossIncome) * 100,
+            backEndDTI: (totalDebt / monthlyGrossIncome) * 100,
+            totalMonthlyDebt: totalDebt,
+            monthlyGrossIncome: monthlyGrossIncome
+        };
+    };
+
+    CalculatorLogic.calculateRefinance = function(currentBalance, currentRate, remainingYears, newRate, newTermYears, refinanceCosts) {
+        const rCurrent = (currentRate / 100) / 12;
+        const nCurrent = remainingYears * 12;
+        const currentMonthlyPI = (rCurrent === 0) ? currentBalance / nCurrent : currentBalance * (rCurrent * Math.pow(1 + rCurrent, nCurrent)) / (Math.pow(1 + rCurrent, nCurrent) - 1);
+        const currentTotalInterest = (currentMonthlyPI * nCurrent) - currentBalance;
+
+        const rNew = (newRate / 100) / 12;
+        const nNew = newTermYears * 12;
+        const newMonthlyPI = (rNew === 0) ? currentBalance / nNew : currentBalance * (rNew * Math.pow(1 + rNew, nNew)) / (Math.pow(1 + rNew, nNew) - 1);
+        const newTotalInterest = (newMonthlyPI * nNew) - currentBalance;
+
+        const monthlySavings = currentMonthlyPI - newMonthlyPI;
+        const breakEvenMonths = monthlySavings > 0 ? refinanceCosts / monthlySavings : Infinity;
+
+        return {
+            currentMonthlyPI,
+            newMonthlyPI,
+            monthlySavings,
+            currentTotalInterest,
+            newTotalInterest,
+            totalInterestSavings: currentTotalInterest - newTotalInterest,
+            breakEvenMonths
+        };
+    };
+
+    CalculatorLogic.calculateRentAffordability = function(annualIncome, percentage = 30) {
+        const monthlyGrossIncome = annualIncome / 12;
+        const affordableRent = monthlyGrossIncome * (percentage / 100);
+        
+        return {
+            monthlyGrossIncome,
+            affordableRent,
+            annualRent: affordableRent * 12
+        };
+    };
+
+    CalculatorLogic.calculateAPR = function(loanAmount, interestRate, loanTermYears, upfrontFees) {
+        const netLoanAmount = loanAmount - upfrontFees;
+        const monthlyRate = (interestRate / 100) / 12;
+        const totalMonths = loanTermYears * 12;
+        
+        const monthlyPayment = (monthlyRate === 0) 
+            ? loanAmount / totalMonths 
+            : loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
+
+        let low = 0;
+        let high = 1.0; 
+        let apr = 0;
+        
+        for (let i = 0; i < 100; i++) {
+            const mid = (low + high) / 2;
+            const r = mid / 12;
+            const pv = (r === 0) 
+                ? monthlyPayment * totalMonths 
+                : monthlyPayment * (1 - Math.pow(1 + r, -totalMonths)) / r;
+            
+            if (pv > netLoanAmount) {
+                low = mid;
+            } else {
+                high = mid;
+            }
+            apr = mid;
+        }
+        
+        return {
+            monthlyPayment,
+            apr: apr * 100
         };
     };
 

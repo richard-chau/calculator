@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Z-score Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html" style="color:black; font-weight:800;">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="math-calculators.html">Math</a> / Z-score Calculator</div>
+        <h1>Z-score Calculator</h1>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr><td>Value (x)</td><td><input type="number" id="zValue" value="110"></td></tr>
+                <tr><td>Mean (&mu;)</td><td><input type="number" id="zMean" value="100"></td></tr>
+                <tr><td>Standard Deviation (&sigma;)</td><td><input type="number" id="zStdDev" value="15"></td></tr>
+                <tr><td></td><td><button class="calc-btn" onclick="calculateZScore()">Calculate</button></td></tr>
+            </table>
+
+            <div id="zResult" class="result-box" style="display:none; margin-top:20px;">
+                <p><strong>Z-score:</strong> <span id="resZScore"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="search.js"></script>
+</body>
+</html>

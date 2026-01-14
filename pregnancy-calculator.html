@@ -5,6 +5,7 @@
     <title>Pregnancy Calculator - Calculator.net Clone</title>
     <link rel="stylesheet" href="style.css">
     <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
 </head>
 <body>
 
@@ -43,22 +44,10 @@
 </div>
 
 <script>
-// Set default date to 280 days ago approx
+// Set default date to 28 days ago approx
 const d = new Date();
 d.setDate(d.getDate() - 28); // 4 weeks ago
 document.getElementById('lmpDate').value = d.toISOString().split('T')[0];
-
-function runPregnancyCalc() {
-    const lmp = document.getElementById('lmpDate').value;
-    const res = CalculatorLogic.calculatePregnancy(lmp);
-
-    if (!res) return;
-
-    document.getElementById('pregResult').style.display = 'block';
-    document.getElementById('resDue').innerText = res.dueDate.toDateString();
-    document.getElementById('resProgress').innerText = res.currentProgress.weeks + " weeks, " + res.currentProgress.days + " days";
-    document.getElementById('resTrimester').innerText = res.trimester;
-}
 </script>
 <script src="search.js"></script>
 </body>

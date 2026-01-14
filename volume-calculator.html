@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Volume Calculator - Calculator.net</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html" style="color:black; font-weight:800;">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="math-calculators.html">Math</a> / Volume Calculator</div>
+        <h1>Volume Calculator</h1>
+        
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Shape</td>
+                    <td>
+                        <select id="shapeSelect" onchange="updateInputs()">
+                            <option value="cube">Cube</option>
+                            <option value="rect_tank">Rectangular Tank</option>
+                            <option value="cylinder">Cylinder</option>
+                            <option value="sphere">Sphere</option>
+                            <option value="cone">Cone</option>
+                            <option value="pyramid">Pyramid</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="row1">
+                    <td id="label1">Side Length</td>
+                    <td><input type="number" id="p1" value="10"></td>
+                </tr>
+                <tr id="row2" style="display:none;">
+                    <td id="label2">Width</td>
+                    <td><input type="number" id="p2" value="0"></td>
+                </tr>
+                <tr id="row3" style="display:none;">
+                    <td id="label3">Height</td>
+                    <td><input type="number" id="p3" value="0"></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button class="calc-btn" onclick="calculateVolume()">Calculate</button></td>
+                </tr>
+            </table>
+
+            <div id="resultBox" class="result-box" style="display:none; margin-top:20px;">
+                <p><strong>Volume:</strong> <span id="resVolume"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function updateInputs() {
+    const shape = document.getElementById('shapeSelect').value;
+    const row1 = document.getElementById('row1');
+    const row2 = document.getElementById('row2');
+    const row3 = document.getElementById('row3');
+    const label1 = document.getElementById('label1');
+    const label2 = document.getElementById('label2');
+    const label3 = document.getElementById('label3');
+
+    row1.style.display = 'table-row';
+    row2.style.display = 'none';
+    row3.style.display = 'none';
+
+    if (shape === 'cube') {
+        label1.innerText = 'Side Length';
+    } else if (shape === 'rect_tank') {
+        label1.innerText = 'Length';
+        label2.innerText = 'Width';
+        label3.innerText = 'Height';
+        row2.style.display = 'table-row';
+        row3.style.display = 'table-row';
+    } else if (shape === 'cylinder') {
+        label1.innerText = 'Radius';
+        label2.innerText = 'Height';
+        row2.style.display = 'table-row';
+    } else if (shape === 'sphere') {
+        label1.innerText = 'Radius';
+    } else if (shape === 'cone') {
+        label1.innerText = 'Radius';
+        label2.innerText = 'Height';
+        row2.style.display = 'table-row';
+    } else if (shape === 'pyramid') {
+        label1.innerText = 'Base Length';
+        label2.innerText = 'Base Width';
+        label3.innerText = 'Height';
+        row2.style.display = 'table-row';
+        row3.style.display = 'table-row';
+    }
+}
+
+updateInputs();
+</script>
+<script src="search.js"></script>
+</body>
+</html>

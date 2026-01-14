@@ -28,6 +28,45 @@ const CALCULATORS = {
             };
         }
     },
+    'savings': {
+        title: 'Savings Calculator',
+        category: 'Financial',
+        description: 'Calculate how much you can save over time.',
+        fields: [
+            { id: 'principal', label: 'Initial Amount', type: 'money', default: 1000 },
+            { id: 'years', label: 'Years', type: 'years', default: 10 },
+            { id: 'rate', label: 'Interest Rate', type: 'percent', default: 5 },
+            { id: 'contrib', label: 'Monthly Contribution', type: 'money', default: 100 }
+        ],
+        calculate: (vals) => {
+            const months = vals.years * 12;
+            const r = (vals.rate / 100) / 12;
+            let balance = vals.principal;
+            for (let i = 0; i < months; i++) {
+                balance = balance * (1 + r) + vals.contrib;
+            }
+            return {
+                'Total Savings': '$' + balance.toFixed(2),
+                'Total Interest': '$' + (balance - vals.principal - vals.contrib * months).toFixed(2)
+            };
+        }
+    },
+    'vat': {
+        title: 'VAT Calculator',
+        category: 'Financial',
+        description: 'Add or remove VAT from an amount.',
+        fields: [
+            { id: 'amount', label: 'Amount', type: 'money', default: 100 },
+            { id: 'rate', label: 'VAT Rate', type: 'percent', default: 20 }
+        ],
+        calculate: (vals) => {
+            const vat = vals.amount * (vals.rate / 100);
+            return {
+                'VAT Amount': '$' + vat.toFixed(2),
+                'Total Inc. VAT': '$' + (vals.amount + vat).toFixed(2)
+            };
+        }
+    },
     'auto-loan': {
         title: 'Auto Loan Calculator',
         category: 'Financial',
@@ -126,6 +165,100 @@ const CALCULATORS = {
                 'Monthly Payment': '$' + m.toFixed(2),
                 'Total Payment': '$' + (m * n).toFixed(2),
                 'Total Interest': '$' + (m * n - P).toFixed(2)
+            };
+        }
+    },
+    'rent-vs-buy': {
+        title: 'Rent vs. Buy Calculator',
+        category: 'Financial',
+        description: 'Compare the costs of renting vs. buying a home.',
+        fields: [
+            { id: 'homePrice', label: 'Home Price', type: 'money', default: 400000 },
+            { id: 'monthlyRent', label: 'Monthly Rent', type: 'money', default: 2000 }
+        ],
+        calculate: (vals) => {
+            // Simplified logic for the search preview
+            const res = CalculatorLogic.calculateRentVsBuy({ homePrice: vals.homePrice, monthlyRent: vals.monthlyRent });
+            return {
+                'Buy Net Cost': '$' + res.buyNetCost.toFixed(2),
+                'Rent Net Cost': '$' + res.rentNetCost.toFixed(2),
+                'Better': res.better
+            };
+        }
+    },
+    'house-affordability': {
+        title: 'House Affordability Calculator',
+        category: 'Financial',
+        description: 'Estimate how much house you can afford.',
+        fields: [
+            { id: 'income', label: 'Annual Income', type: 'money', default: 100000 },
+            { id: 'down', label: 'Down Payment', type: 'money', default: 20000 }
+        ],
+        calculate: (vals) => {
+            const res = CalculatorLogic.calculateHouseAffordability(vals.income, vals.down, 500, 6.5, 30, 3000, 1200);
+            return {
+                'Affordable Price': '$' + res.affordablePrice.toFixed(0)
+            };
+        }
+    },
+    'debt-to-income': {
+        title: 'Debt-to-Income Ratio Calculator',
+        category: 'Financial',
+        description: 'Calculate your DTI ratio.',
+        fields: [
+            { id: 'income', label: 'Annual Income', type: 'money', default: 100000 },
+            { id: 'housing', label: 'Monthly Housing', type: 'money', default: 2000 }
+        ],
+        calculate: (vals) => {
+            const res = CalculatorLogic.calculateDTI(vals.income, vals.housing, 400, 200, 100, 0);
+            return {
+                'Front-End DTI': res.frontEndDTI.toFixed(1) + '%',
+                'Back-End DTI': res.backEndDTI.toFixed(1) + '%'
+            };
+        }
+    },
+    'refinance': {
+        title: 'Refinance Calculator',
+        category: 'Financial',
+        description: 'Compare current vs. new mortgage.',
+        fields: [
+            { id: 'balance', label: 'Loan Balance', type: 'money', default: 300000 },
+            { id: 'newRate', label: 'New Rate', type: 'percent', default: 4.5 }
+        ],
+        calculate: (vals) => {
+            const res = CalculatorLogic.calculateRefinance(vals.balance, 6.5, 25, vals.newRate, 30, 6000);
+            return {
+                'Monthly Savings': '$' + res.monthlySavings.toFixed(2),
+                'Break-even': res.breakEvenMonths.toFixed(1) + ' months'
+            };
+        }
+    },
+    'rent-affordability': {
+        title: 'Rent Calculator',
+        category: 'Financial',
+        description: 'Estimate how much rent you can afford.',
+        fields: [
+            { id: 'income', label: 'Annual Income', type: 'money', default: 60000 }
+        ],
+        calculate: (vals) => {
+            const res = CalculatorLogic.calculateRentAffordability(vals.income, 30);
+            return {
+                'Affordable Rent': '$' + res.affordableRent.toFixed(2)
+            };
+        }
+    },
+    'apr': {
+        title: 'APR Calculator',
+        category: 'Financial',
+        description: 'Calculate the true APR including fees.',
+        fields: [
+            { id: 'amount', label: 'Loan Amount', type: 'money', default: 300000 },
+            { id: 'fees', label: 'Upfront Fees', type: 'money', default: 5000 }
+        ],
+        calculate: (vals) => {
+            const res = CalculatorLogic.calculateAPR(vals.amount, 6.5, 30, vals.fees);
+            return {
+                'APR': res.apr.toFixed(3) + '%'
             };
         }
     },
@@ -278,6 +411,46 @@ const CALCULATORS = {
             return {
                 'Result': Math.floor(Math.random() * (vals.max - vals.min + 1)) + vals.min
             };
+        }
+    },
+    'area': {
+        title: 'Area Calculator',
+        category: 'Math',
+        description: 'Calculate the area of various shapes like rectangles, circles, triangles, etc.',
+        fields: [
+            { id: 'shape', label: 'Shape', type: 'select', options: ['rectangle', 'circle', 'triangle', 'trapezoid', 'ellipse', 'sector'], default: 'rectangle' },
+            { id: 'p1', label: 'Parameter 1', type: 'number', default: 10 },
+            { id: 'p2', label: 'Parameter 2', type: 'number', default: 5 }
+        ],
+        calculate: (vals) => {
+             // Basic rectangle calc for the search preview
+             return { 'Area': vals.p1 * vals.p2 };
+        }
+    },
+    'volume': {
+        title: 'Volume Calculator',
+        category: 'Math',
+        description: 'Calculate the volume of various shapes like cubes, cylinders, spheres, etc.',
+        fields: [
+            { id: 'shape', label: 'Shape', type: 'select', options: ['cube', 'rect_tank', 'cylinder', 'sphere', 'cone', 'pyramid'], default: 'cube' },
+            { id: 'p1', label: 'Parameter 1', type: 'number', default: 10 },
+            { id: 'p2', label: 'Parameter 2', type: 'number', default: 5 }
+        ],
+        calculate: (vals) => {
+             return { 'Volume': Math.pow(vals.p1, 3) };
+        }
+    },
+    'zscore': {
+        title: 'Z-score Calculator',
+        category: 'Math',
+        description: 'Calculate the z-score of a value given the mean and standard deviation.',
+        fields: [
+            { id: 'val', label: 'Value', type: 'number', default: 110 },
+            { id: 'mean', label: 'Mean', type: 'number', default: 100 },
+            { id: 'std', label: 'Std Dev', type: 'number', default: 15 }
+        ],
+        calculate: (vals) => {
+            return { 'Z-score': (vals.val - vals.mean) / vals.std };
         }
     }
 };

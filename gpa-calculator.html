@@ -5,6 +5,7 @@
     <title>GPA Calculator - Calculator.net</title>
     <link rel="stylesheet" href="style.css">
     <script src="core_logic.js"></script>
+    <script src="app_controllers.js"></script>
 </head>
 <body>
 
@@ -54,7 +55,7 @@
                 </tr>
             </table>
             <button class="calc-btn" onclick="addCourse()" style="background:#6c757d; margin-top:10px;">Add Course</button>
-            <button class="calc-btn" onclick="runGPA()" style="margin-top:10px;">Calculate GPA</button>
+            <button class="calc-btn" onclick="calculateGPA()" style="margin-top:10px;">Calculate GPA</button>
 
             <div id="gpaResult" class="result-box" style="display:none; margin-top:20px;">
                 <h3>Your GPA: <span id="resGPA"></span></h3>
@@ -79,18 +80,6 @@ function addCourse() {
         </td>
         <td><input type="number" class="credit-input" value="3"></td>
     `;
-}
-
-function runGPA() {
-    const grades = document.querySelectorAll('.grade-sel');
-    const credits = document.querySelectorAll('.credit-input');
-    const courses = [];
-    for(let i=0; i<grades.length; i++) {
-        courses.push({ grade: grades[i].value, credits: credits[i].value });
-    }
-    const gpa = CalculatorLogic.calculateGPA(courses);
-    document.getElementById('resGPA').innerText = gpa.toFixed(2);
-    document.getElementById('gpaResult').style.display = 'block';
 }
 </script>
 <script src="search.js"></script>
