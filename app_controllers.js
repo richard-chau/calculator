@@ -1467,6 +1467,66 @@
             document.getElementById('resMonths').innerText = (years > 0 ? years + " years " : "") + months + " months";
             document.getElementById('resInterest').innerText = '$' + res.totalInterest.toLocaleString(undefined, {minimumFractionDigits: 2});
             document.getElementById('resTotal').innerText = '$' + res.totalPaid.toLocaleString(undefined, {minimumFractionDigits: 2});
+        },
+
+        calculateCurrency: function() {
+            if (!Logic) return;
+            const amount = parseFloat(document.getElementById('currAmount').value);
+            const fromRate = parseFloat(document.getElementById('currFrom').value);
+            const toRate = parseFloat(document.getElementById('currTo').value);
+            
+            const result = Logic.calculateCurrency(amount, fromRate, toRate);
+
+            document.getElementById('resCurrency').innerText = result.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('currencyResult').style.display = 'block';
+        },
+
+        calculateDebtConsolidation: function() {
+            if (!Logic) return;
+            const debts = [];
+            const balances = document.getElementsByClassName('debt-balance');
+            const rates = document.getElementsByClassName('debt-rate');
+            const monthlies = document.getElementsByClassName('debt-monthly');
+
+            for (let i = 0; i < balances.length; i++) {
+                const b = parseFloat(balances[i].value) || 0;
+                const r = parseFloat(rates[i].value) || 0;
+                const m = parseFloat(monthlies[i].value) || 0;
+                if (b > 0) debts.push({ balance: b, rate: r, monthly: m });
+            }
+
+            const loanRate = parseFloat(document.getElementById('dcLoanRate').value);
+            const loanTerm = parseFloat(document.getElementById('dcLoanTerm').value);
+
+            const result = Logic.calculateDebtConsolidation(debts, loanRate, loanTerm);
+
+            document.getElementById('resDCTotalBalance').innerText = '$' + result.totalBalance.toLocaleString();
+            document.getElementById('resDCCurrentMonthly').innerText = '$' + result.currentMonthly.toLocaleString();
+            document.getElementById('resDCNewMonthly').innerText = '$' + result.newMonthly.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('resDCSavings').innerText = '$' + result.monthlySavings.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('dcResult').style.display = 'block';
+        },
+
+        calculateDebtPayoff: function() {
+            if (!Logic) return;
+            const balance = parseFloat(document.getElementById('dpBalance').value);
+            const rate = parseFloat(document.getElementById('dpRate').value);
+            const monthly = parseFloat(document.getElementById('dpMonthly').value);
+
+            const result = Logic.calculateDebtPayoff(balance, rate, monthly);
+
+            if (result.error) {
+                alert(result.error);
+                return;
+            }
+
+            const years = Math.floor(result.months / 12);
+            const months = result.months % 12;
+
+            document.getElementById('resDPMonths').innerText = (years > 0 ? years + " years " : "") + months + " months";
+            document.getElementById('resDPInterest').innerText = '$' + result.totalInterest.toLocaleString(undefined, {minimumFractionDigits: 2});
+            document.getElementById('resDPTotal').innerText = '$' + result.totalPayment.toLocaleString(undefined, {minimumFractionDigits: 2});
+            document.getElementById('dpResult').style.display = 'block';
         }
     };
 

@@ -2222,6 +2222,75 @@
         };
     };
 
+    /**
+     * Currency Calculator Logic
+     * @param {number} amount - Amount to convert
+     * @param {number} fromRate - Exchange rate of source currency (relative to base)
+     * @param {number} toRate - Exchange rate of target currency (relative to base)
+     */
+    CalculatorLogic.calculateCurrency = function(amount, fromRate, toRate) {
+        if (!fromRate || !toRate || isNaN(amount)) return 0;
+        return (amount / fromRate) * toRate;
+    };
+
+    /**
+     * Debt Consolidation Calculator Logic
+     * @param {Array} debts - Array of {balance, rate, monthly}
+     * @param {number} loanRate - Interest rate of new loan (%)
+     * @param {number} loanTerm - Term of new loan (years)
+     */
+    CalculatorLogic.calculateDebtConsolidation = function(debts, loanRate, loanTerm) {
+        let totalBalance = 0;
+        let currentTotalMonthly = 0;
+        
+        debts.forEach(d => {
+            totalBalance += d.balance;
+            currentTotalMonthly += d.monthly;
+        });
+
+        const newLoan = CalculatorLogic.calculateLoan(totalBalance, loanRate, loanTerm);
+
+        return {
+            totalBalance: totalBalance,
+            currentMonthly: currentTotalMonthly,
+            newMonthly: newLoan.monthly,
+            monthlySavings: currentTotalMonthly - newLoan.monthly,
+            newTotalInterest: newLoan.totalInterest,
+            newTotalPayment: newLoan.totalPayment
+        };
+    };
+
+    /**
+     * Debt Payoff Calculator Logic
+     * @param {number} balance - Current debt balance
+     * @param {number} rate - Annual interest rate (%)
+     * @param {number} monthly - Monthly payment amount
+     */
+    CalculatorLogic.calculateDebtPayoff = function(balance, rate, monthly) {
+        if (balance <= 0) return { months: 0, totalInterest: 0, totalPayment: 0 };
+        const monthlyRate = (rate / 100) / 12;
+        
+        if (monthlyRate === 0) {
+            return {
+                months: Math.ceil(balance / monthly),
+                totalInterest: 0,
+                totalPayment: balance
+            };
+        }
+
+        if (monthly <= balance * monthlyRate) {
+            return { error: "Monthly payment too low to cover interest." };
+        }
+
+        const months = -Math.log(1 - (balance * monthlyRate) / monthly) / Math.log(1 + monthlyRate);
+
+        return {
+            months: Math.ceil(months),
+            totalInterest: (Math.ceil(months) * monthly) - balance,
+            totalPayment: Math.ceil(months) * monthly
+        };
+    };
+
     if (typeof module !== 'undefined' && module.exports) module.exports = CalculatorLogic;
     else root.CalculatorLogic = CalculatorLogic;
 })(typeof self !== 'undefined' ? self : this);

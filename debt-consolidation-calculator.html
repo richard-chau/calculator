@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Debt Consolidation Calculator - Calculator.net Clone</title>
+    <meta name="description" content="Free debt consolidation calculator to see how much you can save by consolidating your debts into a single loan.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Debt Consolidation Calculator</div>
+        <h1>Debt Consolidation Calculator</h1>
+        <p>Compare your current debts with a new consolidation loan to see potential savings.</p>
+
+        <div class="form-wrapper">
+            <h3>Current Debts</h3>
+            <table class="form-table" id="debtTable">
+                <tr>
+                    <th>Balance ($)</th>
+                    <th>Interest Rate (%)</th>
+                    <th>Monthly Payment ($)</th>
+                </tr>
+                <tr>
+                    <td><input type="number" class="debt-balance" value="5000"></td>
+                    <td><input type="number" class="debt-rate" value="18"></td>
+                    <td><input type="number" class="debt-monthly" value="200"></td>
+                </tr>
+                <tr>
+                    <td><input type="number" class="debt-balance" value="10000"></td>
+                    <td><input type="number" class="debt-rate" value="12"></td>
+                    <td><input type="number" class="debt-monthly" value="300"></td>
+                </tr>
+            </table>
+
+            <h3 style="margin-top:20px;">Consolidation Loan</h3>
+            <table class="form-table">
+                <tr>
+                    <td>New Loan Interest Rate</td>
+                    <td><input type="number" id="dcLoanRate" value="8"> %</td>
+                </tr>
+                <tr>
+                    <td>New Loan Term</td>
+                    <td><input type="number" id="dcLoanTerm" value="5"> years</td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" style="padding:15px;">
+                        <button class="calc-btn" onclick="calculateDebtConsolidation()">Calculate</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="dcResult" class="result-box" style="display:none;">
+                <h3>Results</h3>
+                <div class="result-row"><strong>Total Debt Balance:</strong> <span id="resDCTotalBalance"></span></div>
+                <div class="result-row"><strong>Current Total Monthly Payment:</strong> <span id="resDCCurrentMonthly"></span></div>
+                <hr>
+                <div class="result-row"><strong>New Monthly Payment:</strong> <span id="resDCNewMonthly" style="color:green; font-weight:bold;"></span></div>
+                <div class="result-row"><strong>Monthly Savings:</strong> <span id="resDCSavings" style="color:green;"></span></div>
+            </div>
+
+            <div style="margin-top:40px; border-top: 1px solid #ccc; padding-top:20px;">
+                <h2>About Debt Consolidation</h2>
+                <p>Debt consolidation involves taking out a new loan to pay off other debts. The new loan ideally has a lower interest rate or a more manageable monthly payment, allowing you to pay off your debt faster or with less financial stress.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box">
+            <div class="right-box-header">Financial Calculators</div>
+            <div class="right-box-content">
+                <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+                <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+                <a href="debt-consolidation-calculator.html" class="sidelink">Debt Consolidation</a>
+            </div>
+        </div>
+    </div>
+    <div style="clear:both;"></div>
+</div>
+
+<div id="footer" style="background:#203a72; color:white; padding:20px; margin-top:20px; text-align:center; font-size:12px;">
+    &copy; 2026 Calculator.net Clone.
+</div>
+
+<script src="core_logic.js"></script>
+<script src="app_controllers.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

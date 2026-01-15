@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Debt Payoff Calculator - Calculator.net Clone</title>
+    <meta name="description" content="Free debt payoff calculator to find out how long it will take to pay off your debt.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Debt Payoff Calculator</div>
+        <h1>Debt Payoff Calculator</h1>
+        <p>This calculator helps you determine how long it will take to pay off your debt based on your monthly payment.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Debt Balance</td>
+                    <td><input type="number" id="dpBalance" value="10000"> $</td>
+                </tr>
+                <tr>
+                    <td>Interest Rate</td>
+                    <td><input type="number" id="dpRate" value="15"> %</td>
+                </tr>
+                <tr>
+                    <td>Monthly Payment</td>
+                    <td><input type="number" id="dpMonthly" value="300"> $</td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" style="padding:15px;">
+                        <button class="calc-btn" onclick="calculateDebtPayoff()">Calculate</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="dpResult" class="result-box" style="display:none;">
+                <h3>Payoff Time: <span id="resDPMonths" style="color:green"></span></h3>
+                <div class="result-row"><strong>Total Interest:</strong> <span id="resDPInterest"></span></div>
+                <div class="result-row"><strong>Total Payment:</strong> <span id="resDPTotal"></span></div>
+            </div>
+
+            <div style="margin-top:40px; border-top: 1px solid #ccc; padding-top:20px;">
+                <h2>How to Pay Off Debt Faster</h2>
+                <p>To pay off debt faster, you can:</p>
+                <ul>
+                    <li>Increase your monthly payment.</li>
+                    <li>Make extra payments whenever possible.</li>
+                    <li>Consolidate high-interest debt into a lower-interest loan.</li>
+                    <li>Use the debt snowball or debt avalanche method.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box">
+            <div class="right-box-header">Financial Calculators</div>
+            <div class="right-box-content">
+                <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+                <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+                <a href="debt-payoff-calculator.html" class="sidelink">Debt Payoff</a>
+            </div>
+        </div>
+    </div>
+    <div style="clear:both;"></div>
+</div>
+
+<div id="footer" style="background:#203a72; color:white; padding:20px; margin-top:20px; text-align:center; font-size:12px;">
+    &copy; 2026 Calculator.net Clone.
+</div>
+
+<script src="core_logic.js"></script>
+<script src="app_controllers.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

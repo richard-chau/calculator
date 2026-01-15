@@ -47,6 +47,27 @@ describe('Universal Calculator - Logic Unit Tests', () => {
             expect(res.totalValue).toBeCloseTo(37405.1, 1);
             expect(res.totalPrincipal).toBe(22000);
         });
+
+        test('Currency: 100 USD to EUR (0.92 rate)', () => {
+            const res = CalculatorLogic.calculateCurrency(100, 1.0, 0.92);
+            expect(res).toBeCloseTo(92, 2);
+        });
+
+        test('Debt Consolidation: $15k debt, 8%, 5yr', () => {
+            const debts = [{ balance: 5000, rate: 18, monthly: 200 }, { balance: 10000, rate: 12, monthly: 300 }];
+            const res = CalculatorLogic.calculateDebtConsolidation(debts, 8, 5);
+            expect(res.totalBalance).toBe(15000);
+            expect(res.currentMonthly).toBe(500);
+            // New monthly for 15k at 8% for 5 years: approx 304.15
+            expect(res.newMonthly).toBeCloseTo(304.15, 1);
+            expect(res.monthlySavings).toBeCloseTo(195.85, 1);
+        });
+
+        test('Debt Payoff: $10k, 15%, $300/mo', () => {
+            const res = CalculatorLogic.calculateDebtPayoff(10000, 15, 300);
+            expect(res.months).toBe(47);
+            expect(res.totalPayment).toBe(14100);
+        });
     });
 
     // --- Health ---

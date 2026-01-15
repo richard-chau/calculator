@@ -1,6 +1,3 @@
-/currency-calculator.html
-/debt-consolidation-calculator.html
-/debt-payoff-calculator.html
 /debt-ratio-calculator.html
 /density-calculator.html
 /depreciation-calculator.html

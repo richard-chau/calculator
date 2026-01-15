@@ -622,12 +622,35 @@ describe('System Smoke Tests - All Pages', () => {
             expect(document.getElementById('resTotalCost').innerText).not.toBe('');
         });
 
-        test('Credit Card Payoff UI', () => {
-            loadHTML('credit-card-payoff-calculator.html');
-            window.runPayoffCalc();
-            expect(document.getElementById('resultArea').style.display).toBe('block');
-            expect(document.getElementById('resMonths').innerText).not.toBe('');
-        });
-    });
-
-
+            test('Credit Card Payoff UI', () => {
+                loadHTML('credit-card-payoff-calculator.html');
+                window.runPayoffCalc();
+                expect(document.getElementById('resultArea').style.display).toBe('block');
+                expect(document.getElementById('resMonths').innerText).not.toBe('');
+            });
+        
+                test('Currency UI', () => {
+                    loadHTML('currency-calculator.html');
+                    document.getElementById('currAmount').value = '100';
+                    document.getElementById('currFrom').value = '1.0'; // USD
+                    document.getElementById('currTo').value = '0.92'; // EUR
+                    window.calculateCurrency();
+                    expect(document.getElementById('currencyResult').style.display).toBe('block');
+                    expect(document.getElementById('resCurrency').innerText).toBe('92.00');
+                });
+            
+                    test('Debt Consolidation UI', () => {
+                        loadHTML('debt-consolidation-calculator.html');
+                        // Use default values from HTML
+                        window.calculateDebtConsolidation();
+                        expect(document.getElementById('dcResult').style.display).toBe('block');
+                        expect(document.getElementById('resDCTotalBalance').innerText).toBe('$15,000');
+                    });
+                
+                    test('Debt Payoff UI', () => {
+                        loadHTML('debt-payoff-calculator.html');
+                        window.calculateDebtPayoff();
+                        expect(document.getElementById('dpResult').style.display).toBe('block');
+                        expect(document.getElementById('resDPMonths').innerText).toBe('3 years 11 months');
+                    });
+                });

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Currency Calculator - Calculator.net Clone</title>
+    <meta name="description" content="Free currency calculator to convert between major global currencies using latest exchange rates.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="header">
+    <div id="logo"><a href="index.html">Calculator.net</a></div>
+    <div id="searchbox">
+        <input type="text" id="calcSearch" placeholder="Search...">
+        <button id="searchBtn">Search</button>
+    </div>
+</div>
+
+<div id="topmenu">
+    <a href="index.html">HOME</a>
+    <a href="financial-calculators.html" style="color:black; font-weight:800;">FINANCIAL</a>
+    <a href="fitness-and-health-calculator.html">FITNESS & HEALTH</a>
+    <a href="math-calculators.html">MATH</a>
+    <a href="other-calculators.html">OTHER</a>
+</div>
+
+<div id="contentout">
+    <div id="mainleft">
+        <div id="breadcrumbs"><a href="index.html">Home</a> / <a href="financial-calculators.html">Financial</a> / Currency Calculator</div>
+        <h1>Currency Calculator</h1>
+        <p>This currency calculator provides conversion between major world currencies.</p>
+
+        <div class="form-wrapper">
+            <table class="form-table">
+                <tr>
+                    <td>Amount</td>
+                    <td><input type="number" id="currAmount" value="100"></td>
+                </tr>
+                <tr>
+                    <td>From</td>
+                    <td>
+                        <select id="currFrom">
+                            <option value="1.0" selected>USD - US Dollar</option>
+                            <option value="0.92">EUR - Euro</option>
+                            <option value="0.79">GBP - British Pound</option>
+                            <option value="150.12">JPY - Japanese Yen</option>
+                            <option value="1.35">CAD - Canadian Dollar</option>
+                            <option value="7.19">CNY - Chinese Yuan</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>To</td>
+                    <td>
+                        <select id="currTo">
+                            <option value="1.0">USD - US Dollar</option>
+                            <option value="0.92" selected>EUR - Euro</option>
+                            <option value="0.79">GBP - British Pound</option>
+                            <option value="150.12">JPY - Japanese Yen</option>
+                            <option value="1.35">CAD - Canadian Dollar</option>
+                            <option value="7.19">CNY - Chinese Yuan</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" style="padding:15px;">
+                        <button class="calc-btn" onclick="calculateCurrency()">Convert</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="currencyResult" class="result-box" style="display:none;">
+                <h3>Result: <span id="resCurrency" style="color:green"></span></h3>
+                <p style="font-size:12px; color:#666; margin-top:10px;">Note: Exchange rates are illustrative for this clone.</p>
+            </div>
+
+            <div style="margin-top:40px; border-top: 1px solid #ccc; padding-top:20px;">
+                <h2>About Currency Conversion</h2>
+                <p>Currency conversion is the process of exchanging one currency for another at a specific rate known as the exchange rate. Exchange rates fluctuate constantly based on market conditions, economic data, and geopolitical events.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="rightsidebar">
+        <div class="right-box">
+            <div class="right-box-header">Financial Calculators</div>
+            <div class="right-box-content">
+                <a href="mortgage-calculator.html" class="sidelink">Mortgage Calculator</a>
+                <a href="loan-calculator.html" class="sidelink">Loan Calculator</a>
+                <a href="currency-calculator.html" class="sidelink">Currency Calculator</a>
+            </div>
+        </div>
+    </div>
+    <div style="clear:both;"></div>
+</div>
+
+<div id="footer" style="background:#203a72; color:white; padding:20px; margin-top:20px; text-align:center; font-size:12px;">
+    &copy; 2026 Calculator.net Clone.
+</div>
+
+<script src="core_logic.js"></script>
+<script src="app_controllers.js"></script>
+<script src="search.js"></script>
+</body>
+</html>
